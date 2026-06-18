@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TH8 · จาก AI Tools สู่ Decision as a Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { font-family: 'Prompt', sans-serif; }
+
+:root {
+  --ink:    #0a0a12;
+  --navy:   #0d1b3e;
+  --blue:   #1d4ed8;
+  --gold:   #d4a017;
+  --amber:  #f59e0b;
+  --lime:   #84cc16;
+  --teal:   #0d9488;
+  --rose:   #e11d48;
+  --slate:  #64748b;
+  --surface:#f8fafc;
+}
+
+body { background: #f8fafc; color: #0a0a12; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 40%, rgba(29,78,216,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(212,160,23,.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 30% at 50% 5%,  rgba(13,148,136,.1) 0%, transparent 50%);
+}
+.z1 { position: relative; z-index: 1; }
+
+/* ── Type ── */
+.eyebrow { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); }
+.gold-bar { width:40px; height:3px; background:var(--gold); border-radius:2px; }
+
+/* ── Chips ── */
+.chip { display:inline-block; font-size:11px; font-weight:700; padding:3px 12px; border-radius:20px; letter-spacing:.4px; }
+.chip-gold   { background:#78350f; color:#fde68a; border:1px solid #92400e; }
+.chip-blue   { background:#1e3a8a; color:#bfdbfe; border:1px solid #1d4ed8; }
+.chip-teal   { background:#134e4a; color:#99f6e4; border:1px solid #0d9488; }
+.chip-lime   { background:#1a2e05; color:#bef264; border:1px solid #65a30d; }
+.chip-rose   { background:#881337; color:#fecdd3; border:1px solid #e11d48; }
+.chip-slate  { background:#1e293b; color:#94a3b8; border:1px solid #334155; }
+.chip-purple { background:#4c1d95; color:#ddd6fe; border:1px solid #7c3aed; }
+.chip-gray   { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; }
+
+/* ── Cards ── */
+.card { background:white; border-radius:20px; box-shadow:0 2px 16px rgba(10,10,18,.07); }
+.card-dark { background:#0f172a; border-radius:20px; }
+.lift { transition:transform .2s,box-shadow .2s; }
+.lift:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(10,10,18,.14); }
+
+/* ── Highlight ── */
+.hl { border-radius:14px; padding:16px 20px; }
+.hl-gold   { background:#fffbeb; border-left:4px solid var(--gold); }
+.hl-blue   { background:#eff6ff; border-left:4px solid #3b82f6; }
+.hl-teal   { background:#f0fdfa; border-left:4px solid var(--teal); }
+.hl-rose   { background:#fff1f2; border-left:4px solid var(--rose); }
+.hl-lime   { background:#f7fee7; border-left:4px solid var(--lime); }
+.hl-dark   { background:#020617; border-left:4px solid var(--gold); }
+.hl-purple { background:#f5f3ff; border-left:4px solid #7c3aed; }
+
+/* ── Section stripes ── */
+.s-white   { background:white; }
+.s-surface { background:#f8fafc; }
+.s-dark    { background:#0f172a; }
+.s-ink     { background:var(--ink); }
+.s-warm    { background:#fffbeb; }
+
+/* ── Progress bar ── */
+.prog-bar { height:8px; border-radius:4px; }
+
+/* ── Numbered badge ── */
+.nbadge { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px; flex-shrink:0; }
+
+/* ── Timeline ── */
+.tl-dot  { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+.tl-line { flex:1; width:2px; background:#e2e8f0; margin:4px 0; }
+
+/* ── Sticky nav ── */
+.snav { position:sticky; top:0; z-index:50; background:rgba(10,10,18,.93); backdrop-filter:blur(12px); border-bottom:1px solid #1e293b; }
+
+/* ── Code box ── */
+.code { background:#020617; color:#e2e8f0; border-radius:12px; padding:16px 20px; font-family:'Courier New',monospace; font-size:12px; line-height:1.8; }
+.ck { color:#67e8f9; } .cv { color:#86efac; } .cs { color:#fde68a; } .cc { color:#475569; }
+
+/* ── Comparison ── */
+.vs-old { background:#fef2f2; border:1.5px solid #fecdd3; border-radius:14px; padding:16px 18px; }
+.vs-new { background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:14px; padding:16px 18px; }
+
+/* ── Outcome node ── */
+.o-node { border-radius:16px; padding:14px 16px; border:2px solid transparent; transition:border-color .2s; }
+.o-node:hover { border-color:var(--gold); }
+
+/* ── DaaS tier ── */
+.tier-row { display:flex; gap:12px; align-items:stretch; padding:14px; border-radius:14px; border:1px solid #e2e8f0; background:white; transition:box-shadow .15s; }
+.tier-row:hover { box-shadow:0 4px 20px rgba(10,10,18,.1); }
+
+/* pulse */
+@keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.4);} 50%{box-shadow:0 0 0 10px rgba(212,160,23,0);} }
+.gold-glow { animation:glow 3s infinite; }
+
+/* ── Moat visual ── */
+.moat-layer { border-radius:12px; padding:12px 16px; border:2px solid transparent; }
+</style>
+</head>
+<body>
+
+<!-- ═══ STICKY NAV ═══ -->
+<nav class="snav">
+  <div class="max-w-5xl mx-auto px-5 py-2.5 flex gap-1 overflow-x-auto text-xs font-600 text-slate-400 whitespace-nowrap items-center">
+    <span class="text-amber-400 font-900 mr-3">TH8.ai</span>
+    <a href="#trap"    class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">กับดัก Tool</a>
+    <span class="text-slate-700">·</span>
+    <a href="#infra"   class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">AI = ไฟฟ้า</a>
+    <span class="text-slate-700">·</span>
+    <a href="#98"      class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">โลกจริง 98%</a>
+    <span class="text-slate-700">·</span>
+    <a href="#daas"    class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">DaaS Model</a>
+    <span class="text-slate-700">·</span>
+    <a href="#moat"    class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">Data Moat</a>
+    <span class="text-slate-700">·</span>
+    <a href="#dji"     class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">DJI Model</a>
+    <span class="text-slate-700">·</span>
+    <a href="#playbook" class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">TH8 Playbook</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero text-white px-6 pt-20 pb-24">
+  <div class="z1 max-w-5xl mx-auto">
+
+    <div class="flex flex-wrap gap-2 mb-7">
+      <span class="chip chip-gold">AI RaaS</span>
+      <span class="chip chip-teal">Decision as a Service</span>
+      <span class="chip chip-blue">FMCG · Manufacturing · Retail</span>
+    </div>
+
+    <h1 class="font-900 text-5xl md:text-7xl leading-none mb-6 max-w-3xl">
+      AI กำลัง<br>
+      กลายเป็น<br>
+      <span style="color:var(--gold)">ไฟฟ้า</span><br>
+      <span class="text-3xl md:text-4xl text-slate-400 font-600">แล้ว TH8 จะทำอะไรกับมัน?</span>
+    </h1>
+
+    <p class="text-slate-400 text-lg leading-relaxed max-w-2xl mb-10">
+      เมื่อ AI Model กลายเป็นโครงสร้างพื้นฐานเหมือนไฟฟ้า — 
+      คนที่รวยที่สุดจะไม่ใช่คนสร้างไฟฟ้า 
+      แต่คือคนที่รู้ว่าจะเอาไฟฟ้าไป<strong class="text-white">สร้างผลลัพธ์อะไร</strong>ในโลกจริง
+    </p>
+
+    <!-- 3 thesis stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-5">
+        <p class="text-4xl font-900" style="color:var(--gold)">2%</p>
+        <p class="text-slate-400 text-sm mt-1">ของ GDP โลกคือดิจิทัล</p>
+        <p class="text-slate-600 text-xs mt-1">→ 98% ยังอยู่ในโลกจริง</p>
+      </div>
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-5">
+        <p class="text-4xl font-900 text-rose-400">Tool</p>
+        <p class="text-slate-400 text-sm mt-1">กำลังกลายเป็น Commodity</p>
+        <p class="text-slate-600 text-xs mt-1">→ ของฟรีจาก OpenAI / Google</p>
+      </div>
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-5 border-amber-800" style="border-color:rgba(212,160,23,.3); background:rgba(212,160,23,.07)">
+        <p class="text-4xl font-900 text-amber-400">Outcome</p>
+        <p class="text-slate-400 text-sm mt-1">คือสิ่งที่ยังขายได้</p>
+        <p class="text-amber-600 text-xs mt-1 font-700">→ TH8 DaaS Model</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SECTION 1: THE TOOL TRAP ═══ -->
+<section class="s-white px-6 py-20" id="trap">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">ปัญหาที่ทุกคนกำลังเผชิญ</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">กับดัก "Tool Trap"</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      สตาร์ทอัพ AI หลายพันบริษัทกำลังตกอยู่ในกับดักเดียวกัน — 
+      สร้าง "เครื่องมือ" ที่ดี แต่ไม่ได้รับผิดชอบ "ผลลัพธ์" และเมื่อ Big Tech ก็อปฟีเจอร์ได้ ธุรกิจพังทันที
+    </p>
+
+    <!-- Tool vs Outcome comparison -->
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+
+      <div class="vs-old">
+        <p class="font-800 text-rose-700 text-lg mb-4">❌ ขาย "Tool" (กับดัก)</p>
+        <div class="space-y-3 mb-5">
+          <div class="flex items-start gap-3 text-sm">
+            <span class="text-rose-400 mt-0.5 flex-shrink-0">•</span>
+            <div>
+              <p class="font-600 text-gray-700">AI ช่วยเขียนบทความ</p>
+              <p class="text-xs text-gray-400 mt-0.5">ลูกค้ายังต้องกลับไปทำงานเองอยู่ดี</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 text-sm">
+            <span class="text-rose-400 mt-0.5 flex-shrink-0">•</span>
+            <div>
+              <p class="font-600 text-gray-700">AI สรุปเอกสาร / ตอบอีเมล</p>
+              <p class="text-xs text-gray-400 mt-0.5">AI ช่วยแค่บางส่วน ไม่รับผิดชอบผลลัพธ์</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 text-sm">
+            <span class="text-rose-400 mt-0.5 flex-shrink-0">•</span>
+            <div>
+              <p class="font-600 text-gray-700">AI ทำ Dashboard / Slide</p>
+              <p class="text-xs text-gray-400 mt-0.5">ลูกค้าต้องตัดสินใจเองทั้งหมด</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-red-100 rounded-xl p-3 text-xs text-rose-700">
+          <p class="font-700 mb-1">จุดอ่อนร้ายแรง</p>
+          <p>OpenAI / Google / Anthropic ใส่ฟีเจอร์เดียวกันเป็น "ของฟรี" → ธุรกิจพัง</p>
+        </div>
+      </div>
+
+      <div class="vs-new">
+        <p class="font-800 text-green-700 text-lg mb-4">✅ ขาย "Outcome" (ทาง TH8)</p>
+        <div class="space-y-3 mb-5">
+          <div class="flex items-start gap-3 text-sm">
+            <span class="text-green-500 mt-0.5 flex-shrink-0">•</span>
+            <div>
+              <p class="font-600 text-gray-700">AI ที่รับผิดชอบ Order Processing ตั้งแต่ต้นจนจบ</p>
+              <p class="text-xs text-gray-500 mt-0.5">ลูกค้าไม่ได้ซื้อ AI ลูกค้าซื้อ "Order ที่ถูกต้อง"</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 text-sm">
+            <span class="text-green-500 mt-0.5 flex-shrink-0">•</span>
+            <div>
+              <p class="font-600 text-gray-700">AI ที่รับผิดชอบ Demand Forecast ทั้ง Cycle</p>
+              <p class="text-xs text-gray-500 mt-0.5">ลูกค้าซื้อ "Forecast Accuracy ที่สูงขึ้น"</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 text-sm">
+            <span class="text-green-500 mt-0.5 flex-shrink-0">•</span>
+            <div>
+              <p class="font-600 text-gray-700">AI ที่รับผิดชอบ Decision ใน Procurement</p>
+              <p class="text-xs text-gray-500 mt-0.5">ลูกค้าซื้อ "ต้นทุนที่ลดลง" ไม่ใช่ซอฟต์แวร์</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-green-100 rounded-xl p-3 text-xs text-green-700">
+          <p class="font-700 mb-1">ข้อได้เปรียบ</p>
+          <p>Outcome ที่ฝังอยู่ในกระบวนการจริง คู่แข่งก็อปไม่ได้ง่ายๆ เพราะต้องมี Domain Data</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- The key question -->
+    <div class="card p-7 border-l-4 border-amber-400">
+      <p class="eyebrow mb-3">คำถามที่ TH8 ถามลูกค้าทุกราย</p>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center text-2xl mx-auto mb-3 opacity-50">🔧</div>
+          <p class="font-700 text-gray-400 line-through text-sm">คุณต้องการ<br>Software ตัวไหน?</p>
+          <p class="text-xs text-gray-400 mt-2">❌ คำถามที่ผิด</p>
+        </div>
+        <div class="text-center flex items-center justify-center text-2xl text-gray-300">→</div>
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3 gold-glow" style="background:rgba(212,160,23,.15)">🎯</div>
+          <p class="font-800 text-gray-800 text-sm">ผลลัพธ์ธุรกิจอะไร<br>ที่คุณต้องการ?</p>
+          <p class="text-xs font-600 mt-2" style="color:var(--gold)">✅ คำถามที่ถูก</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: AI = ELECTRICITY ═══ -->
+<section class="s-surface px-6 py-20" id="infra">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">ทำไม AI จึงกลายเป็น Commodity</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">AI = ไฟฟ้า:<br>ใครรวย ใครสร้าง ใครใช้</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      เมื่อ AI กลายเป็นโครงสร้างพื้นฐาน — คนที่ "สร้าง" ไฟฟ้าไม่ใช่คนที่รวยที่สุดอีกต่อไป
+    </p>
+
+    <!-- Electricity analogy -->
+    <div class="grid md:grid-cols-3 gap-5 mb-10">
+
+      <div class="card p-6 border-t-4 border-gray-300 lift">
+        <div class="text-3xl mb-4">⚡</div>
+        <div class="chip chip-slate mb-3">Layer 1 · Infrastructure</div>
+        <h3 class="font-800 text-gray-700 text-lg mb-2">ผู้ผลิตไฟฟ้า</h3>
+        <p class="text-sm text-gray-500 leading-relaxed mb-4">
+          OpenAI · Anthropic · Google DeepMind · Meta AI<br>
+          สร้าง LLM พื้นฐาน — GPT, Claude, Gemini, Llama
+        </p>
+        <div class="hl hl-rose text-xs text-rose-700">
+          กำลังกลายเป็น Commodity — ราคาลดทุกเดือน
+        </div>
+      </div>
+
+      <div class="card p-6 border-t-4 border-blue-400 lift">
+        <div class="text-3xl mb-4">🔌</div>
+        <div class="chip chip-blue mb-3">Layer 2 · Distribution</div>
+        <h3 class="font-800 text-blue-700 text-lg mb-2">สายส่งและปลั๊กไฟ</h3>
+        <p class="text-sm text-gray-500 leading-relaxed mb-4">
+          Cloud Platform · API Providers · MLOps Tools<br>
+          AWS Bedrock · Azure AI · Google Vertex AI
+        </p>
+        <div class="hl hl-blue text-xs text-blue-700">
+          จำเป็น แต่ก็ Commoditize เร็วพอกัน
+        </div>
+      </div>
+
+      <div class="card p-6 lift" style="border-top:4px solid var(--gold)">
+        <div class="text-3xl mb-4">🏭</div>
+        <div class="chip chip-gold mb-3">Layer 3 · Value Creation</div>
+        <h3 class="font-800 text-lg mb-2" style="color:#92400e">ผู้สร้างมูลค่าจากไฟฟ้า</h3>
+        <p class="text-sm text-gray-500 leading-relaxed mb-4">
+          บริษัทที่เอา AI ไปสร้างผลลัพธ์จริงในอุตสาหกรรม<br>
+          <strong class="text-gray-700">— นี่คือที่ที่ TH8 อยู่</strong>
+        </p>
+        <div class="hl hl-gold text-xs text-amber-800">
+          ✅ มูลค่าจะเพิ่มขึ้น ไม่ใช่ลดลง — เพราะฝังอยู่ใน Domain
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Edison analogy -->
+    <div class="card-dark p-7">
+      <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-4">บทเรียนจากประวัติศาสตร์ไฟฟ้า</p>
+      <div class="grid md:grid-cols-3 gap-5 text-sm">
+        <div>
+          <p class="text-slate-400 font-700 mb-2">Thomas Edison (1880s)</p>
+          <p class="text-slate-500 leading-relaxed">สร้างไฟฟ้า — ยิ่งใหญ่มาก แต่รายได้หลักมาจากการขาย "กระแสไฟ" ซึ่งต่อมากลายเป็น Commodity</p>
+        </div>
+        <div>
+          <p class="text-white font-700 mb-2">General Electric (1900s)</p>
+          <p class="text-slate-400 leading-relaxed">นำไฟฟ้าไปสร้างเครื่องใช้ไฟฟ้า — มอเตอร์, หม้อแปลง, หลอดไฟ เพิ่มมูลค่าขึ้นมหาศาล</p>
+        </div>
+        <div>
+          <p class="text-amber-300 font-700 mb-2">Tesla / Toyota (2000s)</p>
+          <p class="text-slate-400 leading-relaxed">นำไฟฟ้า + Software + Hardware + Data มาสร้าง Mobility Solution ที่เปลี่ยนโลก</p>
+        </div>
+      </div>
+      <div class="mt-5 border-t border-slate-700 pt-5">
+        <p class="text-amber-400 font-700 text-sm">TH8 อยู่ที่ Layer ไหน?</p>
+        <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+          TH8 ไม่สร้าง LLM เอง — เราเลือกใช้ Claude, GPT-4o, และ Model ที่ดีที่สุดในแต่ละงาน
+          แล้ว<strong class="text-white">ฝัง Intelligence เข้าไปในกระบวนการตัดสินใจ</strong>ของ FMCG, Manufacturing, และ Retail
+          นี่คือ Layer 3 — Value Creation จาก AI Infrastructure ที่คนอื่นสร้าง
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3: 98% PHYSICAL WORLD ═══ -->
+<section class="s-white px-6 py-20" id="98">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">โอกาสที่ยังไม่มีใครแตะ</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">เค้ก 2% vs โลกจริง 98%</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      กำไรจากดิจิทัลและซอฟต์แวร์ทั่วโลกคิดเป็นเพียง 2% ของ GDP — 
+      แต่กิจกรรมทางเศรษฐกิจส่วนใหญ่ยังอยู่ใน "โลกจริง" ที่ AI ยังแทบไม่ได้แตะ
+    </p>
+
+    <!-- Pie visualization -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10 items-center">
+
+      <!-- Visual -->
+      <div class="card p-8 text-center">
+        <div class="relative inline-block mb-6">
+          <svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+            <!-- 98% Physical (large arc) - dark navy -->
+            <path d="M100,100 L100,10 A90,90 0 1,1 93.7,10.1 Z" fill="#0d1b3e"/>
+            <!-- 2% Digital (small arc) - gold -->
+            <path d="M100,100 L100,10 A90,90 0 0,0 93.7,10.1 Z" fill="#d4a017"/>
+            <!-- Center circle -->
+            <circle cx="100" cy="100" r="55" fill="white"/>
+            <text x="100" y="95" text-anchor="middle" font-size="28" font-weight="900" fill="#d4a017">2%</text>
+            <text x="100" y="114" text-anchor="middle" font-size="11" fill="#64748b">Digital GDP</text>
+          </svg>
+        </div>
+        <div class="flex justify-center gap-6 text-sm">
+          <div class="flex items-center gap-2">
+            <div class="w-4 h-4 rounded" style="background:var(--gold)"></div>
+            <span class="text-gray-600">Digital (2%)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-4 h-4 rounded bg-slate-800"></div>
+            <span class="text-gray-600">Physical World (98%)</span>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 mt-4 italic">ถ้าแข่งกันแค่ใน "หน้าจอ" คุณกำลังแย่งเค้กก้อนเล็กมาก</p>
+      </div>
+
+      <!-- The 98% breakdown -->
+      <div>
+        <p class="font-700 text-gray-700 mb-4 text-sm">อุตสาหกรรมใน "โลกจริง" ที่ TH8 มุ่งเป้า</p>
+        <div class="space-y-3">
+          <div class="tier-row lift">
+            <div class="nbadge bg-amber-100 text-amber-700">🏭</div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <p class="font-700 text-sm text-gray-800">Manufacturing</p>
+                <span class="chip chip-gold text-xs">TH8 Focus</span>
+              </div>
+              <p class="text-xs text-gray-500">Production Planning · Quality Control · Predictive Maintenance · Supply Chain Optimization</p>
+            </div>
+          </div>
+          <div class="tier-row lift">
+            <div class="nbadge bg-teal-100 text-teal-700">🛒</div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <p class="font-700 text-sm text-gray-800">FMCG / Retail</p>
+                <span class="chip chip-gold text-xs">TH8 Focus</span>
+              </div>
+              <p class="text-xs text-gray-500">Demand Forecasting · Route-to-Market · Trade Promotion Optimization · Distributor Intelligence</p>
+            </div>
+          </div>
+          <div class="tier-row lift">
+            <div class="nbadge bg-blue-100 text-blue-700">🍽️</div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <p class="font-700 text-sm text-gray-800">F&B Operations</p>
+                <span class="chip chip-gold text-xs">TH8 Focus</span>
+              </div>
+              <p class="text-xs text-gray-500">Inventory Management · Menu Engineering · Cost Control · Franchise Performance Intelligence</p>
+            </div>
+          </div>
+          <div class="tier-row opacity-60">
+            <div class="nbadge bg-gray-100 text-gray-500">🏥</div>
+            <div class="flex-1">
+              <p class="font-700 text-sm text-gray-500">Healthcare · Logistics · Energy · Agriculture</p>
+              <p class="text-xs text-gray-400">Physical world opportunities — ยังรอคนที่แก้ได้จริง</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The TH8 thesis -->
+    <div class="hl hl-gold">
+      <p class="font-700 text-amber-800 mb-2 text-sm">🎯 วิทยานิพนธ์หลักของ TH8</p>
+      <p class="text-amber-700 text-sm leading-relaxed">
+        "ตลาดไม่ได้ขาดเงินทุน ไม่ได้ขาดความต้องการ และไม่ได้ขาดเทคโนโลยี AI — 
+        <strong>สิ่งที่ขาดจริงๆ คือโมเดลธุรกิจที่เชื่อมทุกอย่างเข้าด้วยกัน</strong> 
+        และส่งมอบผลลัพธ์จริงในโลกจริง" 
+        <span class="italic">— ปรับจาก Liu Yan, Shengjing Wanglian</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4: DaaS MODEL ═══ -->
+<section class="s-surface px-6 py-20" id="daas">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">TH8 Business Model</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">DaaS:<br>Decision as a Service</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-4">
+      TH8 ไม่ขาย Software License — เราขาย <strong>"การตัดสินใจที่ดีขึ้น"</strong> วัดผลได้เป็นตัวเลข เก็บเงินตามผลลัพธ์ที่เกิดขึ้นจริง
+    </p>
+    <div class="hl hl-blue mb-10 max-w-2xl">
+      <p class="text-blue-800 text-sm">
+        <strong>AI RaaS (Result as a Service)</strong> → ขยายมาเป็น <strong>DaaS (Decision as a Service)</strong> — 
+        เพราะใน FMCG และ Manufacturing สิ่งที่มีมูลค่าสูงที่สุดไม่ใช่ "ผลลัพธ์" แบบเดียว 
+        แต่คือ <strong>"การตัดสินใจที่ถูกต้องซ้ำๆ อย่างสม่ำเสมอ"</strong> ที่สะสมเป็น Competitive Advantage
+      </p>
+    </div>
+
+    <!-- DaaS vs SaaS vs Tool -->
+    <div class="grid md:grid-cols-3 gap-5 mb-10">
+
+      <div class="card p-6 opacity-65">
+        <div class="chip chip-slate mb-4">Tool (ยุคเก่า)</div>
+        <p class="font-700 text-gray-500 text-lg mb-3">ขาย "ซอฟต์แวร์"</p>
+        <div class="space-y-2 text-xs text-gray-400 mb-4">
+          <p>💳 รายได้: License fee รายปี</p>
+          <p>📊 วัดจาก: จำนวน Seat / User</p>
+          <p>🔗 Relationship: ลูกค้าใช้เอง</p>
+          <p>🚪 Exit barrier: ต่ำ — เปลี่ยนง่าย</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-3 text-xs text-gray-500">
+          ตัวอย่าง: Excel, BI Tool, Reporting Dashboard
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="chip chip-blue mb-4">SaaS (ยุคปัจจุบัน)</div>
+        <p class="font-700 text-blue-700 text-lg mb-3">ขาย "แพลตฟอร์ม"</p>
+        <div class="space-y-2 text-xs text-gray-600 mb-4">
+          <p>💳 รายได้: Monthly subscription</p>
+          <p>📊 วัดจาก: Monthly Active Users</p>
+          <p>🔗 Relationship: Self-service</p>
+          <p>🚪 Exit barrier: กลาง — Data lock-in</p>
+        </div>
+        <div class="bg-blue-50 rounded-xl p-3 text-xs text-blue-700">
+          ตัวอย่าง: Salesforce, SAP, NetSuite, Tableau
+        </div>
+      </div>
+
+      <div class="card p-6" style="border:2px solid var(--gold)">
+        <div class="chip chip-gold mb-4">DaaS (TH8 Model)</div>
+        <p class="font-800 text-lg mb-3" style="color:#92400e">ขาย "ผลลัพธ์ Decision"</p>
+        <div class="space-y-2 text-xs text-gray-700 mb-4">
+          <p>💳 รายได้: <strong>Outcome-based pricing</strong></p>
+          <p>📊 วัดจาก: <strong>Business KPI ที่ตกลงกัน</strong></p>
+          <p>🔗 Relationship: <strong>Embedded Partner</strong></p>
+          <p>🚪 Exit barrier: <strong>สูงมาก — Domain Data Moat</strong></p>
+        </div>
+        <div class="rounded-xl p-3 text-xs text-amber-800 font-600" style="background:rgba(212,160,23,.12); border:1px solid rgba(212,160,23,.3)">
+          ตัวอย่าง: TH8 Sense DCC สำหรับ Procurement & Finance
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DaaS Examples for each industry -->
+    <div class="card p-6">
+      <p class="font-700 text-gray-700 mb-5 text-sm">📦 ตัวอย่าง DaaS ในแต่ละอุตสาหกรรม</p>
+      <div class="space-y-4">
+
+        <div class="flex gap-4 items-start p-4 rounded-xl" style="background:#fffbeb">
+          <div class="nbadge bg-amber-100 text-amber-700 flex-shrink-0 mt-1">🏭</div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2 flex-wrap">
+              <p class="font-700 text-gray-800 text-sm">FMCG — Distributor Order Intelligence</p>
+              <span class="chip chip-gold text-xs">DaaS</span>
+            </div>
+            <div class="grid md:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-lg p-3 border border-amber-200">
+                <p class="font-700 text-rose-600 mb-1">Tool แบบเก่า</p>
+                <p class="text-gray-500">ขาย Order Management Software ให้ลูกค้าไปใช้เอง — ลูกค้ายังต้องกรอก Excel ต่อ</p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-amber-200">
+                <p class="font-700 text-amber-700 mb-1">TH8 DaaS</p>
+                <p class="text-gray-600">รับผิดชอบ Order Accuracy 98%+ — เก็บเงินตาม Order ที่ประมวลผลสำเร็จ</p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-amber-200">
+                <p class="font-700 text-green-700 mb-1">ผลลัพธ์ที่วัดได้</p>
+                <p class="text-gray-600">Error rate ↓85% · Response time ↓95% · KAM admin ↓3hr/day</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start p-4 rounded-xl" style="background:#f0fdfa">
+          <div class="nbadge bg-teal-100 text-teal-700 flex-shrink-0 mt-1">📊</div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2 flex-wrap">
+              <p class="font-700 text-gray-800 text-sm">Manufacturing — Procurement Decision Intelligence</p>
+              <span class="chip chip-teal text-xs">DaaS</span>
+            </div>
+            <div class="grid md:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-lg p-3 border border-teal-200">
+                <p class="font-700 text-rose-600 mb-1">Tool แบบเก่า</p>
+                <p class="text-gray-500">ขาย ERP Module ให้ทีม Procurement ใช้เอง — ยังต้องตัดสินใจเองทั้งหมด</p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-teal-200">
+                <p class="font-700 text-teal-700 mb-1">TH8 DaaS</p>
+                <p class="text-gray-600">AI ประมวลผล RFQ, เปรียบเทียบ Supplier, แนะนำ Decision พร้อม Reasoning</p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-teal-200">
+                <p class="font-700 text-green-700 mb-1">ผลลัพธ์ที่วัดได้</p>
+                <p class="text-gray-600">Procurement cost ↓8-15% · Cycle time ↓60% · Compliance ↑100%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start p-4 rounded-xl" style="background:#eff6ff">
+          <div class="nbadge bg-blue-100 text-blue-700 flex-shrink-0 mt-1">🍽️</div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2 flex-wrap">
+              <p class="font-700 text-gray-800 text-sm">F&B — Franchise Performance Intelligence</p>
+              <span class="chip chip-blue text-xs">DaaS</span>
+            </div>
+            <div class="grid md:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-lg p-3 border border-blue-200">
+                <p class="font-700 text-rose-600 mb-1">Tool แบบเก่า</p>
+                <p class="text-gray-500">ขาย POS + BI Dashboard ให้ Franchise ดูข้อมูลเอง — ยังไม่รู้ว่าต้องทำอะไร</p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-blue-200">
+                <p class="font-700 text-blue-700 mb-1">TH8 DaaS</p>
+                <p class="text-gray-600">AI วิเคราะห์ Performance → บอก "สาขาไหนต้องทำอะไร เมื่อไหร่ และทำไม"</p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-blue-200">
+                <p class="font-700 text-green-700 mb-1">ผลลัพธ์ที่วัดได้</p>
+                <p class="text-gray-600">Food waste ↓20% · Same-store sales ↑12% · Decision speed ↑10×</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 5: DATA MOAT ═══ -->
+<section class="s-white px-6 py-20" id="moat">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">กำแพงการแข่งขัน</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">Industry Data Moat:<br>สิ่งที่ Big Tech ไม่มี</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      เมื่อ TH8 เข้าไป "ฝังตัว" ในกระบวนการจริงขององค์กร — เราได้สิ่งที่ OpenAI และ Google ไม่มีทางเข้าถึงได้ง่าย
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Moat layers -->
+      <div>
+        <p class="font-700 text-gray-700 mb-5 text-sm">ชั้นของ Data Moat ที่สะสมได้</p>
+        <div class="space-y-3">
+
+          <div class="moat-layer" style="background:#fffbeb; border-color:var(--gold)">
+            <div class="flex items-start gap-3">
+              <span class="text-xl flex-shrink-0">🏭</span>
+              <div>
+                <p class="font-700 text-amber-800 text-sm">Operational Data (Layer 1)</p>
+                <p class="text-xs text-gray-600 mt-1">ข้อมูลการผลิต · Supplier Performance · Inventory patterns · Defect rates ข้อมูลเหล่านี้ไม่อยู่บน Internet และไม่ใช่สิ่งที่ Generic LLM รู้</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="moat-layer" style="background:#f0fdfa; border-color:var(--teal)">
+            <div class="flex items-start gap-3">
+              <span class="text-xl flex-shrink-0">🤝</span>
+              <div>
+                <p class="font-700 text-teal-800 text-sm">Relationship Data (Layer 2)</p>
+                <p class="text-xs text-gray-600 mt-1">ประวัติ Distributor Behavior · KAM Performance · Trade Term Patterns · Customer Churn Signals สิ่งเหล่านี้เกิดจากปฏิสัมพันธ์จริง</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="moat-layer" style="background:#eff6ff; border-color:var(--blue)">
+            <div class="flex items-start gap-3">
+              <span class="text-xl flex-shrink-0">🧠</span>
+              <div>
+                <p class="font-700 text-blue-800 text-sm">Decision Intelligence (Layer 3)</p>
+                <p class="text-xs text-gray-600 mt-1">Pattern ว่าการตัดสินใจไหนนำไปสู่ผลดี / ผลเสีย ใน Context เฉพาะขององค์กรนั้น — นี่คือ "ภูมิปัญญา" ที่สะสมได้เฉพาะจากการอยู่ใกล้ชิด</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="moat-layer" style="background:#f5f3ff; border-color:#7c3aed">
+            <div class="flex items-start gap-3">
+              <span class="text-xl flex-shrink-0">⚙️</span>
+              <div>
+                <p class="font-700 text-purple-800 text-sm">Process DNA (Layer 4)</p>
+                <p class="text-xs text-gray-600 mt-1">ขั้นตอนการทำงานที่ซับซ้อนและเฉพาะเจาะจงของแต่ละบริษัท ที่ใช้เวลาหลายปีในการ "เรียนรู้" — AI ที่ฝึกกับข้อมูลนี้จะทำงานได้ถูกต้องกว่า Generic AI 10 เท่า</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Why this is unbeatable -->
+      <div class="space-y-5">
+        <div class="card p-6">
+          <p class="font-700 text-gray-700 mb-4 text-sm">เพราะอะไร Data Moat นี้ถึงแข็งแกร่ง?</p>
+          <div class="space-y-4">
+            <div class="flex gap-3 items-start text-sm">
+              <div class="nbadge bg-red-100 text-red-700 mt-0.5">✗</div>
+              <div>
+                <p class="font-600 text-gray-700">OpenAI ทำได้แค่ Generic Knowledge</p>
+                <p class="text-xs text-gray-400 mt-0.5">รู้ทุกอย่างแบบกว้างๆ แต่ไม่รู้ว่า "Factory A ในเชียงใหม่มี Supplier B ที่ส่งของช้าทุกไตรมาส 4"</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start text-sm">
+              <div class="nbadge bg-red-100 text-red-700 mt-0.5">✗</div>
+              <div>
+                <p class="font-600 text-gray-700">Consulting Firm ทำได้แค่ Snapshot</p>
+                <p class="text-xs text-gray-400 mt-0.5">เข้าไป 3 เดือน ทำ Report แล้วออก ไม่ได้ Learning ต่อเนื่องจากผลลัพธ์จริง</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start text-sm">
+              <div class="nbadge bg-green-100 text-green-700 mt-0.5">✓</div>
+              <div>
+                <p class="font-700 text-gray-700">TH8 DaaS สะสม Domain Intelligence</p>
+                <p class="text-xs text-gray-500 mt-0.5">ทุก Decision ที่ AI ทำ ทุก Outcome ที่เกิดขึ้น ล้วนเป็น Training Signal ที่ทำให้ระบบฉลาดขึ้นเรื่อยๆ เฉพาะกับองค์กรนั้น</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flywheel -->
+        <div class="card-dark p-6">
+          <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-4">TH8 Flywheel</p>
+          <div class="flex items-center gap-2 flex-wrap text-xs">
+            <div class="bg-slate-800 rounded-xl px-3 py-2 text-center">
+              <p class="text-cyan-300 font-700">Embed Deep</p>
+              <p class="text-slate-500">เข้าไปในกระบวนการ</p>
+            </div>
+            <span class="text-amber-500 text-base">→</span>
+            <div class="bg-slate-800 rounded-xl px-3 py-2 text-center">
+              <p class="text-lime-300 font-700">Collect Data</p>
+              <p class="text-slate-500">สะสม Domain Data</p>
+            </div>
+            <span class="text-amber-500 text-base">→</span>
+            <div class="bg-slate-800 rounded-xl px-3 py-2 text-center">
+              <p class="text-amber-300 font-700">Better Decisions</p>
+              <p class="text-slate-500">Decision แม่นขึ้น</p>
+            </div>
+            <span class="text-amber-500 text-base">→</span>
+            <div class="bg-slate-800 rounded-xl px-3 py-2 text-center">
+              <p class="text-purple-300 font-700">Deeper Trust</p>
+              <p class="text-slate-500">ลูกค้าไว้วางใจมากขึ้น</p>
+            </div>
+            <span class="text-amber-500 text-base">→</span>
+            <span class="text-amber-400 text-xl">↻</span>
+          </div>
+          <p class="text-slate-500 text-xs mt-4">Flywheel นี้ยิ่งหมุน ยิ่งแข็งแกร่ง — คู่แข่งตามยากขึ้นทุกวัน</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 6: DJI MODEL ═══ -->
+<section class="s-surface px-6 py-20" id="dji">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">กรณีศึกษา</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">DJI Model:<br>SW + HW + Data = Unbeatable</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      DJI ไม่ได้ขายโดรน — DJI ขาย "ระบบการมองเห็นและควบคุมโลกจริง" 
+      TH8 เรียนรู้จากโมเดลนี้และนำมาประยุกต์กับ Decision Intelligence
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+      <!-- DJI breakdown -->
+      <div class="card p-6">
+        <p class="font-700 text-gray-700 mb-5 text-sm">🚁 DJI: จุดแข็งที่แท้จริง</p>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">🔩</span>
+            <div>
+              <p class="font-700 text-gray-600 line-through">ตัวโดรน (Hardware)</p>
+              <p class="text-xs text-gray-400">คู่แข่งทำได้เหมือนกัน Commoditize เร็ว</p>
+            </div>
+          </div>
+          <div class="border-t border-gray-100 pt-3 flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 font-700 text-xs">SW</span>
+            <div>
+              <p class="font-700 text-gray-700">Flight Control Software</p>
+              <p class="text-xs text-gray-500">AI ที่ควบคุม stability, navigation, obstacle avoidance</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center flex-shrink-0 text-teal-600 font-700 text-xs">📡</span>
+            <div>
+              <p class="font-700 text-gray-700">Sensor Ecosystem</p>
+              <p class="text-xs text-gray-500">Camera, LiDAR, Thermal — ทำงานร่วมกันเป็น System</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-700" style="background:rgba(212,160,23,.2); color:var(--gold)">📊</span>
+            <div>
+              <p class="font-700" style="color:#92400e">Data Analytics Platform</p>
+              <p class="text-xs text-gray-500">Waypoint planning, mapping, inspection reports — นี่คือ "ผลลัพธ์" ที่ลูกค้าจ่ายเงินจริงๆ</p>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-3 text-xs text-gray-600 mt-2">
+            <p class="font-700 mb-1">ผลลัพธ์: กำแพงการแข่งขันสูงมาก</p>
+            <p>80%+ market share ในตลาดโดรนเชิงพาณิชย์ ทั้งที่จีนมีผู้ผลิตโดรนหลายร้อยราย</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TH8 DJI analogy -->
+      <div class="card p-6" style="border:2px solid var(--gold)">
+        <p class="font-700 mb-5 text-sm" style="color:#92400e">🤖 TH8 ใช้ DJI Model อย่างไร?</p>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0 text-slate-500 font-700 text-xs">AI</span>
+            <div>
+              <p class="font-700 text-gray-700">LLM Foundation (Claude / GPT-4o)</p>
+              <p class="text-xs text-gray-400">ใช้ Best Available Model ไม่สร้างเอง — เหมือน DJI ไม่ผลิต Chip เอง</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 font-700 text-xs">🔧</span>
+            <div>
+              <p class="font-700 text-gray-700">Context Engineering Layer</p>
+              <p class="text-xs text-gray-500">MCP Server + Domain Knowledge Base — AI "รู้จัก" องค์กรลูกค้า</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center flex-shrink-0 text-teal-600 font-700 text-xs">🤝</span>
+            <div>
+              <p class="font-700 text-gray-700">Multi-Agent Workflow Engine</p>
+              <p class="text-xs text-gray-500">Orchestrator + Specialized Agents ทำงานประสานกันตาม Business Process จริง</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start text-sm">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 font-700 text-xs" style="background:rgba(212,160,23,.2); color:var(--gold)">⚡</span>
+            <div>
+              <p class="font-700" style="color:#92400e">TH8 Sense DCC (Decision Control Center)</p>
+              <p class="text-xs text-gray-500">ระบบรวมทุกอย่างเข้าด้วยกัน — AI ตัดสินใจ Procurement / Finance ได้แบบ End-to-End</p>
+            </div>
+          </div>
+          <div class="rounded-xl p-3 text-xs text-amber-800 font-600 mt-2" style="background:rgba(212,160,23,.1); border:1px solid rgba(212,160,23,.3)">
+            <p class="font-700 mb-1">ผลลัพธ์ที่คาดหวัง</p>
+            <p>กำแพงการแข่งขันที่สูงขึ้นทุกวัน เพราะทุก Decision ที่ AI ทำคือ Training Data ของ Domain Intelligence</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DJI vs TH8 comparison table -->
+    <div class="card overflow-hidden">
+      <div class="bg-slate-800 px-6 py-4">
+        <p class="text-white font-700 text-sm">DJI Principle → TH8 Decision Intelligence</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs" style="min-width:560px">
+          <thead>
+            <tr class="bg-gray-50">
+              <th class="text-left p-3 text-gray-500 font-700 w-32">มิติ</th>
+              <th class="p-3 text-gray-600 font-700 text-center">DJI</th>
+              <th class="p-3 font-700 text-center" style="color:#92400e">TH8</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr>
+              <td class="p-3 font-600 text-gray-500">Core Asset</td>
+              <td class="p-3 text-center text-gray-600">Flight Control SW + Sensor Data</td>
+              <td class="p-3 text-center font-600 text-amber-700">Decision Intelligence + Domain Data</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="p-3 font-600 text-gray-500">Hardware</td>
+              <td class="p-3 text-center text-gray-600">โดรน (ผลิตเอง)</td>
+              <td class="p-3 text-center text-gray-600">LLM Infrastructure (ใช้ Best-in-class)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-600 text-gray-500">Software Layer</td>
+              <td class="p-3 text-center text-gray-600">DJI GO App + SDK</td>
+              <td class="p-3 text-center font-600 text-amber-700">TH8 Sense DCC + Agent Engine</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="p-3 font-600 text-gray-500">Data Moat</td>
+              <td class="p-3 text-center text-gray-600">Flight telemetry data จาก 10M+ โดรน</td>
+              <td class="p-3 text-center font-600 text-amber-700">Decision outcome data จากองค์กรไทย</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-600 text-gray-500">Market Position</td>
+              <td class="p-3 text-center text-gray-600">80% commercial drone market</td>
+              <td class="p-3 text-center font-600 text-amber-700">Decision Intelligence for Thai Enterprise</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 7: TH8 PLAYBOOK ═══ -->
+<section class="s-ink text-white px-6 py-20" id="playbook">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">สรุป: TH8 Playbook</div>
+    <h2 class="font-800 text-3xl md:text-4xl text-white mb-4">เราเล่นเกมนี้อย่างไร</h2>
+    <p class="text-slate-400 text-base max-w-2xl mb-12">
+      จาก Insight ทั้งหมด — นี่คือ 5 หลักการที่ TH8 ยึดถือในการสร้าง Decision Intelligence สำหรับองค์กรไทย
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-5 mb-10">
+
+      <div class="o-node" style="background:#0f172a; border-color:#1e293b">
+        <div class="flex gap-3 items-start">
+          <div class="nbadge text-white flex-shrink-0" style="background:var(--gold)">1</div>
+          <div>
+            <p class="text-white font-800 text-base mb-2">ขาย Outcome ไม่ใช่ Tool</p>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              ทุก Engagement เริ่มจาก "Business KPI ที่ต้องการ" ไม่ใช่ "Feature ที่อยากได้" 
+              TH8 รับผิดชอบผลลัพธ์ร่วมกับลูกค้า และ Pricing สะท้อน Value จริง
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="chip chip-gold text-xs">Outcome-based Pricing</span>
+              <span class="chip chip-slate text-xs">KPI-first Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="o-node" style="background:#0f172a; border-color:#1e293b">
+        <div class="flex gap-3 items-start">
+          <div class="nbadge text-white flex-shrink-0" style="background:var(--teal)">2</div>
+          <div>
+            <p class="text-white font-800 text-base mb-2">Embed Deep — ไม่ใช่แค่ที่ปรึกษา</p>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              รับ Embedded Advisory ไม่เกิน 5 องค์กร/ปี เพราะต้องการ Domain Depth 
+              ยิ่งฝังตัวนาน ยิ่งสะสม Intelligence ที่มีค่า
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="chip chip-teal text-xs">Max 5 Deep Clients/Year</span>
+              <span class="chip chip-slate text-xs">Domain Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="o-node" style="background:#0f172a; border-color:#1e293b">
+        <div class="flex gap-3 items-start">
+          <div class="nbadge text-white flex-shrink-0" style="background:var(--blue)">3</div>
+          <div>
+            <p class="text-white font-800 text-base mb-2">ใช้ Best AI ไม่สร้าง AI</p>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              ไม่แข่งกับ OpenAI หรือ Anthropic — แต่เลือกใช้ Model ที่ดีที่สุดในแต่ละงาน 
+              จุดแข็งของ TH8 อยู่ที่ Context Engineering และ Domain Data ไม่ใช่ Model
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="chip chip-blue text-xs">Claude / GPT-4o</span>
+              <span class="chip chip-slate text-xs">Context Engineering</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="o-node" style="background:#0f172a; border-color:#1e293b">
+        <div class="flex gap-3 items-start">
+          <div class="nbadge text-white flex-shrink-0" style="background:var(--purple, #7c3aed)">4</div>
+          <div>
+            <p class="text-white font-800 text-base mb-2">98% Physical World คือตลาดของเรา</p>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              ไม่แข่งในตลาด Digital 2% ที่แออัด — มุ่งเป้า FMCG, Manufacturing, F&B 
+              ที่ AI ยังแทบไม่ได้แตะ แต่มีมูลค่ามหาศาล
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="chip chip-purple text-xs">FMCG · Mfg · F&B</span>
+              <span class="chip chip-slate text-xs">Physical World AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="o-node md:col-span-2" style="background:rgba(212,160,23,.07); border-color:rgba(212,160,23,.3)">
+        <div class="flex gap-3 items-start">
+          <div class="nbadge text-white flex-shrink-0 gold-glow" style="background:var(--gold)">5</div>
+          <div>
+            <p class="text-white font-800 text-base mb-2">สร้าง Triple Wins — ไม่ใช่ Zero-sum Game</p>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              TH8 ปฏิเสธ Engagement ที่มุ่งใช้ AI เพื่อปลดคนเพียงอย่างเดียว 
+              โมเดลที่ยั่งยืนคือ: ธุรกิจได้กำไร + ลูกค้าได้บริการดีขึ้น + พนักงานได้ทำงานที่มีคุณค่ามากขึ้น
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="chip chip-gold text-xs">Business Win</span>
+              <span class="chip chip-teal text-xs">Customer Win</span>
+              <span class="chip chip-blue text-xs">Employee Win</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Final statement -->
+    <div class="border border-amber-800 rounded-2xl p-8 text-center" style="background:rgba(212,160,23,.06)">
+      <p class="text-4xl mb-5">⚡</p>
+      <p class="text-white font-800 text-2xl leading-relaxed mb-4 max-w-2xl mx-auto">
+        "ในวันที่ AI กลายเป็นไฟฟ้า<br>
+        TH8 จะไม่ขายไฟฟ้า<br>
+        <span style="color:var(--gold)">แต่จะขายการตัดสินใจ</span><br>
+        ที่เปลี่ยนธุรกิจไทยจากข้างใน"
+      </p>
+      <p class="text-slate-400 text-sm max-w-xl mx-auto leading-relaxed mb-8">
+        เพราะสิ่งที่ขาดในตลาดไม่ใช่เทคโนโลยี ไม่ใช่เงินทุน และไม่ใช่ความต้องการ — 
+        แต่คือ <strong class="text-white">โมเดลธุรกิจที่เชื่อมทุกอย่างเข้าด้วยกัน และส่งมอบผลลัพธ์จริง</strong>
+      </p>
+      <div class="flex flex-wrap gap-2 justify-center">
+        <span class="chip chip-gold">#TH8DecisionIntelligence</span>
+        <span class="chip chip-teal">#DaaS</span>
+        <span class="chip chip-blue">#AIRaaS</span>
+        <span class="chip chip-lime">#PhysicalWorldAI</span>
+        <span class="chip chip-purple">#DataMoat</span>
+        <span class="chip chip-slate">#98PercentOpportunity</span>
+      </div>
+      <p class="text-slate-600 text-xs mt-6">TH8 Decision Intelligence · th8.ai · 2025</p>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เป็ด.AI — ทักษะที่แท้จริงของมนุษย์ในยุค AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { font-family: 'Prompt', sans-serif; }
+
+:root {
+  --duck-saffron:  #F5A623;
+  --duck-teal:     #0D5C63;
+  --duck-mint:     #4ECDC4;
+  --duck-cream:    #FAFAF7;
+  --duck-charcoal: #1C1C1E;
+  --duck-rust:     #C0392B;
+  --duck-sage:     #6B9E78;
+  --duck-sky:      #3B82F6;
+  --duck-purple:   #7C3AED;
+  --duck-warm:     #FFF8EE;
+}
+
+body { background: var(--duck-cream); color: var(--duck-charcoal); }
+
+/* ── HERO ── */
+.hero-bg {
+  background: var(--duck-teal);
+  position: relative; overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 90% 50%, rgba(78,205,196,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 5% 90%, rgba(245,166,35,.15) 0%, transparent 55%);
+}
+.hero-rel { position: relative; z-index: 1; }
+
+/* Duck waddle animation */
+@keyframes waddle {
+  0%   { transform: rotate(-4deg) translateY(0); }
+  25%  { transform: rotate(4deg)  translateY(-3px); }
+  50%  { transform: rotate(-4deg) translateY(0); }
+  75%  { transform: rotate(4deg)  translateY(-3px); }
+  100% { transform: rotate(-4deg) translateY(0); }
+}
+@keyframes float-in {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.duck-waddle { animation: waddle 1.4s ease-in-out infinite; display: inline-block; }
+.float-in    { animation: float-in .7s ease-out both; }
+
+/* ── Divider ── */
+.saffron-bar { width: 48px; height: 4px; background: var(--duck-saffron); border-radius: 2px; }
+.teal-bar    { width: 48px; height: 4px; background: var(--duck-mint);    border-radius: 2px; }
+
+/* ── Tags ── */
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 3px 12px; border-radius: 20px; letter-spacing: .4px;
+}
+.tag-saffron { background: #78350f; color: #fde68a; }
+.tag-teal    { background: #134e4a; color: #99f6e4; }
+.tag-blue    { background: #1e3a8a; color: #bfdbfe; }
+.tag-purple  { background: #4c1d95; color: #ddd6fe; }
+.tag-rust    { background: #7f1d1d; color: #fecaca; }
+.tag-sage    { background: #14532d; color: #bbf7d0; }
+.tag-outline { background: transparent; color: #64748b; border: 1.5px solid #cbd5e1; }
+
+/* ── Cards ── */
+.card { background: white; border-radius: 20px; box-shadow: 0 2px 16px rgba(28,28,30,.07); }
+.card-lift { transition: transform .2s, box-shadow .2s; }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(28,28,30,.13); }
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--duck-saffron);
+}
+
+/* ── Comparison bar ── */
+.shift-bar {
+  height: 10px; border-radius: 5px;
+  background: linear-gradient(90deg, #c0392b 0%, #f59e0b 50%, #0d9488 100%);
+}
+
+/* ── SIT Card ── */
+.sit-card {
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 2px 14px rgba(28,28,30,.08);
+  transition: transform .2s, box-shadow .2s;
+}
+.sit-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(28,28,30,.14); }
+.sit-head { padding: 22px 22px 16px; }
+.sit-body { background: white; padding: 16px 22px 22px; }
+
+/* ── MCQ Spectrum ── */
+.mcq-track {
+  height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg,
+    #3B82F6 0%, #3B82F6 33%,
+    #F5A623 33%, #F5A623 66%,
+    #0D9488 66%, #0D9488 100%);
+}
+.mcq-marker {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid white;
+  position: absolute; top: -8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+/* ── I vs T vs Duck shape ── */
+.shape-bar {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px;
+}
+.i-vertical {
+  width: 16px; border-radius: 4px;
+  background: #94a3b8;
+}
+.t-horizontal {
+  height: 16px; border-radius: 4px;
+  background: var(--duck-sky);
+}
+.duck-wide {
+  border-radius: 8px;
+  background: var(--duck-saffron);
+}
+
+/* ── Highlight boxes ── */
+.hl { border-radius: 14px; padding: 16px 20px; }
+.hl-saffron { background: #fffbeb; border-left: 4px solid var(--duck-saffron); }
+.hl-teal    { background: #f0fdfa; border-left: 4px solid var(--duck-mint); }
+.hl-blue    { background: #eff6ff; border-left: 4px solid var(--duck-sky); }
+.hl-purple  { background: #f5f3ff; border-left: 4px solid var(--duck-purple); }
+.hl-dark    { background: #0f172a; border-left: 4px solid var(--duck-saffron); }
+.hl-rust    { background: #fff1f2; border-left: 4px solid var(--duck-rust); }
+
+/* ── Quote ── */
+.duck-quote {
+  border-left: 4px solid var(--duck-saffron);
+  padding: 14px 18px;
+  background: var(--duck-warm);
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+}
+
+/* ── Cheatsheet box ── */
+.cheatsheet {
+  background: var(--duck-charcoal);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+/* Code block */
+.code-box {
+  background: #020617; color: #e2e8f0;
+  border-radius: 12px; padding: 16px 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px; line-height: 1.8;
+}
+.ck { color: #67e8f9; }
+.cv { color: #86efac; }
+.cs { color: #fde68a; }
+.cc { color: #475569; }
+
+/* ── Sticky nav ── */
+.snav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13,92,99,.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* ── Skill pill ── */
+.skill-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 30px; font-size: 12px; font-weight: 600;
+}
+
+/* Transition arrows in why-shift */
+.shift-arrow { font-size: 22px; color: #94a3b8; flex-shrink: 0; }
+
+/* ── Section backgrounds ── */
+.bg-cream   { background: var(--duck-cream); }
+.bg-white   { background: white; }
+.bg-warm    { background: var(--duck-warm); }
+.bg-teal    { background: var(--duck-teal); }
+.bg-charcoal{ background: var(--duck-charcoal); }
+
+/* ── Number badge ── */
+.n-badge {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 14px; flex-shrink: 0;
+}
+
+/* ── RAG/MCP visual ── */
+.layer-box {
+  border-radius: 12px; padding: 12px 16px;
+  border: 2px solid transparent;
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="snav">
+  <div class="max-w-4xl mx-auto px-5 py-2.5 flex gap-1 overflow-x-auto text-xs font-600 text-teal-200 whitespace-nowrap items-center">
+    <span class="text-yellow-300 font-900 mr-3 text-base">🦆</span>
+    <a href="#why"      class="hover:text-white px-2 py-1 rounded hover:bg-teal-700 transition">ทำไมต้องเป็นเป็ด?</a>
+    <span class="text-teal-600">·</span>
+    <a href="#anatomy"  class="hover:text-white px-2 py-1 rounded hover:bg-teal-700 transition">กายวิภาคเป็ด</a>
+    <span class="text-teal-600">·</span>
+    <a href="#sit"      class="hover:text-white px-2 py-1 rounded hover:bg-teal-700 transition">SIT Framework</a>
+    <span class="text-teal-600">·</span>
+    <a href="#mcq"      class="hover:text-white px-2 py-1 rounded hover:bg-teal-700 transition">MCQ Framework</a>
+    <span class="text-teal-600">·</span>
+    <a href="#rag"      class="hover:text-white px-2 py-1 rounded hover:bg-teal-700 transition">สมองทีม</a>
+    <span class="text-teal-600">·</span>
+    <a href="#cheat"    class="hover:text-white px-2 py-1 rounded hover:bg-teal-700 transition">Cheatsheet</a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero-bg text-white px-6 pt-20 pb-24">
+  <div class="hero-rel max-w-4xl mx-auto">
+
+    <div class="flex flex-wrap gap-2 mb-7">
+      <span class="tag tag-saffron">Future of Work</span>
+      <span class="tag tag-teal">AI Transformation</span>
+      <span class="tag tag-outline text-teal-200 border-teal-600">SIT · MCQ · RAG · MCP</span>
+    </div>
+
+    <div class="flex items-start gap-6 mb-8">
+      <div class="flex-1">
+        <h1 class="font-900 text-5xl md:text-7xl leading-none mb-3">
+          <span class="duck-waddle">🦆</span><br>
+          <span style="color:#F5A623">เป็ด.AI</span>
+        </h1>
+        <h2 class="font-700 text-2xl md:text-3xl text-teal-200 leading-snug mb-6">
+          ทักษะที่แท้จริงของมนุษย์<br>ในยุคเครื่องจักรฉลาด
+        </h2>
+        <p class="text-teal-100 text-base leading-relaxed max-w-xl">
+          เป็ดว่ายน้ำได้ บินได้ เดินได้ — ไม่ได้เก่งที่สุดในด้านใด
+          แต่ <strong class="text-white">ปรับตัวได้ทุกสภาพแวดล้อม</strong>
+          นี่คือโมเดลคนทำงานที่จะรอดในยุค AI
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 ability pills -->
+    <div class="flex flex-wrap gap-3">
+      <div class="flex items-center gap-2 bg-white bg-opacity-10 rounded-full px-4 py-2 text-sm font-600">
+        <span>🏊</span> ว่ายน้ำได้ · <span class="text-teal-200">Data & Tools</span>
+      </div>
+      <div class="flex items-center gap-2 bg-white bg-opacity-10 rounded-full px-4 py-2 text-sm font-600">
+        <span>✈️</span> บินได้ · <span class="text-yellow-200">Big Picture Thinking</span>
+      </div>
+      <div class="flex items-center gap-2 bg-white bg-opacity-10 rounded-full px-4 py-2 text-sm font-600">
+        <span>🚶</span> เดินได้ · <span class="text-green-200">Human Soft → Hard Skills</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ WHY SHIFT? ══════════════ -->
+<section class="bg-white px-6 py-20" id="why">
+  <div class="max-w-4xl mx-auto">
+    <div class="saffron-bar mb-4"></div>
+    <div class="eyebrow mb-3">ทำไมต้องเปลี่ยน?</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">จาก I-Shape → T-Shape → 🦆 Duck-Shape</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      ระบบการศึกษาสร้าง "ผู้เชี่ยวชาญ I-Shape" มาเป็นศตวรรษ แต่ตอนนี้ความเชี่ยวชาญเฉพาะทางแบบแคบๆ คือสิ่งที่ AI ทำได้ดีกว่ามนุษย์แล้ว
+    </p>
+
+    <!-- Shape comparison -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+      <!-- I-Shape -->
+      <div class="card p-6 border-2 border-gray-100 opacity-75">
+        <div class="flex justify-center mb-5">
+          <div class="shape-bar">
+            <div class="i-vertical" style="height:80px"></div>
+          </div>
+        </div>
+        <div class="tag tag-outline text-gray-500 mb-3">ยุคอดีต</div>
+        <h3 class="font-800 text-lg mb-2 text-gray-600">I-Shape Specialist</h3>
+        <p class="text-sm text-gray-500 leading-relaxed mb-4">
+          เชี่ยวชาญลึกในเรื่องเดียวมาก ตอบได้ดีว่า <strong>"ต้องทำอย่างไร"</strong>
+        </p>
+        <div class="hl hl-rust text-xs text-red-700">
+          ⚠️ AI ทำสิ่งนี้ได้ดีกว่า รวดเร็วกว่า และแม่นยำกว่าแล้ว
+        </div>
+      </div>
+
+      <!-- T-Shape -->
+      <div class="card p-6 border-2 border-blue-100">
+        <div class="flex justify-center mb-5">
+          <div class="flex flex-col items-center gap-1">
+            <div class="t-horizontal" style="width:80px"></div>
+            <div class="i-vertical" style="height:56px; background: var(--duck-sky)"></div>
+          </div>
+        </div>
+        <div class="tag tag-blue mb-3">ยุคเปลี่ยนผ่าน</div>
+        <h3 class="font-800 text-lg mb-2 text-blue-700">T-Shape Expert</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+          ลึกในด้านหนึ่ง พอรู้หลายด้าน แต่ยังเน้น <strong>"How-to"</strong> เป็นหลัก
+        </p>
+        <div class="hl hl-blue text-xs text-blue-700">
+          ✓ ดีขึ้น แต่ยังไม่พอสำหรับยุค AI เต็มรูปแบบ
+        </div>
+      </div>
+
+      <!-- Duck-Shape -->
+      <div class="card p-6 border-2 border-amber-300" style="background: var(--duck-warm)">
+        <div class="flex justify-center mb-5">
+          <!-- Duck silhouette SVG -->
+          <svg viewBox="0 0 80 80" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <ellipse cx="40" cy="52" rx="28" ry="20" fill="#F5A623"/>
+            <!-- Neck -->
+            <rect x="33" y="28" width="14" height="22" rx="7" fill="#F5A623"/>
+            <!-- Head -->
+            <circle cx="40" cy="24" r="13" fill="#F5A623"/>
+            <!-- Beak -->
+            <ellipse cx="52" cy="24" rx="8" ry="5" fill="#e67e22"/>
+            <!-- Eye -->
+            <circle cx="45" cy="20" r="2.5" fill="#1C1C1E"/>
+            <circle cx="46" cy="19" r="1" fill="white"/>
+            <!-- Wing hint -->
+            <ellipse cx="32" cy="52" rx="12" ry="8" fill="#e67e22" opacity=".5"/>
+            <!-- Feet -->
+            <rect x="32" y="70" width="6" height="4" rx="2" fill="#e67e22"/>
+            <rect x="42" y="70" width="6" height="4" rx="2" fill="#e67e22"/>
+          </svg>
+        </div>
+        <div class="tag tag-saffron mb-3">ยุค AI</div>
+        <h3 class="font-800 text-lg mb-2" style="color:#92400e">🦆 Duck-Shape</h3>
+        <p class="text-sm text-gray-700 leading-relaxed mb-4">
+          หลายทักษะ หลายมิติ ถามได้ว่า <strong>"จะทำอะไร"</strong> และ <strong>"ทำไป เพื่ออะไร"</strong> — ปล่อย "อย่างไร" ให้ AI
+        </p>
+        <div class="hl hl-saffron text-xs text-amber-800">
+          ✅ รอดได้ในทุกสภาพแวดล้อมของงาน
+        </div>
+      </div>
+
+    </div>
+
+    <!-- The Big Question Shift -->
+    <div class="card p-7 border-l-4 border-amber-400">
+      <p class="eyebrow mb-3">การเปลี่ยนคำถาม — นี่คือแก่นทั้งหมด</p>
+      <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+        <div class="flex-1 text-center">
+          <div class="bg-gray-100 rounded-2xl p-5">
+            <p class="text-3xl mb-2">❓</p>
+            <p class="font-800 text-xl text-gray-500 line-through">HOW?</p>
+            <p class="text-sm text-gray-400 mt-2">ต้องทำ<u>อย่างไร</u></p>
+            <div class="mt-3 text-xs bg-gray-200 rounded-lg px-3 py-1.5 text-gray-500 inline-block">AI ทำได้ดีกว่า</div>
+          </div>
+        </div>
+        <div class="shift-arrow text-4xl">→</div>
+        <div class="flex-1 text-center">
+          <div class="rounded-2xl p-5" style="background:var(--duck-warm)">
+            <p class="text-3xl mb-2">🎯</p>
+            <p class="font-900 text-xl" style="color:var(--duck-teal)">WHAT? WHY?</p>
+            <p class="text-sm text-gray-600 mt-2">จะทำ<u>อะไร</u> และ<u>เพื่ออะไร</u></p>
+            <div class="mt-3 text-xs rounded-lg px-3 py-1.5 inline-block font-700" style="background:#fde68a; color:#78350f">มนุษย์ยังเป็นเจ้าของ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DUCK ANATOMY ══════════════ -->
+<section class="bg-cream px-6 py-20" id="anatomy">
+  <div class="max-w-4xl mx-auto">
+    <div class="saffron-bar mb-4"></div>
+    <div class="eyebrow mb-3">กายวิภาคของเป็ด.AI</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">เป็ดสร้างจาก 3 ทักษะหลัก</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      ไม่ใช่แค่ทักษะ "เพิ่มเติม" — นี่คือ <strong>โครงสร้างใหม่</strong> ของคนทำงานที่จะเกี่ยวข้องกับ AI
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+
+      <!-- Duck diagram SVG -->
+      <div class="card p-8 flex flex-col items-center">
+        <p class="text-xs font-700 text-gray-400 uppercase tracking-wider mb-6">กายวิภาคเป็ด.AI</p>
+        <div class="relative" style="width:280px; height:320px">
+
+          <!-- Big Duck SVG with labels -->
+          <svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <!-- Body - Large, represents AI tools/execution -->
+            <ellipse cx="140" cy="210" rx="90" ry="70" fill="#F5A623" opacity=".9"/>
+            <!-- Body label area -->
+            <text x="140" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">✈️ ว่ายน้ำ · หมวก 🏊</text>
+            <text x="140" y="216" text-anchor="middle" font-size="9" fill="#92400e">ใช้ AI Tools ได้หลากหลาย</text>
+            <text x="140" y="230" text-anchor="middle" font-size="9" fill="#92400e">เลือก Tools ถูกต้องตรงงาน</text>
+
+            <!-- Wing left - "Walk" grounding -->
+            <ellipse cx="65" cy="220" rx="38" ry="24" fill="#e67e22" opacity=".75"/>
+            <text x="65" y="216" text-anchor="middle" font-size="9" font-weight="700" fill="white">🚶 เดิน</text>
+            <text x="65" y="228" text-anchor="middle" font-size="8" fill="#fff8">Human Skills</text>
+            <text x="65" y="238" text-anchor="middle" font-size="8" fill="#fff8">Empathy·Ethics</text>
+
+            <!-- Wing right - "Fly" vision -->
+            <ellipse cx="215" cy="220" rx="38" ry="24" fill="#0D5C63" opacity=".85"/>
+            <text x="215" y="216" text-anchor="middle" font-size="9" font-weight="700" fill="white">✈️ บิน</text>
+            <text x="215" y="228" text-anchor="middle" font-size="8" fill="#99f6e4">Big Picture</text>
+            <text x="215" y="238" text-anchor="middle" font-size="8" fill="#99f6e4">WHAT · WHY</text>
+
+            <!-- Neck -->
+            <rect x="116" y="112" width="48" height="68" rx="24" fill="#F5A623" opacity=".9"/>
+
+            <!-- Head - "Think" center -->
+            <circle cx="140" cy="95" r="46" fill="#F5A623"/>
+            <!-- Brain glow -->
+            <circle cx="140" cy="88" r="28" fill="#fde68a" opacity=".6"/>
+            <text x="140" y="83" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">🧠 HEAD</text>
+            <text x="140" y="97" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">What &amp; Why</text>
+            <text x="140" y="109" text-anchor="middle" font-size="8" fill="#92400e">Vision · Judgment</text>
+
+            <!-- Beak -->
+            <ellipse cx="180" cy="92" rx="26" ry="14" fill="#e67e22"/>
+            <text x="180" y="96" text-anchor="middle" font-size="9" font-weight="700" fill="white">💬 Prompt</text>
+
+            <!-- Eye -->
+            <circle cx="162" cy="78" r="7" fill="#1C1C1E"/>
+            <circle cx="164" cy="76" r="2.5" fill="white"/>
+
+            <!-- Feet - Execution layer -->
+            <rect x="110" y="276" width="22" height="12" rx="5" fill="#c05621"/>
+            <rect x="148" y="276" width="22" height="12" rx="5" fill="#c05621"/>
+            <text x="140" y="272" text-anchor="middle" font-size="9" fill="#78350f" font-weight="700">⚙️ Execute (AI)</text>
+
+            <!-- Dotted outline label lines -->
+            <!-- Left wing line -->
+            <line x1="30" y1="220" x2="10" y2="240" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3"/>
+            <!-- Right wing line -->
+            <line x1="250" y1="220" x2="270" y2="240" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3"/>
+          </svg>
+
+          <!-- External labels -->
+          <div class="absolute text-xs text-gray-500 font-600" style="left:-4px; top:192px">
+            Soft→<br>Hard<br>Skills
+          </div>
+          <div class="absolute text-xs text-gray-500 font-600 text-right" style="right:-4px; top:192px">
+            Strategic<br>Thinking<br>Leadership
+          </div>
+        </div>
+
+        <div class="mt-4 text-center">
+          <p class="text-xs text-gray-400 italic">เป็ดไม่ต้องเก่งที่สุดในด้านใดด้านหนึ่ง<br>แต่ปรับตัวได้ทุกสภาพแวดล้อม</p>
+        </div>
+      </div>
+
+      <!-- 3 Skills Breakdown -->
+      <div class="space-y-5">
+
+        <!-- Skill 1: Swim -->
+        <div class="card card-lift p-5 border-l-4" style="border-color: var(--duck-mint)">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style="background:#f0fdfa">🏊</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2 flex-wrap">
+                <p class="font-800 text-base" style="color:var(--duck-teal)">ว่ายน้ำ · AI Tool Fluency</p>
+                <span class="tag tag-teal text-xs">ทักษะใหม่</span>
+              </div>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                รู้จักและใช้ AI Tools ได้หลากหลาย — ไม่ต้องเก่งเขียนโค้ด แต่ต้องรู้ว่าเครื่องมือไหนใช้กับงานไหน เลือก "ยานพาหนะ" ให้ถูกกับ "เส้นทาง"
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-pill bg-teal-50 text-teal-700">Prompt Engineering</span>
+                <span class="skill-pill bg-teal-50 text-teal-700">AI Tool Selection</span>
+                <span class="skill-pill bg-teal-50 text-teal-700">RAG / MCP Setup</span>
+                <span class="skill-pill bg-teal-50 text-teal-700">Context Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 2: Fly -->
+        <div class="card card-lift p-5 border-l-4" style="border-color: var(--duck-teal)">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style="background:#f0f4f8">✈️</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2 flex-wrap">
+                <p class="font-800 text-base" style="color:#1e3a8a">บิน · Big Picture Thinking</p>
+                <span class="tag tag-blue text-xs">ทักษะยุทธศาสตร์</span>
+              </div>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                มองเห็นภาพรวม ตั้งคำถาม WHAT และ WHY ก่อนลงมือทำ — เหมือนกัปตันที่กำหนดปลายทาง แล้วปล่อยให้ AI เป็น "Autopilot" ขับเครื่อง
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-pill bg-blue-50 text-blue-700">Strategic Thinking</span>
+                <span class="skill-pill bg-blue-50 text-blue-700">Systems Thinking</span>
+                <span class="skill-pill bg-blue-50 text-blue-700">Problem Framing</span>
+                <span class="skill-pill bg-blue-50 text-blue-700">Vision Setting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 3: Walk -->
+        <div class="card card-lift p-5 border-l-4" style="border-color: var(--duck-saffron)">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style="background:var(--duck-warm)">🚶</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2 flex-wrap">
+                <p class="font-800 text-base" style="color:#92400e">เดิน · Human Hard Skills (EPOCH)</p>
+                <span class="tag tag-saffron text-xs">Soft → Hard</span>
+              </div>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                ทักษะ "อ่อน" ที่กลายเป็น "แข็ง" — สิ่งที่ AI ทำไม่ได้ และกลายเป็นสิ่งหายากที่สุดในโลก AI
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-pill bg-amber-50 text-amber-700">Empathy 🫀</span>
+                <span class="skill-pill bg-amber-50 text-amber-700">Creativity 🎨</span>
+                <span class="skill-pill bg-amber-50 text-amber-700">Ethics ⚖️</span>
+                <span class="skill-pill bg-amber-50 text-amber-700">Communication 💬</span>
+                <span class="skill-pill bg-amber-50 text-amber-700">Leadership 🧭</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership insight -->
+        <div class="hl hl-saffron">
+          <p class="font-700 text-amber-800 text-sm mb-1">🧭 Leadership ตั้งแต่วันแรก</p>
+          <p class="text-xs text-amber-700 leading-relaxed">
+            พนักงานใหม่ที่เพิ่งเริ่มงานต้องมีความเป็นผู้นำทันที เพราะ <strong>"ลูกน้อง"</strong> คนแรกที่ต้องสั่งงาน วางแผน และ QC ผลลัพธ์ คือ <strong>AI ในมือตัวเอง</strong>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SIT FRAMEWORK ══════════════ -->
+<section class="bg-white px-6 py-20" id="sit">
+  <div class="max-w-4xl mx-auto">
+    <div class="saffron-bar mb-4"></div>
+    <div class="eyebrow mb-3">Framework ที่ 1</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-2">SIT Framework</h2>
+    <p class="text-slate-600 text-base mb-2">Systematic Inventive Thinking for Work Design</p>
+    <p class="text-slate-500 text-base max-w-2xl mb-3">
+      กรอบคำถาม 5 ข้อที่ช่วยวิเคราะห์ว่ากระบวนการทำงานไหน ควรใช้ AI อย่างไร — เอาไปถามงานตัวเองได้ทันที
+    </p>
+    <div class="hl hl-teal mb-10 max-w-2xl">
+      <p class="text-teal-800 text-sm"><strong>วิธีใช้:</strong> นำงานที่ทำอยู่ มาถามคำถาม S → I → T ทีละข้อ แล้วออกแบบว่า AI จะเข้ามาช่วยจุดไหน</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- S - Subtract -->
+      <div class="sit-card">
+        <div class="sit-head" style="background:linear-gradient(135deg,#7f1d1d,#dc2626)">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-white bg-opacity-20 flex items-center justify-center font-900 text-white text-lg">S</div>
+            <div>
+              <p class="text-white font-800 text-lg">Subtract</p>
+              <p class="text-red-200 text-xs">ตัดออก / โยนให้ AI</p>
+            </div>
+          </div>
+          <p class="text-red-100 text-xs">🔸 คำถาม:</p>
+          <p class="text-white text-sm font-600 italic">"งานไหนที่น่าเบื่อที่สุดและไม่จำเป็นต้องใช้คน?"</p>
+        </div>
+        <div class="sit-body">
+          <p class="text-sm text-gray-600 leading-relaxed mb-3">
+            ระบุขั้นตอนที่ไร้ประโยชน์ น่าเบื่อ หรือเป็นแค่การ "ถ่ายทอดข้อมูล" — แล้วยกให้ AI ทำแทน <strong>100%</strong>
+          </p>
+          <div class="space-y-2 text-xs">
+            <div class="flex gap-2 items-start">
+              <span class="text-red-400 font-700 flex-shrink-0">Before:</span>
+              <span class="text-gray-500">KAM กรอก Order ใน Excel → ส่งอีเมล → รอตอบ</span>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-green-600 font-700 flex-shrink-0">After:</span>
+              <span class="text-gray-700">AI รับ Order จาก LINE → Confirm อัตโนมัติ ≤30วิ</span>
+            </div>
+          </div>
+          <div class="mt-3 bg-red-50 rounded-lg px-3 py-2 text-xs text-red-600 font-600">
+            💡 FMCG: Invoice matching · Sell-out report formatting · Email scheduling
+          </div>
+        </div>
+      </div>
+
+      <!-- M - Multiply -->
+      <div class="sit-card">
+        <div class="sit-head" style="background:linear-gradient(135deg,#14532d,#16a34a)">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-white bg-opacity-20 flex items-center justify-center font-900 text-white text-lg">M</div>
+            <div>
+              <p class="text-white font-800 text-lg">Multiply</p>
+              <p class="text-green-200 text-xs">ขยายผล 1 → หลาย</p>
+            </div>
+          </div>
+          <p class="text-green-100 text-xs">🔸 คำถาม:</p>
+          <p class="text-white text-sm font-600 italic">"งานนี้ทำครั้งเดียว AI ขยายได้กี่อย่าง?"</p>
+        </div>
+        <div class="sit-body">
+          <p class="text-sm text-gray-600 leading-relaxed mb-3">
+            ลงทุน "ทำ" เพียงครั้งเดียว แล้วให้ AI แปลงและขยายผลไปหลายรูปแบบพร้อมกัน
+          </p>
+          <div class="bg-green-50 rounded-xl p-3 text-xs mb-3">
+            <p class="font-700 text-green-700 mb-2">📹 บันทึกประชุม 1 ครั้ง → AI สร้าง:</p>
+            <div class="grid grid-cols-2 gap-1 text-green-600">
+              <span>✓ สรุปประชุม</span>
+              <span>✓ Action Items</span>
+              <span>✓ บทความ LinkedIn</span>
+              <span>✓ Email Recap</span>
+              <span>✓ Slide Deck</span>
+              <span>✓ Project Brief</span>
+            </div>
+          </div>
+          <div class="bg-green-50 rounded-lg px-3 py-2 text-xs text-green-700 font-600">
+            💡 Manufacturing: วิดีโอ SOP 1 ชิ้น → Training guide + Checklist + FAQ
+          </div>
+        </div>
+      </div>
+
+      <!-- D - Divide -->
+      <div class="sit-card">
+        <div class="sit-head" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-white bg-opacity-20 flex items-center justify-center font-900 text-white text-lg">D</div>
+            <div>
+              <p class="text-white font-800 text-lg">Divide</p>
+              <p class="text-blue-200 text-xs">แบ่งชั้น ส่งต่อ AI</p>
+            </div>
+          </div>
+          <p class="text-blue-100 text-xs">🔸 คำถาม:</p>
+          <p class="text-white text-sm font-600 italic">"งานซับซ้อนนี้ แบ่งเป็นชั้นได้ไหม?"</p>
+        </div>
+        <div class="sit-body">
+          <p class="text-sm text-gray-600 leading-relaxed mb-3">
+            แยกงานออกเป็นส่วน — ส่วนที่ซ้ำซาก ให้ AI ทำ · ส่วนที่ต้องคิดสูง ให้คนทำ
+          </p>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded bg-gray-300 flex-shrink-0"></div>
+              <p class="text-xs text-gray-500">รวบรวมข้อมูล → <span class="font-700 text-blue-600">AI ทำ</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded bg-blue-200 flex-shrink-0"></div>
+              <p class="text-xs text-gray-500">วิเคราะห์เบื้องต้น → <span class="font-700 text-blue-600">AI ทำ</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded flex-shrink-0" style="background:var(--duck-saffron)"></div>
+              <p class="text-xs text-gray-700 font-600">ตัดสินใจเชิงกลยุทธ์ → <span style="color:var(--duck-teal)">คนทำ</span></p>
+            </div>
+          </div>
+          <div class="mt-3 bg-blue-50 rounded-lg px-3 py-2 text-xs text-blue-700 font-600">
+            💡 F&B: AI รวบรวม + วิเคราะห์ Customer Review → เชฟตัดสินใจปรับ Menu
+          </div>
+        </div>
+      </div>
+
+      <!-- U - Unify -->
+      <div class="sit-card">
+        <div class="sit-head" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-white bg-opacity-20 flex items-center justify-center font-900 text-white text-lg">U</div>
+            <div>
+              <p class="text-white font-800 text-lg">Unify</p>
+              <p class="text-purple-200 text-xs">รวมศูนย์ข้อมูล</p>
+            </div>
+          </div>
+          <p class="text-purple-100 text-xs">🔸 คำถาม:</p>
+          <p class="text-white text-sm font-600 italic">"ข้อมูลที่กระจัดกระจายอยู่ที่ไหน รวมได้ไหม?"</p>
+        </div>
+        <div class="sit-body">
+          <p class="text-sm text-gray-600 leading-relaxed mb-3">
+            ดึงข้อมูลจากหลายแผนกที่เคยแยกกันอยู่มารวมกัน เพื่อให้ AI เห็นภาพรวมและทุกคนทำงานร่วมกันได้
+          </p>
+          <div class="flex gap-2 items-center flex-wrap text-xs mb-3">
+            <span class="bg-purple-50 text-purple-600 rounded-lg px-2 py-1 font-600">Sales Data</span>
+            <span class="text-gray-300">+</span>
+            <span class="bg-purple-50 text-purple-600 rounded-lg px-2 py-1 font-600">Stock Data</span>
+            <span class="text-gray-300">+</span>
+            <span class="bg-purple-50 text-purple-600 rounded-lg px-2 py-1 font-600">Finance Data</span>
+            <span class="text-gray-300">→</span>
+            <span class="rounded-lg px-2 py-1 font-700 text-white" style="background:var(--duck-teal)">AI ดู Whole Picture</span>
+          </div>
+          <div class="bg-purple-50 rounded-lg px-3 py-2 text-xs text-purple-700 font-600">
+            💡 เครื่องมือ: MCP Server · Unified Data Lake · Context Engineering
+          </div>
+        </div>
+      </div>
+
+      <!-- A - Attribute/Dependency -->
+      <div class="sit-card md:col-span-2">
+        <div class="sit-head" style="background:linear-gradient(135deg,#065f46,#0d9488)">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-white bg-opacity-20 flex items-center justify-center font-900 text-white text-lg">A</div>
+            <div>
+              <p class="text-white font-800 text-lg">Attribute / Dependency</p>
+              <p class="text-teal-200 text-xs">สร้างเงื่อนไขอัจฉริยะ</p>
+            </div>
+          </div>
+          <p class="text-teal-100 text-xs">🔸 คำถาม:</p>
+          <p class="text-white text-sm font-600 italic">"ถ้า [เงื่อนไขนี้] → ให้ AI ทำ / ถ้า [เงื่อนไขนั้น] → ส่งให้คนตัดสินใจ"</p>
+        </div>
+        <div class="sit-body">
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            ออกแบบ "Rule Engine" ที่ฉลาด — AI ตัดสินใจได้เองในกรอบที่กำหนด แต่ส่งต่อมนุษย์เมื่อเกินขีดจำกัด ลดคอขวด ไม่เสียเวลา
+          </p>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-green-50 rounded-xl p-3 text-xs border border-green-200">
+              <p class="font-700 text-green-700 mb-2">✅ AI อนุมัติได้เลย</p>
+              <ul class="text-gray-600 space-y-1">
+                <li>• Order มูลค่า ≤ 50,000 บาท</li>
+                <li>• Distributor ที่มีประวัติดี</li>
+                <li>• SKU ที่มี Stock เพียงพอ</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-3 text-xs border border-amber-200">
+              <p class="font-700 text-amber-700 mb-2">⚡ AI ทำ + แจ้ง KAM</p>
+              <ul class="text-gray-600 space-y-1">
+                <li>• Order 50K–500K บาท</li>
+                <li>• SKU ที่ Stock ต่ำกว่า 30%</li>
+                <li>• ลูกค้าใหม่ที่ยังไม่ verified</li>
+              </ul>
+            </div>
+            <div class="bg-red-50 rounded-xl p-3 text-xs border border-red-200">
+              <p class="font-700 text-red-700 mb-2">🛑 รอมนุษย์อนุมัติ</p>
+              <ul class="text-gray-600 space-y-1">
+                <li>• Order มูลค่า &gt; 500,000 บาท</li>
+                <li>• ขอ Credit Term พิเศษ</li>
+                <li>• ข้อมูลขัดแย้งกัน (&gt;2 จุด)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIT Summary bar -->
+    <div class="mt-8 card p-5">
+      <p class="text-xs font-700 text-gray-500 uppercase tracking-wider mb-3">S·M·D·U·A — จำง่ายๆ ว่า "สมดุล"</p>
+      <div class="flex gap-3 items-center flex-wrap">
+        <div class="flex items-center gap-2 text-sm">
+          <span class="w-8 h-8 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-900">S</span>
+          <span class="text-gray-600">ตัดออก</span>
+        </div>
+        <span class="text-gray-300 text-lg">→</span>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="w-8 h-8 rounded-lg bg-green-100 text-green-700 flex items-center justify-center font-900">M</span>
+          <span class="text-gray-600">คูณผล</span>
+        </div>
+        <span class="text-gray-300 text-lg">→</span>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-900">D</span>
+          <span class="text-gray-600">แบ่งชั้น</span>
+        </div>
+        <span class="text-gray-300 text-lg">→</span>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-900">U</span>
+          <span class="text-gray-600">รวมศูนย์</span>
+        </div>
+        <span class="text-gray-300 text-lg">→</span>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-900">A</span>
+          <span class="text-gray-600">ตั้งเงื่อนไข</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MCQ FRAMEWORK ══════════════ -->
+<section class="bg-warm px-6 py-20" id="mcq">
+  <div class="max-w-4xl mx-auto">
+    <div class="saffron-bar mb-4"></div>
+    <div class="eyebrow mb-3">Framework ที่ 2</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-2">MCQ Framework</h2>
+    <p class="text-slate-600 text-base mb-2">Man · Co-pilot · Quality Assurance</p>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      แต่ละงานใช้ AI มากน้อยแค่ไหน? MCQ คือสเปกตรัมที่ช่วยตัดสินใจ — ตั้งแต่ "คนนำ 100%" ถึง "AI นำ คนคุมคุณภาพ"
+    </p>
+
+    <!-- Spectrum bar -->
+    <div class="card p-6 mb-8">
+      <p class="text-xs font-700 text-gray-500 uppercase tracking-wider mb-4">สเปกตรัม M → C → Q</p>
+      <div class="relative mb-8">
+        <div class="mcq-track"></div>
+        <!-- M marker -->
+        <div class="mcq-marker bg-blue-600 text-white" style="left: calc(16% - 14px)">M</div>
+        <!-- C marker -->
+        <div class="mcq-marker text-white" style="left: calc(50% - 14px); background:var(--duck-saffron)">C</div>
+        <!-- Q marker -->
+        <div class="mcq-marker text-white" style="left: calc(83% - 14px); background:var(--duck-teal)">Q</div>
+      </div>
+      <div class="grid grid-cols-3 gap-4 text-center text-xs mt-4">
+        <p class="text-blue-600 font-700">มนุษย์นำ</p>
+        <p class="font-700" style="color:var(--duck-saffron)">ทำงานร่วมกัน</p>
+        <p class="font-700" style="color:var(--duck-teal)">AI นำ</p>
+      </div>
+    </div>
+
+    <!-- 3 MCQ cards -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- M - Man -->
+      <div class="card card-lift overflow-hidden">
+        <div class="h-2 bg-blue-500"></div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center">
+              <span class="font-900 text-2xl text-blue-700">M</span>
+            </div>
+            <div>
+              <p class="font-800 text-lg text-blue-700">Man</p>
+              <p class="text-xs text-blue-500">มนุษย์นำ 100%</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            งานที่ต้องใช้ <strong>ความเป็นมนุษย์อย่างเต็มที่</strong> — ความเห็นอกเห็นใจ จริยธรรม วิจารณญาณที่ละเอียดอ่อน AI เข้าไม่ได้
+          </p>
+          <div class="space-y-2 text-xs text-gray-600">
+            <div class="flex gap-2"><span>🫀</span><span>ประคับประคองจิตใจลูกค้า</span></div>
+            <div class="flex gap-2"><span>⚖️</span><span>เจรจาไกล่เกลี่ยความขัดแย้ง</span></div>
+            <div class="flex gap-2"><span>🤝</span><span>สร้างความสัมพันธ์เชิงกลยุทธ์</span></div>
+            <div class="flex gap-2"><span>🧭</span><span>ตัดสินใจที่มีผลด้านจริยธรรม</span></div>
+            <div class="flex gap-2"><span>🎨</span><span>งานสร้างสรรค์ที่ต้องการอัตลักษณ์</span></div>
+          </div>
+          <div class="mt-4 bg-blue-50 rounded-xl p-3 text-xs">
+            <p class="font-700 text-blue-700">AI Role: ไม่เข้าแทรกแซง</p>
+            <p class="text-blue-600 mt-1">อย่างมากคือ "นักบินผู้ช่วย" ที่ส่งข้อมูลให้</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- C - Co-pilot -->
+      <div class="card card-lift overflow-hidden" style="border: 2px solid var(--duck-saffron)">
+        <div class="h-2" style="background:var(--duck-saffron)"></div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:var(--duck-warm)">
+              <span class="font-900 text-2xl" style="color:var(--duck-saffron)">C</span>
+            </div>
+            <div>
+              <p class="font-800 text-lg" style="color:#92400e">Co-pilot</p>
+              <p class="text-xs text-amber-500">คนและ AI บินด้วยกัน</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            <strong>ทำงานคู่ขนาน</strong> — AI ร่าง วิเคราะห์ เตรียม มนุษย์ตรวจ ปรับ และประทับตราขั้นสุดท้าย
+          </p>
+          <div class="bg-amber-50 rounded-xl p-3 mb-3 text-xs">
+            <p class="font-700 text-amber-800 mb-2">✈️ เหมือน Autopilot บนเครื่องบิน</p>
+            <div class="space-y-1 text-amber-700">
+              <p>AI: ขับ + Monitor + แก้ Turbulence</p>
+              <p>คน: กำหนดปลายทาง + Override เมื่อฉุกเฉิน</p>
+            </div>
+          </div>
+          <div class="space-y-2 text-xs text-gray-600">
+            <div class="flex gap-2"><span>📝</span><span>AI ร่าง Proposal → คนปรับและส่ง</span></div>
+            <div class="flex gap-2"><span>📊</span><span>AI วิเคราะห์ Data → คนสรุป Insight</span></div>
+            <div class="flex gap-2"><span>💼</span><span>AI หา Research → คนนำเสนอ Board</span></div>
+          </div>
+          <div class="mt-4 rounded-xl p-3 text-xs" style="background:var(--duck-warm)">
+            <p class="font-700 text-amber-800">AI Role: Draft + Analyze + Suggest</p>
+            <p class="text-amber-700 mt-1">Human Role: Review + Decide + Approve</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q - Quality -->
+      <div class="card card-lift overflow-hidden">
+        <div class="h-2" style="background:var(--duck-teal)"></div>
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:#f0fdfa">
+              <span class="font-900 text-2xl" style="color:var(--duck-teal)">Q</span>
+            </div>
+            <div>
+              <p class="font-800 text-lg" style="color:var(--duck-teal)">Quality Assurance</p>
+              <p class="text-xs" style="color:var(--duck-mint)">AI นำ คนคุมคุณภาพ</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            AI ทำงาน <strong>ตั้งแต่ต้นจนจบ</strong> อัตโนมัติ มนุษย์ทำหน้าที่ <strong>ตรวจสอบ QC</strong> เป็นระยะ ป้องกันความผิดพลาด
+          </p>
+          <div class="space-y-2 text-xs text-gray-600">
+            <div class="flex gap-2"><span>📦</span><span>Order Processing อัตโนมัติ</span></div>
+            <div class="flex gap-2"><span>📊</span><span>Report Auto-generate ทุกสัปดาห์</span></div>
+            <div class="flex gap-2"><span>🔔</span><span>Stock Alert แจ้งเตือนอัตโนมัติ</span></div>
+            <div class="flex gap-2"><span>📋</span><span>Compliance Check ตาม Rules</span></div>
+            <div class="flex gap-2"><span>🧾</span><span>Invoice Matching 24/7</span></div>
+          </div>
+          <div class="mt-4 rounded-xl p-3 text-xs" style="background:#f0fdfa">
+            <p class="font-700" style="color:var(--duck-teal)">AI Role: ทำทั้งหมด</p>
+            <p class="text-teal-600 mt-1">Human Role: Dashboard Review + Spot Check</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MCQ Mapping table -->
+    <div class="mt-8 card p-6">
+      <p class="font-700 text-gray-700 mb-5 text-sm">🗺️ จัดงานใน FMCG / Manufacturing ให้ตรง MCQ</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs" style="min-width:500px">
+          <thead>
+            <tr class="bg-gray-50">
+              <th class="text-left p-3 text-gray-500 font-700">งาน</th>
+              <th class="p-3 text-blue-600 font-700">M</th>
+              <th class="p-3 font-700" style="color:var(--duck-saffron)">C</th>
+              <th class="p-3 font-700" style="color:var(--duck-teal)">Q</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr><td class="p-3 text-gray-700">Key Account Negotiation</td><td class="p-3 text-center text-blue-600 font-700">✓</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center text-gray-300">–</td></tr>
+            <tr class="bg-gray-50"><td class="p-3 text-gray-700">Customer Complaint Handling</td><td class="p-3 text-center text-blue-600 font-700">✓</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center text-gray-300">–</td></tr>
+            <tr><td class="p-3 text-gray-700">Strategic Presentation ต่อ Board</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center font-700" style="color:var(--duck-saffron)">✓</td><td class="p-3 text-center text-gray-300">–</td></tr>
+            <tr class="bg-gray-50"><td class="p-3 text-gray-700">Demand Forecast Analysis</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center font-700" style="color:var(--duck-saffron)">✓</td><td class="p-3 text-center text-gray-300">–</td></tr>
+            <tr><td class="p-3 text-gray-700">Order Processing (Distributor)</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center font-700" style="color:var(--duck-teal)">✓</td></tr>
+            <tr class="bg-gray-50"><td class="p-3 text-gray-700">Sell-out Weekly Report</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center font-700" style="color:var(--duck-teal)">✓</td></tr>
+            <tr><td class="p-3 text-gray-700">Invoice Matching</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center text-gray-300">–</td><td class="p-3 text-center font-700" style="color:var(--duck-teal)">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ RAG / MCP ══════════════ -->
+<section class="bg-white px-6 py-20" id="rag">
+  <div class="max-w-4xl mx-auto">
+    <div class="saffron-bar mb-4"></div>
+    <div class="eyebrow mb-3">โครงสร้างพื้นฐาน</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">สมองของทีม:<br>RAG → MCP</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      AI ฉลาดแค่ไหนขึ้นอยู่กับ <strong>"ความรู้ที่ให้มัน"</strong> — นี่คือวิธีสร้าง Knowledge Base ให้ทีม โดยไม่ต้องรอ IT
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- RAG Column -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center font-900 text-blue-700 text-lg">RAG</div>
+          <div>
+            <p class="font-800 text-gray-800">Retrieval-Augmented Generation</p>
+            <p class="text-xs text-gray-500">เริ่มต้นได้เลย · ไม่ต้องรอ IT Budget</p>
+          </div>
+        </div>
+
+        <!-- RAG layers visual -->
+        <div class="space-y-2 mb-5">
+          <div class="layer-box" style="background:#eff6ff; border-color:#bfdbfe">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🤖</span>
+              <div>
+                <p class="text-xs font-700 text-blue-700">LLM (AI Model)</p>
+                <p class="text-xs text-blue-600">Claude · GPT-4 · Gemini</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center text-gray-300 text-lg">↕</div>
+          <div class="layer-box" style="background:#f0fdf4; border-color:#bbf7d0">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🔍</span>
+              <div>
+                <p class="text-xs font-700 text-green-700">Retrieval Layer</p>
+                <p class="text-xs text-green-600">ค้นหาข้อมูลที่เกี่ยวข้องก่อนตอบ</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center text-gray-300 text-lg">↕</div>
+          <div class="layer-box" style="background:#fef9c3; border-color:#fde047">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">📚</span>
+              <div>
+                <p class="text-xs font-700 text-yellow-700">Knowledge Base (ทำได้เลย)</p>
+                <p class="text-xs text-yellow-600">Notion · NotebookLM · Google Drive · Confluence</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center text-gray-300 text-lg">↑</div>
+          <div class="layer-box" style="background:#fef2f2; border-color:#fecaca">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">📁</span>
+              <div>
+                <p class="text-xs font-700 text-red-700">องค์ความรู้ของทีม</p>
+                <p class="text-xs text-red-600">Policy · SOP · บทเรียน · Case Study · Meeting Notes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hl hl-blue text-sm">
+          <p class="font-700 text-blue-800 mb-1">💡 เริ่มได้ตอนนี้เลย</p>
+          <p class="text-blue-700 text-xs leading-relaxed">
+            แต่ละทีมไม่ต้องรอ IT — เริ่มด้วยการรวม SOP, นโยบาย, บทเรียนสำคัญลงใน Notion หรือ NotebookLM แล้วให้ AI ดึงข้อมูลนั้นตอบคำถามในบริบทงานจริง
+          </p>
+        </div>
+      </div>
+
+      <!-- MCP Column -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center font-900 text-teal-700 text-base" style="background:#f0fdfa">MCP</div>
+          <div>
+            <p class="font-800 text-gray-800">Model Context Protocol</p>
+            <p class="text-xs text-gray-500">อนาคต · เชื่อมทุก AI เข้ากับทุกระบบ</p>
+          </div>
+        </div>
+
+        <!-- MCP diagram -->
+        <div class="space-y-2 mb-5">
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="rounded-xl p-2 text-center font-600 text-blue-700 bg-blue-50 border border-blue-200">Claude</div>
+            <div class="rounded-xl p-2 text-center font-600 text-green-700 bg-green-50 border border-green-200">GPT-4o</div>
+            <div class="rounded-xl p-2 text-center font-600 text-purple-700 bg-purple-50 border border-purple-200">Gemini</div>
+          </div>
+          <div class="flex justify-center">
+            <div class="text-gray-300 text-sm">↓ ทุก AI Model</div>
+          </div>
+          <div class="layer-box text-center" style="background:#0f172a; border-color:var(--duck-mint)">
+            <p class="font-800 text-white text-sm">⚡ MCP Server</p>
+            <p class="text-teal-300 text-xs mt-1">มาตรฐานสากลเชื่อมต่อ AI ↔ ระบบองค์กร</p>
+          </div>
+          <div class="flex justify-center">
+            <div class="text-gray-300 text-sm">↓ เชื่อมต่อปลอดภัย</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl p-2 text-center font-600 text-gray-700 bg-gray-50 border border-gray-200">ERP / SAP</div>
+            <div class="rounded-xl p-2 text-center font-600 text-gray-700 bg-gray-50 border border-gray-200">CRM</div>
+            <div class="rounded-xl p-2 text-center font-600 text-gray-700 bg-gray-50 border border-gray-200">Data Warehouse</div>
+            <div class="rounded-xl p-2 text-center font-600 text-gray-700 bg-gray-50 border border-gray-200">LINE / Slack</div>
+          </div>
+        </div>
+
+        <div class="hl hl-teal text-sm">
+          <p class="font-700 text-teal-800 mb-1">🔭 MCP = "ปลั๊กมาตรฐาน" ของ AI</p>
+          <p class="text-teal-700 text-xs leading-relaxed">
+            เหมือนที่ USB-C เป็นมาตรฐานสำหรับชาร์จ MCP เป็นมาตรฐานให้ AI ทุกค่ายเชื่อมต่อกับระบบองค์กรได้อย่างปลอดภัยและ Seamless
+          </p>
+        </div>
+
+        <!-- Code example -->
+        <div class="code-box mt-4">
+          <span class="cc"># RAG ทำได้ตอนนี้ · MCP คืออนาคต</span><br><br>
+          <span class="ck">RAG Today:</span><br>
+          <span class="cv">  Knowledge = Notion + Drive + SOP Files</span><br>
+          <span class="cv">  AI retrieves → answers in context</span><br><br>
+          <span class="ck">MCP Tomorrow:</span><br>
+          <span class="cv">  AI ↔ ERP ↔ CRM ↔ Analytics</span><br>
+          <span class="cs">  All connected. All secure. All real-time.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CHEATSHEET ══════════════ -->
+<section class="bg-charcoal px-6 py-20" id="cheat">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="saffron-bar mb-4"></div>
+    <div class="eyebrow mb-3">Cheatsheet สรุปจำได้ นำไปเล่าต่อได้</div>
+    <h2 class="font-800 text-3xl text-white mb-10">🦆 เป็ด.AI ใน 1 หน้า</h2>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Left: The Duck Model -->
+      <div>
+        <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-4">โมเดลเป็ด.AI</p>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start">
+            <span class="w-8 h-8 rounded-xl bg-teal-900 text-teal-300 flex items-center justify-center text-lg flex-shrink-0">🏊</span>
+            <div>
+              <p class="text-white font-700 text-sm">ว่ายน้ำ — AI Tool Fluency</p>
+              <p class="text-slate-400 text-xs mt-0.5">รู้จักและเลือกใช้ AI Tools ได้หลากหลาย</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-8 h-8 rounded-xl bg-blue-900 text-blue-300 flex items-center justify-center text-lg flex-shrink-0">✈️</span>
+            <div>
+              <p class="text-white font-700 text-sm">บิน — Big Picture Thinking</p>
+              <p class="text-slate-400 text-xs mt-0.5">ถาม WHAT & WHY ก่อนเสมอ</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-8 h-8 rounded-xl bg-amber-900 text-amber-300 flex items-center justify-center text-lg flex-shrink-0">🚶</span>
+            <div>
+              <p class="text-white font-700 text-sm">เดิน — Human Hard Skills (EPOCH)</p>
+              <p class="text-slate-400 text-xs mt-0.5">Empathy · Ethics · Creativity · Communication · Leadership</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 border border-slate-700 rounded-2xl p-4">
+          <p class="text-amber-400 text-xs font-700 mb-3">คำถามเปลี่ยน</p>
+          <div class="flex items-center gap-3 text-sm">
+            <span class="text-slate-500 line-through">HOW?</span>
+            <span class="text-slate-500">→</span>
+            <span class="text-white font-800">WHAT? + WHY?</span>
+          </div>
+          <p class="text-slate-500 text-xs mt-2">AI เป็นเจ้าของ HOW · มนุษย์เป็นเจ้าของ WHAT & WHY</p>
+        </div>
+      </div>
+
+      <!-- Right: SIT + MCQ -->
+      <div class="space-y-4">
+        <div>
+          <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-3">SIT Framework</p>
+          <div class="grid grid-cols-5 gap-2 text-center">
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-red-400 font-900 text-lg">S</p>
+              <p class="text-slate-400 text-xs mt-1">ตัดออก</p>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-green-400 font-900 text-lg">M</p>
+              <p class="text-slate-400 text-xs mt-1">คูณผล</p>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-blue-400 font-900 text-lg">D</p>
+              <p class="text-slate-400 text-xs mt-1">แบ่งชั้น</p>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-purple-400 font-900 text-lg">U</p>
+              <p class="text-slate-400 text-xs mt-1">รวมศูนย์</p>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-teal-400 font-900 text-lg">A</p>
+              <p class="text-slate-400 text-xs mt-1">ตั้งเงื่อนไข</p>
+            </div>
+          </div>
+          <p class="text-slate-600 text-xs mt-2 text-center">ถามทุกข้อกับทุกงานที่ต้องออกแบบใหม่</p>
+        </div>
+
+        <div>
+          <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-3">MCQ Framework</p>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-blue-900 rounded-xl p-3 border border-blue-700">
+              <p class="text-blue-300 font-900 text-lg">M</p>
+              <p class="text-blue-400 text-xs mt-1">คนนำ 100%</p>
+              <p class="text-slate-500 text-xs">EPOCH งาน</p>
+            </div>
+            <div class="rounded-xl p-3 border" style="background:rgba(212,160,23,.12); border-color:rgba(212,160,23,.4)">
+              <p class="font-900 text-lg" style="color:var(--duck-saffron)">C</p>
+              <p class="text-xs mt-1" style="color:#f59e0b">Co-pilot</p>
+              <p class="text-slate-500 text-xs">ร่วมกัน</p>
+            </div>
+            <div class="bg-teal-900 rounded-xl p-3 border border-teal-700">
+              <p class="text-teal-300 font-900 text-lg">Q</p>
+              <p class="text-teal-400 text-xs mt-1">AI นำ 100%</p>
+              <p class="text-slate-500 text-xs">คน QC</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-3">Knowledge Stack</p>
+          <div class="flex gap-2 items-center text-xs flex-wrap">
+            <div class="bg-slate-800 rounded-lg px-3 py-2 text-slate-300 font-600">📚 RAG<br><span class="text-slate-500">ทำได้เลย</span></div>
+            <span class="text-slate-600 text-base">→</span>
+            <div class="bg-slate-800 rounded-lg px-3 py-2 text-slate-300 font-600">⚡ MCP<br><span class="text-slate-500">อนาคต</span></div>
+            <span class="text-slate-600 text-base">→</span>
+            <div class="rounded-lg px-3 py-2 font-700 text-white" style="background:var(--duck-teal)">🤖 Smart AI<br><span class="text-teal-300 font-400">ที่รู้จักองค์กรคุณ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final quote -->
+    <div class="mt-10 border border-amber-800 rounded-2xl p-6 text-center" style="background:rgba(212,160,23,.08)">
+      <p class="text-4xl mb-4">🦆</p>
+      <p class="text-white font-700 text-xl leading-relaxed mb-3">
+        "เป็ดไม่ต้องเก่งที่สุดในด้านใดด้านหนึ่ง<br>
+        แต่เป็ดรอดได้ในทุกสภาพแวดล้อม"
+      </p>
+      <p class="text-slate-400 text-sm leading-relaxed max-w-xl mx-auto">
+        ยุค AI ไม่ได้ต้องการ "ผู้เชี่ยวชาญ" ที่เก่งแค่เรื่องเดียว — ต้องการคนที่ <strong class="text-white">มองเป็น คิดเป็น และทำเป็น</strong> โดยมี AI เป็นทีมงานที่ทรงพลังที่สุดในประวัติศาสตร์
+      </p>
+      <div class="flex flex-wrap gap-2 justify-center mt-5">
+        <span class="tag tag-saffron">#เป็ดAI</span>
+        <span class="tag tag-teal">#SITFramework</span>
+        <span class="tag tag-blue">#MCQFramework</span>
+        <span class="tag tag-purple">#FutureOfWork</span>
+        <span class="tag" style="background:#134e4a;color:#99f6e4">#HybridWorkforce</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

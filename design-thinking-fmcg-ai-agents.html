@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Thinking × AI Agent สำหรับ FMCG — Version 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { font-family: 'Prompt', sans-serif; }
+
+  /* ── Palette ── */
+  :root {
+    --ink:    #0d0d1a;
+    --slate:  #1a1f36;
+    --mid:    #2d3561;
+    --blue:   #3b5bdb;
+    --cyan:   #22d3ee;
+    --lime:   #a3e635;
+    --amber:  #fbbf24;
+    --rose:   #f43f5e;
+    --purple: #8b5cf6;
+    --surface:#f1f5f9;
+    --card:   #ffffff;
+  }
+
+  body { background: var(--surface); color: var(--ink); }
+
+  /* Hero */
+  .hero-bg {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a1f36 40%, #0f2460 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(59,91,219,0.25) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(34,211,238,0.15) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+
+  /* Tags */
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:3px 12px; border-radius:20px; letter-spacing:.5px; }
+  .tag-blue   { background:#3b5bdb; color:#fff; }
+  .tag-cyan   { background:#0891b2; color:#fff; }
+  .tag-lime   { background:#65a30d; color:#fff; }
+  .tag-rose   { background:#f43f5e; color:#fff; }
+  .tag-purple { background:#7c3aed; color:#fff; }
+  .tag-amber  { background:#d97706; color:#fff; }
+  .tag-dark   { background:#1e293b; color:#94a3b8; border:1px solid #334155; }
+
+  /* Section stripe */
+  .sec-label { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#64748b; }
+  .divider-line { width:48px; height:3px; border-radius:2px; background: var(--blue); }
+
+  /* Cards */
+  .card { background:white; border-radius:20px; box-shadow:0 2px 16px rgba(13,13,26,.07); }
+  .card-lift { transition: transform .2s, box-shadow .2s; }
+  .card-lift:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(13,13,26,.13); }
+
+  /* Framework header bands */
+  .fw-header { border-radius:20px 20px 0 0; padding:22px 28px; }
+
+  /* Agent node */
+  .agent-node {
+    border-radius:16px; padding:14px 16px;
+    display:flex; flex-direction:column; gap:6px;
+    border:2px solid transparent;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .agent-node:hover { box-shadow: 0 0 0 3px rgba(59,91,219,.2); }
+  .agent-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+
+  /* Flow arrow */
+  .flow-arrow { display:flex; align-items:center; justify-content:center; color:#94a3b8; font-size:20px; }
+
+  /* Pipeline step */
+  .pipe-step { display:flex; gap:14px; align-items:flex-start; }
+  .pipe-num { width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex-shrink:0; }
+  .pipe-connector { width:2px; background:#e2e8f0; margin:4px 0 4px 15px; }
+
+  /* Code-like block */
+  .code-block { background:#0f172a; color:#e2e8f0; border-radius:12px; padding:16px 20px; font-size:12px; line-height:1.7; font-family:'Courier New',monospace; }
+  .code-key { color:#22d3ee; }
+  .code-val { color:#a3e635; }
+  .code-str { color:#fbbf24; }
+  .code-cmt { color:#475569; }
+
+  /* Satisfaction emoji line */
+  .emo-line { position:relative; height:40px; background:linear-gradient(90deg, #fef2f2 0%, #fef9c3 50%, #f0fdf4 100%); border-radius:8px; overflow:hidden; }
+  .emo-dot { position:absolute; width:28px; height:28px; border-radius:50%; top:6px; display:flex; align-items:center; justify-content:center; font-size:14px; }
+
+  /* Highlight box variants */
+  .hl { border-radius:12px; padding:16px 18px; }
+  .hl-red    { background:#fff1f2; border-left:4px solid #f43f5e; }
+  .hl-blue   { background:#eff6ff; border-left:4px solid #3b82f6; }
+  .hl-green  { background:#f0fdf4; border-left:4px solid #22c55e; }
+  .hl-purple { background:#f5f3ff; border-left:4px solid #8b5cf6; }
+  .hl-amber  { background:#fffbeb; border-left:4px solid #f59e0b; }
+  .hl-cyan   { background:#ecfeff; border-left:4px solid #06b6d4; }
+  .hl-dark   { background:#0f172a; border-left:4px solid #22d3ee; }
+
+  /* Multi-agent grid */
+  .mas-node { border-radius:14px; padding:12px 14px; border:2px solid; }
+
+  /* Pulse animation for agent active state */
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(34,211,238,.5); }
+    70%  { box-shadow: 0 0 0 10px rgba(34,211,238,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,211,238,0); }
+  }
+  .pulse { animation: pulse-ring 2.5s infinite; }
+
+  /* Timeline step */
+  .tl-item { display:flex; gap:16px; }
+  .tl-line { display:flex; flex-direction:column; align-items:center; }
+  .tl-dot  { width:14px; height:14px; border-radius:50%; flex-shrink:0; }
+  .tl-bar  { flex:1; width:2px; background:#e2e8f0; }
+
+  /* Comparison table */
+  .cmp th { background:#f8fafc; font-weight:700; font-size:12px; padding:10px 12px; text-align:left; }
+  .cmp td { font-size:12px; padding:10px 12px; border-top:1px solid #f1f5f9; }
+  .cmp tr:hover td { background:#f8fafc; }
+
+  /* Sticky progress nav */
+  .progress-nav { background:white; border-bottom:1px solid #e2e8f0; position:sticky; top:0; z-index:50; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:#f1f5f9; }
+  ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:3px; }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS NAV -->
+<nav class="progress-nav">
+  <div class="max-w-4xl mx-auto px-4 py-3 flex gap-1 overflow-x-auto text-xs font-600 text-gray-400 whitespace-nowrap">
+    <a href="#intro" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">Intro</a>
+    <span class="text-gray-200">›</span>
+    <a href="#fw1" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">Empathy Map</a>
+    <span class="text-gray-200">›</span>
+    <a href="#fw2" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">Journey Map</a>
+    <span class="text-gray-200">›</span>
+    <a href="#fw3" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">VPC</a>
+    <span class="text-gray-200">›</span>
+    <a href="#fw4" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">Brainstorming</a>
+    <span class="text-gray-200">›</span>
+    <a href="#fw5" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">Project Canvas</a>
+    <span class="text-gray-200">›</span>
+    <a href="#multiagent" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">Multi-Agent System</a>
+    <span class="text-gray-200">›</span>
+    <a href="#roadmap" class="hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition">Roadmap</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero-bg text-white px-6 pt-20 pb-24" id="intro">
+  <div class="hero-content max-w-4xl mx-auto">
+    <div class="flex flex-wrap gap-2 mb-7">
+      <span class="tag tag-cyan">Design Thinking</span>
+      <span class="tag tag-blue">AI Agent</span>
+      <span class="tag tag-purple">Multi-Agent System</span>
+      <span class="tag tag-lime">FMCG Enterprise</span>
+    </div>
+
+    <h1 class="text-4xl md:text-6xl font-900 leading-tight mb-6">
+      จาก<span style="color:#fbbf24">ปัญหาจริง</span><br>
+      ไปถึง<span style="color:#22d3ee">AI Agent</span><br>
+      <span class="text-3xl md:text-4xl font-600 text-slate-300">ที่ทำงานแทนคนได้จริงๆ</span>
+    </h1>
+
+    <p class="text-slate-300 text-lg leading-relaxed max-w-2xl mb-8">
+      Version ที่ 2 นี้จะพาไปไกลกว่าแค่เครื่องมือ Design Thinking — เราจะเห็นว่า Empathy Map, Customer Journey, และ Value Proposition Canvas <strong class="text-white">เชื่อมโยงตรงไปยังการออกแบบ AI Agent และ Multi-Agent System</strong> อย่างไร บน Use Case จริงของธุรกิจ FMCG
+    </p>
+
+    <!-- Stats bar -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+      <div class="bg-white bg-opacity-5 rounded-2xl p-4 border border-white border-opacity-10 text-center">
+        <p class="text-3xl font-800" style="color:#22d3ee">7</p>
+        <p class="text-xs text-slate-400 mt-1">Frameworks</p>
+      </div>
+      <div class="bg-white bg-opacity-5 rounded-2xl p-4 border border-white border-opacity-10 text-center">
+        <p class="text-3xl font-800" style="color:#a3e635">6</p>
+        <p class="text-xs text-slate-400 mt-1">AI Agents</p>
+      </div>
+      <div class="bg-white bg-opacity-5 rounded-2xl p-4 border border-white border-opacity-10 text-center">
+        <p class="text-3xl font-800" style="color:#fbbf24">3</p>
+        <p class="text-xs text-slate-400 mt-1">FMCG Use Cases</p>
+      </div>
+      <div class="bg-white bg-opacity-5 rounded-2xl p-4 border border-white border-opacity-10 text-center">
+        <p class="text-3xl font-800" style="color:#f43f5e">1</p>
+        <p class="text-xs text-slate-400 mt-1">Integrated Roadmap</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG IDEA BRIDGE -->
+<section class="bg-white px-6 py-14">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5"></div>
+    <h2 class="text-2xl font-800 mb-4">🌉 สะพานเชื่อม: Design Thinking → AI Agent</h2>
+    <p class="text-gray-600 leading-relaxed mb-8 max-w-2xl">
+      Design Thinking ไม่ใช่แค่วิธีคิด — มันคือ <strong>Blueprint สำหรับ AI Agent</strong> เพราะทุก Framework ที่เราใช้ค้นหาปัญหา ล้วนบอกเราว่า AI Agent ควรทำอะไร รู้อะไร และตัดสินใจอย่างไร
+    </p>
+
+    <!-- Bridge Diagram -->
+    <div class="overflow-x-auto pb-2">
+      <div class="flex gap-3 min-w-max items-stretch">
+
+        <!-- DT Side -->
+        <div class="flex flex-col gap-2 w-52">
+          <div class="text-center mb-1"><span class="tag tag-blue">Design Thinking</span></div>
+          <div class="bg-indigo-50 rounded-xl p-3 border border-indigo-100 text-xs">
+            <p class="font-700 text-indigo-700">😊 Empathy Map</p>
+            <p class="text-gray-500 mt-1">ค้นหา: ลูกค้าต้องการอะไร เจ็บปวดที่ไหน</p>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-3 border border-rose-100 text-xs">
+            <p class="font-700 text-rose-700">🗺️ Customer Journey</p>
+            <p class="text-gray-500 mt-1">ระบุ: จุดที่ต้อง Automate / ช่วยเหลือ</p>
+          </div>
+          <div class="bg-teal-50 rounded-xl p-3 border border-teal-100 text-xs">
+            <p class="font-700 text-teal-700">🎁 Value Proposition</p>
+            <p class="text-gray-500 mt-1">กำหนด: Agent ส่งมอบ Value อะไร</p>
+          </div>
+          <div class="bg-violet-50 rounded-xl p-3 border border-violet-100 text-xs">
+            <p class="font-700 text-violet-700">💡 Brainstorming</p>
+            <p class="text-gray-500 mt-1">ออกแบบ: Tool & Skill ของ Agent</p>
+          </div>
+          <div class="bg-amber-50 rounded-xl p-3 border border-amber-100 text-xs">
+            <p class="font-700 text-amber-700">📋 Project Canvas</p>
+            <p class="text-gray-500 mt-1">วางแผน: Architecture ของระบบ</p>
+          </div>
+        </div>
+
+        <!-- Arrow Center -->
+        <div class="flex flex-col items-center justify-center w-16 gap-1">
+          <div class="flex-1 w-px bg-gradient-to-b from-indigo-200 via-blue-400 to-indigo-200"></div>
+          <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center text-lg">→</div>
+          <div class="flex-1 w-px bg-gradient-to-b from-indigo-200 via-blue-400 to-indigo-200"></div>
+        </div>
+
+        <!-- AI Agent Side -->
+        <div class="flex flex-col gap-2 w-52">
+          <div class="text-center mb-1"><span class="tag tag-cyan">AI Agent Design</span></div>
+          <div class="bg-slate-800 rounded-xl p-3 text-xs">
+            <p class="font-700 text-cyan-400">🤖 Agent Persona & Goal</p>
+            <p class="text-gray-400 mt-1">Context window: ใส่ความเข้าใจลูกค้าเข้า Prompt</p>
+          </div>
+          <div class="bg-slate-800 rounded-xl p-3 text-xs">
+            <p class="font-700 text-lime-400">🔧 Tools & Triggers</p>
+            <p class="text-gray-400 mt-1">Tool call ทุก Touchpoint ที่ระบุใน Journey</p>
+          </div>
+          <div class="bg-slate-800 rounded-xl p-3 text-xs">
+            <p class="font-700 text-amber-400">🎯 Success Criteria</p>
+            <p class="text-gray-400 mt-1">Metric = ระดับ Satisfaction บน Pyramid</p>
+          </div>
+          <div class="bg-slate-800 rounded-xl p-3 text-xs">
+            <p class="font-700 text-purple-400">🤝 Sub-Agent Roles</p>
+            <p class="text-gray-400 mt-1">แต่ละไอเดียจาก Brainstorm = 1 Specialized Agent</p>
+          </div>
+          <div class="bg-slate-800 rounded-xl p-3 text-xs">
+            <p class="font-700 text-rose-400">🏗️ Multi-Agent Architecture</p>
+            <p class="text-gray-400 mt-1">Canvas → Orchestrator + Worker pattern</p>
+          </div>
+        </div>
+
+        <!-- Arrow 2 -->
+        <div class="flex flex-col items-center justify-center w-16 gap-1">
+          <div class="flex-1 w-px bg-gradient-to-b from-cyan-200 via-cyan-400 to-cyan-200"></div>
+          <div class="w-10 h-10 rounded-full bg-cyan-600 text-white flex items-center justify-center text-lg">→</div>
+          <div class="flex-1 w-px bg-gradient-to-b from-cyan-200 via-cyan-400 to-cyan-200"></div>
+        </div>
+
+        <!-- Outcome -->
+        <div class="flex flex-col gap-2 w-52">
+          <div class="text-center mb-1"><span class="tag tag-lime">Business Outcome</span></div>
+          <div class="bg-green-50 rounded-xl p-3 border border-green-200 text-xs">
+            <p class="font-700 text-green-700">✅ Order ผิดพลาด ↓ 85%</p>
+            <p class="text-gray-500 mt-1">Agent ตรวจสอบ Stock ก่อน Confirm ทุกครั้ง</p>
+          </div>
+          <div class="bg-green-50 rounded-xl p-3 border border-green-200 text-xs">
+            <p class="font-700 text-green-700">✅ Response time ↓ 95%</p>
+            <p class="text-gray-500 mt-1">จาก 4 ชั่วโมง → 30 วินาที (Auto-confirm)</p>
+          </div>
+          <div class="bg-green-50 rounded-xl p-3 border border-green-200 text-xs">
+            <p class="font-700 text-green-700">✅ KAM Admin งาน ↓ 3 ชม./วัน</p>
+            <p class="text-gray-500 mt-1">Agent จัดการ Routine Query แทน KAM</p>
+          </div>
+          <div class="bg-green-50 rounded-xl p-3 border border-green-200 text-xs">
+            <p class="font-700 text-green-700">✅ Forecast Accuracy ↑ 30%</p>
+            <p class="text-gray-500 mt-1">Agent วิเคราะห์ Pattern แบบ Real-time</p>
+          </div>
+          <div class="bg-green-50 rounded-xl p-3 border border-green-200 text-xs">
+            <p class="font-700 text-green-700">✅ Distributor NPS ↑ 40 pts</p>
+            <p class="text-gray-500 mt-1">จาก Enjoyable Experience ที่ Agent สร้าง</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FRAMEWORK 1: EMPATHY MAP + AI CONTEXT
+══════════════════════════════════════════════ -->
+<section class="px-6 py-16 bg-surface" id="fw1">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5"></div>
+    <div class="sec-label mb-2">Framework 1 of 7</div>
+    <h2 class="text-3xl font-800 mb-2">🫀 Empathy Map Canvas</h2>
+    <p class="text-gray-500 mb-10">เข้าใจลูกค้าลึกถึงระดับ Context — แล้วแปลงเป็น System Prompt ของ AI Agent</p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Left: The Map -->
+      <div class="card p-0 overflow-hidden card-lift">
+        <div class="fw-header" style="background:linear-gradient(135deg,#3b5bdb,#7c3aed)">
+          <p class="text-white font-700 text-lg">Empathy Map</p>
+          <p class="text-indigo-200 text-sm">ลูกค้า: Sales Manager, Distributor ABC</p>
+        </div>
+        <div class="p-5">
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div class="bg-indigo-50 rounded-xl p-3 border border-indigo-100">
+              <p class="text-xs font-700 text-indigo-700 mb-2">🧠 คิด & รู้สึก</p>
+              <ul class="text-xs text-gray-600 space-y-1">
+                <li>• กลัว Stock หมดช่วง Promotion</li>
+                <li>• เหนื่อยกับ Report รายสัปดาห์</li>
+                <li>• อยากรู้ว่า Order ถึงไหนแล้ว</li>
+                <li>• ไม่มั่นใจ Forecast ของตัวเอง</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-3 border border-amber-100">
+              <p class="text-xs font-700 text-amber-700 mb-2">👂 ได้ยิน</p>
+              <ul class="text-xs text-gray-600 space-y-1">
+                <li>• "KAM ไม่ตอบ Line ช่วงเย็น"</li>
+                <li>• "ของส่งมาไม่ครบอีกแล้ว"</li>
+                <li>• "ทำไม Excel ไม่ match ERP"</li>
+                <li>• "HQ เปลี่ยน Promo กะทันหัน"</li>
+              </ul>
+            </div>
+            <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-100">
+              <p class="text-xs font-700 text-emerald-700 mb-2">👁️ มองเห็น</p>
+              <ul class="text-xs text-gray-600 space-y-1">
+                <li>• Excel 12 Sheet ต่อเดือน</li>
+                <li>• Sales Rep โทรถามสต็อกทุกวัน</li>
+                <li>• ของค้างคลังเกิน 60 วัน</li>
+                <li>• Dashboard ที่อ่านไม่รู้เรื่อง</li>
+              </ul>
+            </div>
+            <div class="bg-rose-50 rounded-xl p-3 border border-rose-100">
+              <p class="text-xs font-700 text-rose-700 mb-2">🗣️ พูด & ทำ</p>
+              <ul class="text-xs text-gray-600 space-y-1">
+                <li>• ประชุม Review ทุกจันทร์ 3 ชม.</li>
+                <li>• Export Excel ส่ง HQ ทุกสัปดาห์</li>
+                <li>• โทรหา KAM เฉลี่ย 8 ครั้ง/วัน</li>
+                <li>• ใช้ Line Group แทน System</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-red-50 rounded-xl p-3 border border-red-200">
+              <p class="text-xs font-700 text-red-600 mb-1">😣 Pains (Top 3)</p>
+              <ol class="text-xs text-gray-600 space-y-1 list-decimal ml-3">
+                <li>ไม่รู้สถานะ Order แบบ Real-time</li>
+                <li>ข้อมูล Stock ผิดพลาดบ่อย</li>
+                <li>ต้องทำ Manual Report ซ้ำซ้อน</li>
+              </ol>
+            </div>
+            <div class="bg-green-50 rounded-xl p-3 border border-green-200">
+              <p class="text-xs font-700 text-green-600 mb-1">😊 Gains (Top 3)</p>
+              <ol class="text-xs text-gray-600 space-y-1 list-decimal ml-3">
+                <li>ยืนยัน Order ได้ทันที ไม่ต้องรอ</li>
+                <li>แจ้งเตือนเมื่อ Stock ใกล้หมด</li>
+                <li>Report Auto-generate ทุกสัปดาห์</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Translation to AI Context -->
+      <div class="flex flex-col gap-4">
+        <div class="hl hl-cyan">
+          <p class="text-sm font-700 text-cyan-800 mb-1">🤖 แปลง Empathy Map → System Prompt</p>
+          <p class="text-xs text-gray-600">สิ่งที่ลูกค้า "คิด รู้สึก ได้ยิน เห็น" คือ Context ที่ AI Agent ต้องเข้าใจก่อนทำงาน</p>
+        </div>
+
+        <div class="code-block">
+          <span class="code-cmt"># System Prompt: Distributor Order Agent</span><br><br>
+          <span class="code-key">You are an intelligent Order Management</span><br>
+          <span class="code-key">assistant for FMCG distributors.</span><br><br>
+          <span class="code-cmt">## Customer Context (from Empathy Map)</span><br>
+          <span class="code-val">- User fears stockouts during promotions</span><br>
+          <span class="code-val">- User is frustrated by manual Excel reports</span><br>
+          <span class="code-val">- User needs real-time order confirmation</span><br>
+          <span class="code-val">- User contacts KAM avg 8x/day for updates</span><br><br>
+          <span class="code-cmt">## Your Primary Goals</span><br>
+          <span class="code-str">1. Confirm orders instantly (< 30 seconds)</span><br>
+          <span class="code-str">2. Proactively alert on low stock</span><br>
+          <span class="code-str">3. Auto-generate weekly reports</span><br>
+          <span class="code-str">4. Escalate to human KAM only when needed</span><br>
+        </div>
+
+        <div class="card p-4 border border-blue-100">
+          <p class="text-xs font-700 text-blue-700 mb-3">🔑 Key Insight สำหรับ Agent Design</p>
+          <div class="space-y-2">
+            <div class="flex gap-2 items-start">
+              <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-700 flex-shrink-0 mt-0.5">1</span>
+              <p class="text-xs text-gray-600"><strong>Pain → Tool:</strong> "ไม่รู้สถานะ Order" → Agent ต้องมี Tool เชื่อมต่อ ERP Real-time</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-700 flex-shrink-0 mt-0.5">2</span>
+              <p class="text-xs text-gray-600"><strong>Fear → Proactive Trigger:</strong> "กลัว Stock หมด" → Agent ต้อง Monitor และ Alert ก่อนถูกถาม</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-700 flex-shrink-0 mt-0.5">3</span>
+              <p class="text-xs text-gray-600"><strong>Behavior → Persona:</strong> "ใช้ Line Group" → Agent ต้อง Deploy บน LINE OA ไม่ใช่ Web App</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FRAMEWORK 2: CUSTOMER JOURNEY + AGENT TRIGGERS
+══════════════════════════════════════════════ -->
+<section class="bg-white px-6 py-16" id="fw2">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5"></div>
+    <div class="sec-label mb-2">Framework 2 of 7</div>
+    <h2 class="text-3xl font-800 mb-2">🗺️ Customer Journey × Agent Triggers</h2>
+    <p class="text-gray-500 mb-10">ทุก Touchpoint ในแผนที่การเดินทางของลูกค้า = จุดที่ AI Agent ถูก Trigger</p>
+
+    <!-- Journey Table with Agent Mapping -->
+    <div class="card card-lift overflow-hidden mb-8">
+      <div class="fw-header" style="background:linear-gradient(135deg,#f43f5e,#e11d48)">
+        <p class="text-white font-700 text-lg">Customer Journey Canvas + AI Agent Mapping</p>
+        <p class="text-rose-200 text-sm">Use Case: Distributor → สั่งซื้อสินค้า FMCG (End-to-End)</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs" style="min-width:820px">
+          <thead>
+            <tr style="background:#fef2f2">
+              <td class="p-3 font-700 text-gray-600 w-28">Layer</td>
+              <td class="p-3 font-700 text-rose-700 text-center">1. รับรู้/ค้นหา</td>
+              <td class="p-3 font-700 text-rose-700 text-center">2. เจรจา/ตัดสินใจ</td>
+              <td class="p-3 font-700 text-red-700 text-center bg-red-100">3. สั่งซื้อ ⚠️</td>
+              <td class="p-3 font-700 text-rose-700 text-center">4. รับสินค้า</td>
+              <td class="p-3 font-700 text-rose-700 text-center">5. ติดตาม/ซื้อซ้ำ</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-gray-100">
+              <td class="p-3 font-600 text-gray-500">Needs</td>
+              <td class="p-3 text-gray-600 text-center">ข้อมูล Promo & Price List ล่าสุด</td>
+              <td class="p-3 text-gray-600 text-center">เงื่อนไขสินเชื่อชัดเจน</td>
+              <td class="p-3 text-center font-600 text-red-700 bg-red-50">ยืนยัน Order ทันที ไม่รอ KAM</td>
+              <td class="p-3 text-gray-600 text-center">สินค้าครบ ตรงเวลา สภาพดี</td>
+              <td class="p-3 text-gray-600 text-center">ข้อมูล Sell-through + Reorder แนะนำ</td>
+            </tr>
+            <tr class="border-t border-gray-100 bg-gray-50">
+              <td class="p-3 font-600 text-gray-500">Activities</td>
+              <td class="p-3 text-gray-600 text-center">เช็ค Line, Catalogue PDF</td>
+              <td class="p-3 text-gray-600 text-center">โทรต่อรอง, ขอ Credit Term</td>
+              <td class="p-3 text-center text-red-700 bg-red-50 font-600">กรอก Excel → ส่ง Email → รอตอบ</td>
+              <td class="p-3 text-gray-600 text-center">รับสินค้า ตรวจนับ Sign DO</td>
+              <td class="p-3 text-gray-600 text-center">ส่ง Sell-out Report, ขอ Promo ใหม่</td>
+            </tr>
+            <tr class="border-t border-gray-100">
+              <td class="p-3 font-600 text-gray-500 align-middle">Satisfaction</td>
+              <td class="p-3 text-center text-xl">😊</td>
+              <td class="p-3 text-center text-xl">😐</td>
+              <td class="p-3 text-center text-2xl bg-red-50">😤</td>
+              <td class="p-3 text-center text-xl">😐</td>
+              <td class="p-3 text-center text-xl">😊</td>
+            </tr>
+            <tr class="border-t border-gray-100 bg-cyan-50">
+              <td class="p-3 font-700 text-cyan-700">🤖 AI Agent</td>
+              <td class="p-3 text-cyan-800 text-center text-xs font-600">Promo Broadcast Agent — ส่ง Promo อัตโนมัติตามกลุ่ม Distributor</td>
+              <td class="p-3 text-cyan-800 text-center text-xs font-600">Credit Check Agent — ดึงข้อมูล Credit Limit แบบ Real-time</td>
+              <td class="p-3 text-center text-xs font-700 text-blue-800 bg-blue-50">🎯 Order Processing Agent — รับ → ตรวจ Stock → Confirm อัตโนมัติ</td>
+              <td class="p-3 text-cyan-800 text-center text-xs font-600">Delivery Tracking Agent — แจ้งสถานะ GPS Real-time</td>
+              <td class="p-3 text-cyan-800 text-center text-xs font-600">Demand Intelligence Agent — วิเคราะห์ Pattern + แนะนำ Reorder</td>
+            </tr>
+            <tr class="border-t border-gray-100 bg-amber-50">
+              <td class="p-3 font-600 text-amber-700 text-xs">Trigger Condition</td>
+              <td class="p-3 text-amber-700 text-center text-xs">ทุก 1st & 15th ของเดือน</td>
+              <td class="p-3 text-amber-700 text-center text-xs">เมื่อ Distributor เริ่ม Order Session</td>
+              <td class="p-3 text-center text-xs font-700 text-blue-700 bg-blue-50">เมื่อรับ Order Input ทุกรายการ</td>
+              <td class="p-3 text-amber-700 text-center text-xs">เมื่อสินค้าออกจาก Warehouse</td>
+              <td class="p-3 text-amber-700 text-center text-xs">ทุกวันจันทร์ 8:00 น. Auto-run</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Satisfaction Pyramid with Agent Layer -->
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <p class="text-sm font-700 text-gray-700 mb-4">3 ระดับ Satisfaction ที่ AI Agent ต้องผ่านให้ได้</p>
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-full max-w-xs rounded-xl py-4 px-6 text-center" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)">
+            <p class="text-white font-800 text-sm">😍 Enjoyable (Level 3)</p>
+            <p class="text-yellow-100 text-xs mt-1">Agent แนะนำ Promo ที่ใช่ โดย Distributor ไม่ต้องขอ</p>
+            <p class="text-yellow-200 text-xs mt-1 font-600">→ Proactive Intelligence Agent</p>
+          </div>
+          <div class="w-full max-w-sm rounded-xl py-4 px-6 text-center" style="background:linear-gradient(135deg,#3b5bdb,#4338ca)">
+            <p class="text-white font-800 text-sm">😊 Easy to Use (Level 2)</p>
+            <p class="text-indigo-200 text-xs mt-1">Order ผ่าน LINE แค่พิมพ์ชื่อสินค้า + จำนวน เสร็จใน 10 วินาที</p>
+            <p class="text-indigo-300 text-xs mt-1 font-600">→ Conversational Order Agent</p>
+          </div>
+          <div class="w-full rounded-xl py-4 px-6 text-center" style="background:linear-gradient(135deg,#475569,#334155)">
+            <p class="text-white font-800 text-sm">😐 Meet the Needs (Level 1)</p>
+            <p class="text-slate-300 text-xs mt-1">Order ได้ถูกต้อง ยืนยันได้ ไม่มีข้อผิดพลาด</p>
+            <p class="text-slate-400 text-xs mt-1 font-600">→ Order Validation Agent</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="text-sm font-700 text-gray-700 mb-4">Pain Point → Agent Action Mapping</p>
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start card p-3 border border-red-100">
+            <div class="agent-dot bg-red-400 mt-1"></div>
+            <div class="flex-1">
+              <p class="text-xs font-700 text-red-700">😤 Pain: รอ KAM ตอบ 4 ชั่วโมง</p>
+              <p class="text-xs text-gray-500 mt-1">→ Order Processing Agent ตอบกลับอัตโนมัติภายใน 30 วินาที พร้อมเลข Confirm No.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start card p-3 border border-amber-100">
+            <div class="agent-dot bg-amber-400 mt-1"></div>
+            <div class="flex-1">
+              <p class="text-xs font-700 text-amber-700">😤 Pain: กรอก Excel ผิดพลาดบ่อย</p>
+              <p class="text-xs text-gray-500 mt-1">→ Agent รับ Natural Language "ขอ SKU-001 จำนวน 50 ลัง" แล้ว Parse เป็น Order อัตโนมัติ</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start card p-3 border border-purple-100">
+            <div class="agent-dot bg-purple-400 mt-1"></div>
+            <div class="flex-1">
+              <p class="text-xs font-700 text-purple-700">😤 Pain: ไม่รู้ว่าของจะส่งวันไหน</p>
+              <p class="text-xs text-gray-500 mt-1">→ Delivery Agent แจ้งเตือน LINE "สินค้าของคุณออกจาก DC แล้ว คาดถึง 14:00 น."</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start card p-3 border border-cyan-100">
+            <div class="agent-dot bg-cyan-400 mt-1"></div>
+            <div class="flex-1">
+              <p class="text-xs font-700 text-cyan-700">😤 Pain: ต้องทำ Report เอง ทุกสัปดาห์</p>
+              <p class="text-xs text-gray-500 mt-1">→ Reporting Agent สร้าง Sell-out Report PDF ส่งอัตโนมัติทุกจันทร์เช้า</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FRAMEWORK 3: VALUE PROPOSITION CANVAS + AGENT DESIGN
+══════════════════════════════════════════════ -->
+<section class="bg-surface px-6 py-16" id="fw3">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5"></div>
+    <div class="sec-label mb-2">Framework 3 of 7</div>
+    <h2 class="text-3xl font-800 mb-2">🎁 Value Proposition Canvas × Agent Architecture</h2>
+    <p class="text-gray-500 mb-10">VPC บอก "อะไร" ที่ Agent ต้องส่งมอบ — Architecture บอก "อย่างไร" ที่จะทำ</p>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <!-- Customer Profile -->
+      <div class="card card-lift p-5 border-2 border-indigo-200">
+        <div class="text-center mb-4">
+          <div class="w-14 h-14 rounded-full bg-indigo-100 flex items-center justify-center text-2xl mx-auto">😊</div>
+          <p class="font-700 text-indigo-700 mt-2 text-sm">Customer Profile</p>
+          <p class="text-xs text-gray-400">Distributor Sales Manager</p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <p class="text-xs font-700 text-gray-600 mb-1">✅ Jobs to be Done</p>
+            <ul class="text-xs text-gray-500 space-y-1">
+              <li>• สั่งซื้อสินค้าให้ครบและทันเวลา</li>
+              <li>• รายงาน Sell-out ให้ HQ ทุกสัปดาห์</li>
+              <li>• บริหาร Stock ไม่ให้ขาดหรือเกิน</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-700 text-red-600 mb-1">😣 Pains</p>
+            <ul class="text-xs text-gray-500 space-y-1">
+              <li>• Excel Order ผิดพลาดบ่อย</li>
+              <li>• รอ Confirm นานเกิน 4 ชม.</li>
+              <li>• Forecast ไม่แม่นยำ</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-700 text-green-600 mb-1">😊 Gains</p>
+            <ul class="text-xs text-gray-500 space-y-1">
+              <li>• Order ง่าย รวดเร็ว แม่นยำ</li>
+              <li>• แจ้งเตือน Stock อัตโนมัติ</li>
+              <li>• Report สร้างเองได้</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIT Zone -->
+      <div class="flex flex-col items-center justify-center gap-3">
+        <div class="w-16 h-16 rounded-full bg-gray-900 text-white flex items-center justify-center text-lg font-800 shadow-xl pulse">FIT</div>
+        <div class="text-center">
+          <p class="text-xs text-gray-500">Problem-Solution</p>
+          <p class="text-xs font-700 text-gray-700">ต้อง Match ให้ได้</p>
+        </div>
+        <div class="text-3xl text-gray-300">⇄</div>
+        <div class="hl hl-cyan text-center">
+          <p class="text-xs font-700 text-cyan-700">Distributor Connect</p>
+          <p class="text-xs text-gray-500 mt-1">AI-Powered Order Intelligence Platform</p>
+        </div>
+      </div>
+
+      <!-- Value Map -->
+      <div class="card card-lift p-5 border-2 border-teal-200">
+        <div class="text-center mb-4">
+          <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center text-2xl mx-auto">🎁</div>
+          <p class="font-700 text-teal-700 mt-2 text-sm">Value Map (AI-Powered)</p>
+          <p class="text-xs text-gray-400">สิ่งที่ Agent System ส่งมอบ</p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <p class="text-xs font-700 text-gray-600 mb-1">📦 Products & Services</p>
+            <ul class="text-xs text-gray-500 space-y-1">
+              <li>• LINE OA Order Bot</li>
+              <li>• Real-time Stock Dashboard</li>
+              <li>• Auto Sell-out Report</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-700 text-amber-600 mb-1">✨ Gain Creator (AI)</p>
+            <ul class="text-xs text-gray-500 space-y-1">
+              <li>• Demand Forecast AI (+30%)</li>
+              <li>• Personalized Promo Suggestion</li>
+              <li>• Anomaly Alert (Stock/Order)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-700 text-rose-600 mb-1">💊 Pain Reliever (Agent)</p>
+            <ul class="text-xs text-gray-500 space-y-1">
+              <li>• Auto Confirm < 30 วินาที</li>
+              <li>• Natural Language Order Input</li>
+              <li>• Proactive Stock Alert</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent Architecture from VPC -->
+    <div class="card p-6">
+      <p class="font-700 text-gray-800 mb-5">🏗️ แปลง Value Map → Agent Architecture</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-xs font-700 text-amber-400 mb-3">✨ Gain Creator → Proactive Agents</p>
+          <div class="space-y-2">
+            <div class="bg-slate-700 rounded-lg p-2">
+              <p class="text-xs text-cyan-300 font-600">Demand Forecast Agent</p>
+              <p class="text-xs text-gray-400">วิเคราะห์ Historical Sales + Seasonality ทุกวัน แนะนำ Reorder Point</p>
+            </div>
+            <div class="bg-slate-700 rounded-lg p-2">
+              <p class="text-xs text-cyan-300 font-600">Promo Suggestion Agent</p>
+              <p class="text-xs text-gray-400">Personalize Promo ตาม Purchase Pattern ของ Distributor แต่ละราย</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-xs font-700 text-rose-400 mb-3">💊 Pain Reliever → Reactive Agents</p>
+          <div class="space-y-2">
+            <div class="bg-slate-700 rounded-lg p-2">
+              <p class="text-xs text-lime-300 font-600">Order Processing Agent</p>
+              <p class="text-xs text-gray-400">รับ → Validate → ตัด Stock → Confirm ภายใน 30 วินาที โดยไม่มี Human Intervene</p>
+            </div>
+            <div class="bg-slate-700 rounded-lg p-2">
+              <p class="text-xs text-lime-300 font-600">Stock Alert Agent</p>
+              <p class="text-xs text-gray-400">Monitor Stock ทุก 1 ชม. Push Alert เมื่อ < Safety Stock</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-xs font-700 text-blue-400 mb-3">📦 Product → Interface Agents</p>
+          <div class="space-y-2">
+            <div class="bg-slate-700 rounded-lg p-2">
+              <p class="text-xs text-purple-300 font-600">Conversational Agent (LINE)</p>
+              <p class="text-xs text-gray-400">NLP รับ Order จาก Natural Language บน LINE OA ไม่ต้องกรอก Form</p>
+            </div>
+            <div class="bg-slate-700 rounded-lg p-2">
+              <p class="text-xs text-purple-300 font-600">Reporting Agent</p>
+              <p class="text-xs text-gray-400">Auto-generate PDF Report ส่งทุกจันทร์ 8:00 น. ไม่ต้องรอ KAM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FRAMEWORK 4: HYBRID BRAINSTORMING + AGENT SKILL DESIGN
+══════════════════════════════════════════════ -->
+<section class="bg-white px-6 py-16" id="fw4">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5"></div>
+    <div class="sec-label mb-2">Framework 4 of 7</div>
+    <h2 class="text-3xl font-800 mb-2">💡 Hybrid Brainstorming × Agent Tool Design</h2>
+    <p class="text-gray-500 mb-10">ผลของ Brainstorming คือรายการ "ความสามารถ" ที่ Agent ต้องมี — แต่ละไอเดียกลายเป็น Tool หรือ Skill ของ Agent</p>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <!-- Brainstorm Process -->
+      <div class="card p-6">
+        <p class="font-700 text-gray-700 mb-5 text-sm">กระบวนการ Hybrid Brainstorming</p>
+
+        <div class="space-y-0">
+          <div class="tl-item">
+            <div class="tl-line">
+              <div class="tl-dot bg-violet-500"></div>
+              <div class="tl-bar"></div>
+            </div>
+            <div class="pb-5 flex-1">
+              <p class="font-700 text-sm text-violet-700">⏱ Phase 1: Silent Think (7 min)</p>
+              <p class="text-xs text-gray-500 mt-1 leading-relaxed">แต่ละคน (KAM, Logistics, IT, Distributor Rep) เขียน "ฉันอยากให้ระบบทำอะไรได้บ้าง" บน Post-it คนเดียว ไม่มีอิทธิพลจากคนอื่น — ป้องกัน HiPPO Effect</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line">
+              <div class="tl-dot bg-pink-500"></div>
+              <div class="tl-bar"></div>
+            </div>
+            <div class="pb-5 flex-1">
+              <p class="font-700 text-sm text-pink-700">🗣 Phase 2: Share Round (1 min/คน)</p>
+              <p class="text-xs text-gray-500 mt-1 leading-relaxed">นำเสนอไอเดีย โดยไม่มีการขัด จับ Pattern และ Group ไอเดียที่ซ้ำกัน ค้นหา "ไอเดียที่ทุกคนต้องการ แต่ไม่มีใครพูดก่อน"</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line">
+              <div class="tl-dot bg-amber-500"></div>
+              <div class="tl-bar"></div>
+            </div>
+            <div class="pb-5 flex-1">
+              <p class="font-700 text-sm text-amber-700">🗳 Phase 3: Vote & Prioritize</p>
+              <p class="text-xs text-gray-500 mt-1 leading-relaxed">โหวตด้วย Dot Sticker คนละ 3 คะแนน เลือก Top 5 ไอเดียที่ทั้งทีมเห็นด้วย — ได้ Backlog ที่ทุกคน Own</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line">
+              <div class="tl-dot bg-blue-500"></div>
+            </div>
+            <div class="flex-1">
+              <p class="font-700 text-sm text-blue-700">🤖 Phase 4: Map to Agent Tools</p>
+              <p class="text-xs text-gray-500 mt-1 leading-relaxed">แต่ละไอเดียจาก Vote → กำหนดว่าเป็น Tool, Skill, หรือ Sub-Agent ของระบบ AI</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brainstorm Output → Agent Tools -->
+      <div>
+        <p class="font-700 text-gray-700 mb-4 text-sm">ผล Brainstorm → Agent Tools (ตัวอย่าง)</p>
+        <div class="space-y-3">
+          <div class="card p-4 border border-violet-100">
+            <div class="flex gap-3 items-start">
+              <div class="bg-yellow-100 border border-yellow-300 rounded-lg p-2 text-xs text-yellow-800 flex-shrink-0 w-32 text-center">
+                <p class="font-700">📝 KAM พูด:</p>
+                <p class="mt-1">"อยากมี Template Order ที่กรอกจากมือถือได้เลย ไม่ต้องเปิด Laptop"</p>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-700 text-gray-600 mb-1">→ Agent Tool</p>
+                <div class="code-block text-xs">
+                  <span class="code-key">tool:</span> <span class="code-str">"submit_order"</span><br>
+                  <span class="code-key">input:</span> <span class="code-val">natural_language_text</span><br>
+                  <span class="code-key">action:</span> <span class="code-val">parse → validate → ERP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-4 border border-blue-100">
+            <div class="flex gap-3 items-start">
+              <div class="bg-blue-100 border border-blue-300 rounded-lg p-2 text-xs text-blue-800 flex-shrink-0 w-32 text-center">
+                <p class="font-700">📝 Logistics พูด:</p>
+                <p class="mt-1">"อยากเห็น Confirm Order ก่อนจัดสินค้า ไม่ใช่รู้เช้าส่งบ่าย"</p>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-700 text-gray-600 mb-1">→ Agent Tool</p>
+                <div class="code-block text-xs">
+                  <span class="code-key">tool:</span> <span class="code-str">"check_stock_availability"</span><br>
+                  <span class="code-key">trigger:</span> <span class="code-val">on_order_received</span><br>
+                  <span class="code-key">output:</span> <span class="code-val">confirm | partial | reject</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-4 border border-green-100">
+            <div class="flex gap-3 items-start">
+              <div class="bg-green-100 border border-green-300 rounded-lg p-2 text-xs text-green-800 flex-shrink-0 w-32 text-center">
+                <p class="font-700">📝 IT พูด:</p>
+                <p class="mt-1">"ควร integrate กับ ERP เดิมได้เลย ไม่ต้อง rebuild ทุกอย่าง"</p>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-700 text-gray-600 mb-1">→ Agent Tool</p>
+                <div class="code-block text-xs">
+                  <span class="code-key">tool:</span> <span class="code-str">"erp_connector"</span><br>
+                  <span class="code-key">protocol:</span> <span class="code-val">REST API / webhook</span><br>
+                  <span class="code-key">auth:</span> <span class="code-val">OAuth2 + API Key</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-4 border border-rose-100">
+            <div class="flex gap-3 items-start">
+              <div class="bg-rose-100 border border-rose-300 rounded-lg p-2 text-xs text-rose-800 flex-shrink-0 w-32 text-center">
+                <p class="font-700">📝 Distributor พูด:</p>
+                <p class="mt-1">"ขอแค่รู้ว่า Order เข้าระบบแล้ว ไม่ต้องโทรถาม"</p>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-700 text-gray-600 mb-1">→ Agent Tool</p>
+                <div class="code-block text-xs">
+                  <span class="code-key">tool:</span> <span class="code-str">"send_notification"</span><br>
+                  <span class="code-key">channel:</span> <span class="code-val">LINE_OA | SMS</span><br>
+                  <span class="code-key">template:</span> <span class="code-val">"Order #{id} confirmed ✅"</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FRAMEWORK 5-7: DIGITAL PROJECT CANVAS + MULTI-AGENT ARCHITECTURE
+══════════════════════════════════════════════ -->
+<section class="bg-surface px-6 py-16" id="fw5">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5"></div>
+    <div class="sec-label mb-2">Framework 5–7 of 7</div>
+    <h2 class="text-3xl font-800 mb-2">📋 Digital Project Canvas → System Architecture</h2>
+    <p class="text-gray-500 mb-10">Canvas คือ High-level Blueprint ที่แปลงตรงไปเป็น Technical Architecture ของระบบ AI</p>
+
+    <div class="card card-lift overflow-hidden mb-8">
+      <div class="fw-header" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
+        <p class="text-white font-700 text-lg">Digital Project Idea Canvas — Distributor AI Platform</p>
+        <p class="text-amber-200 text-sm">Project: Distributor Connect Intelligence System (DCIS)</p>
+      </div>
+      <div class="p-6">
+        <div class="grid md:grid-cols-3 gap-4 mb-5">
+          <div class="border border-gray-200 rounded-xl p-4 bg-gray-50">
+            <p class="text-xs font-700 text-indigo-700 mb-3">💡 Project Ideas</p>
+            <ul class="text-xs text-gray-600 space-y-1.5">
+              <li class="flex gap-1.5"><span class="text-green-500">✓</span> LINE OA Order Bot (NLP)</li>
+              <li class="flex gap-1.5"><span class="text-green-500">✓</span> Real-time ERP Integration</li>
+              <li class="flex gap-1.5"><span class="text-green-500">✓</span> AI Demand Forecasting</li>
+              <li class="flex gap-1.5"><span class="text-green-500">✓</span> Delivery Tracking Dashboard</li>
+              <li class="flex gap-1.5"><span class="text-green-500">✓</span> Auto Sell-out Report Engine</li>
+              <li class="flex gap-1.5"><span class="text-green-500">✓</span> Anomaly Alert System</li>
+            </ul>
+          </div>
+          <div class="border border-indigo-200 rounded-xl p-4 bg-indigo-50">
+            <p class="text-xs font-700 text-indigo-700 mb-3">📱 Product/Service/Process</p>
+            <div class="space-y-2">
+              <div class="bg-white rounded-lg p-2 border border-indigo-200 text-center">
+                <p class="text-xs font-700 text-indigo-700">DCIS Orchestrator Platform</p>
+                <p class="text-xs text-gray-500">Multi-Agent Backend System</p>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-indigo-200 text-center">
+                <p class="text-xs font-700 text-indigo-700">LINE OA Distributor Bot</p>
+                <p class="text-xs text-gray-500">Conversational Interface</p>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-indigo-200 text-center">
+                <p class="text-xs font-700 text-indigo-700">Intelligence Dashboard</p>
+                <p class="text-xs text-gray-500">KAM & Management View</p>
+              </div>
+            </div>
+          </div>
+          <div class="border border-green-200 rounded-xl p-4 bg-green-50">
+            <p class="text-xs font-700 text-green-700 mb-3">🏆 Value Delivered</p>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-green-200">
+                <span class="text-gray-600">Order Error Rate</span>
+                <span class="font-700 text-green-600">15% → 2%</span>
+              </div>
+              <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-green-200">
+                <span class="text-gray-600">Confirm Time</span>
+                <span class="font-700 text-green-600">4h → 30s</span>
+              </div>
+              <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-green-200">
+                <span class="text-gray-600">KAM Admin งาน</span>
+                <span class="font-700 text-green-600">-3 hr/day</span>
+              </div>
+              <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-green-200">
+                <span class="text-gray-600">Forecast Accuracy</span>
+                <span class="font-700 text-green-600">+30%</span>
+              </div>
+              <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-green-200">
+                <span class="text-gray-600">Distributor NPS</span>
+                <span class="font-700 text-green-600">+40 pts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Capability -->
+        <div class="grid md:grid-cols-2 gap-4 border border-gray-200 rounded-xl overflow-hidden">
+          <div class="p-4 bg-gray-50">
+            <p class="text-xs font-700 text-gray-500 mb-3">Digital Capability (องค์กรได้อะไร)</p>
+            <div class="space-y-2">
+              <div class="text-xs"><span class="font-700 text-blue-700">✅ Customer Experience:</span><span class="text-gray-600"> Distributor สั่งซื้อ 24/7 ผ่าน LINE ที่คุ้นเคยอยู่แล้ว ไม่ต้อง Train ใหม่</span></div>
+              <div class="text-xs"><span class="font-700 text-teal-700">✅ Data Driven:</span><span class="text-gray-600"> Order data ทุก transaction เข้า Data Lake อัตโนมัติ ใช้ฝึก AI Model ต่อไปได้</span></div>
+              <div class="text-xs"><span class="font-700 text-purple-700">✅ Core Operations:</span><span class="text-gray-600"> ERP เชื่อมต่อกับ Agent ทำ Stock Cut อัตโนมัติ ลด Manual Error</span></div>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-700 text-gray-500 mb-3">Digital Leadership Capability</p>
+            <div class="space-y-2">
+              <div class="text-xs"><span class="font-700 text-amber-700">✅ Digital Vision:</span><span class="text-gray-600"> ก้าวจาก Order Processing ไปสู่ Demand Intelligence Platform ใน 12 เดือน</span></div>
+              <div class="text-xs"><span class="font-700 text-rose-700">✅ Organization Engagement:</span><span class="text-gray-600"> Sales, Logistics, Finance ใช้ข้อมูลจากระบบเดียวกัน ทลาย Data Silo</span></div>
+              <div class="text-xs"><span class="font-700 text-indigo-700">✅ Digital Mindset:</span><span class="text-gray-600"> KAM เปลี่ยนจาก "Order Taker" เป็น "Strategic Account Manager" ที่ใช้ AI</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     MULTI-AGENT SYSTEM DEEP DIVE
+══════════════════════════════════════════════ -->
+<section class="bg-white px-6 py-16" id="multiagent">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5" style="background:#22d3ee"></div>
+    <div class="sec-label mb-2">Deep Dive: AI Agent Architecture</div>
+    <h2 class="text-3xl font-800 mb-2">🤖 Multi-Agent System สำหรับ FMCG</h2>
+    <p class="text-gray-500 mb-10">จาก Design Thinking เราได้ Blueprint ชัดเจนว่าต้องการ Agent อะไรบ้าง — ตอนนี้มาออกแบบ Architecture จริง</p>
+
+    <!-- Single Agent First -->
+    <div class="card p-6 mb-8 border-l-4 border-blue-500">
+      <h3 class="font-800 text-lg mb-2">ขั้นที่ 1: เข้าใจ Single AI Agent ก่อน</h3>
+      <p class="text-gray-500 text-sm mb-5">AI Agent คือโปรแกรมที่มี LLM เป็น "สมอง" — รับ Input, คิด, เลือก Tool, ทำงาน, และตัดสินใจซ้ำๆ จนงานเสร็จ</p>
+
+      <div class="grid md:grid-cols-4 gap-4 mb-5">
+        <div class="bg-slate-800 rounded-xl p-4 text-center">
+          <div class="text-2xl mb-2">👂</div>
+          <p class="text-xs font-700 text-cyan-400">1. Perceive</p>
+          <p class="text-xs text-gray-400 mt-1">รับ Input จาก User, System หรือ Event</p>
+          <p class="text-xs text-slate-500 mt-2 italic">"ขอ SKU-001 จำนวน 50 ลัง"</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4 text-center">
+          <div class="text-2xl mb-2">🧠</div>
+          <p class="text-xs font-700 text-lime-400">2. Reason</p>
+          <p class="text-xs text-gray-400 mt-1">LLM วางแผนว่าจะทำอะไร ด้วย Tool อะไร</p>
+          <p class="text-xs text-slate-500 mt-2 italic">ต้อง check_stock ก่อน แล้วค่อย create_order</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4 text-center">
+          <div class="text-2xl mb-2">🔧</div>
+          <p class="text-xs font-700 text-amber-400">3. Act</p>
+          <p class="text-xs text-gray-400 mt-1">เรียก Tool / API / Database ตามที่วางแผน</p>
+          <p class="text-xs text-slate-500 mt-2 italic">call check_stock("SKU-001") → 80 ลัง available</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4 text-center">
+          <div class="text-2xl mb-2">📤</div>
+          <p class="text-xs font-700 text-purple-400">4. Respond</p>
+          <p class="text-xs text-gray-400 mt-1">ส่งผลลัพธ์กลับ หรือ Loop ต่อถ้ายังไม่เสร็จ</p>
+          <p class="text-xs text-slate-500 mt-2 italic">"✅ Order #2041 confirmed, ส่ง 17 มิ.ย."</p>
+        </div>
+      </div>
+
+      <!-- Single Agent Code Example -->
+      <div class="code-block">
+        <span class="code-cmt"># Order Processing Agent — Single Agent Example</span><br><br>
+        <span class="code-key">tools = [</span><br>
+        <span class="code-str">  "check_stock_availability",    </span><span class="code-cmt"># ดึงข้อมูล Stock จาก ERP</span><br>
+        <span class="code-str">  "create_order_in_erp",         </span><span class="code-cmt"># สร้าง SO ใน ERP</span><br>
+        <span class="code-str">  "send_confirmation_notification", </span><span class="code-cmt"># ส่ง LINE ยืนยัน</span><br>
+        <span class="code-str">  "escalate_to_kam",             </span><span class="code-cmt"># ส่งต่อ KAM กรณีพิเศษ</span><br>
+        <span class="code-key">]</span><br><br>
+        <span class="code-cmt"># ReAct Loop: Reason → Act → Observe → Repeat</span><br>
+        <span class="code-key">while not</span> <span class="code-val">task_complete</span>:<br>
+        &nbsp;&nbsp;<span class="code-val">thought</span> = llm.think(context, tools)<br>
+        &nbsp;&nbsp;<span class="code-val">action</span> = llm.choose_tool(thought)<br>
+        &nbsp;&nbsp;<span class="code-val">result</span> = execute_tool(action)<br>
+        &nbsp;&nbsp;<span class="code-val">context</span>.append(result) <span class="code-cmt"># ใส่ผลลัพธ์กลับ</span><br>
+      </div>
+    </div>
+
+    <!-- Multi-Agent Architecture -->
+    <div class="card p-6 mb-8">
+      <h3 class="font-800 text-lg mb-2">ขั้นที่ 2: ขยายเป็น Multi-Agent System</h3>
+      <p class="text-gray-500 text-sm mb-6">เมื่องานซับซ้อนเกินกว่า 1 Agent จะจัดการได้ดี — แบ่งเป็น Orchestrator + Specialized Workers</p>
+
+      <!-- Architecture Diagram -->
+      <div class="bg-gray-900 rounded-2xl p-6 mb-6">
+        <p class="text-center text-gray-400 text-xs mb-6 font-600 uppercase tracking-wider">DCIS Multi-Agent Architecture</p>
+
+        <!-- User Layer -->
+        <div class="flex justify-center mb-4">
+          <div class="bg-blue-900 border border-blue-600 rounded-xl px-8 py-3 text-center">
+            <p class="text-blue-300 text-xs font-700">👤 Distributor (LINE OA)</p>
+            <p class="text-blue-500 text-xs">"ขอ SKU-001 จำนวน 50 ลัง" / "สต็อกเหลือเท่าไหร่?"</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center mb-1">
+          <div class="w-px h-6 bg-blue-700"></div>
+        </div>
+        <div class="flex justify-center mb-4">
+          <div class="text-xs text-blue-500">↓ User Message</div>
+        </div>
+
+        <!-- Orchestrator -->
+        <div class="flex justify-center mb-4">
+          <div class="bg-cyan-900 border-2 border-cyan-500 rounded-2xl px-10 py-4 text-center pulse" style="animation-duration:3s">
+            <p class="text-cyan-300 text-sm font-800">🎯 Orchestrator Agent</p>
+            <p class="text-cyan-500 text-xs mt-1">Intent Classification → Route → Coordinate → Synthesize Response</p>
+            <p class="text-cyan-700 text-xs mt-1">Model: Claude / GPT-4o | Memory: Conversation + User Profile</p>
+          </div>
+        </div>
+
+        <!-- Route arrows -->
+        <div class="flex justify-center gap-16 mb-2 text-xs text-gray-500">
+          <span>↙ Order</span>
+          <span>↓ Stock</span>
+          <span>↓ Deliver</span>
+          <span>↘ Report</span>
+        </div>
+
+        <!-- Worker Agents Row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+          <div class="mas-node bg-indigo-900 border-indigo-600 text-center">
+            <div class="text-xl mb-1">📦</div>
+            <p class="text-indigo-300 text-xs font-700">Order Agent</p>
+            <p class="text-indigo-500 text-xs mt-1">Parse NL → Validate → ERP Create SO</p>
+            <div class="mt-2 flex gap-1 flex-wrap justify-center">
+              <span class="bg-indigo-800 text-indigo-300 text-xs px-1.5 py-0.5 rounded">check_stock</span>
+              <span class="bg-indigo-800 text-indigo-300 text-xs px-1.5 py-0.5 rounded">create_order</span>
+            </div>
+          </div>
+          <div class="mas-node bg-teal-900 border-teal-600 text-center">
+            <div class="text-xl mb-1">📊</div>
+            <p class="text-teal-300 text-xs font-700">Stock Agent</p>
+            <p class="text-teal-500 text-xs mt-1">Monitor Levels → Alert → Suggest Reorder</p>
+            <div class="mt-2 flex gap-1 flex-wrap justify-center">
+              <span class="bg-teal-800 text-teal-300 text-xs px-1.5 py-0.5 rounded">get_stock</span>
+              <span class="bg-teal-800 text-teal-300 text-xs px-1.5 py-0.5 rounded">alert_low</span>
+            </div>
+          </div>
+          <div class="mas-node bg-amber-900 border-amber-600 text-center">
+            <div class="text-xl mb-1">🚚</div>
+            <p class="text-amber-300 text-xs font-700">Delivery Agent</p>
+            <p class="text-amber-500 text-xs mt-1">Track GPS → ETA → Notify on Arrival</p>
+            <div class="mt-2 flex gap-1 flex-wrap justify-center">
+              <span class="bg-amber-800 text-amber-300 text-xs px-1.5 py-0.5 rounded">track_shipment</span>
+              <span class="bg-amber-800 text-amber-300 text-xs px-1.5 py-0.5 rounded">push_eta</span>
+            </div>
+          </div>
+          <div class="mas-node bg-violet-900 border-violet-600 text-center">
+            <div class="text-xl mb-1">📈</div>
+            <p class="text-violet-300 text-xs font-700">Intelligence Agent</p>
+            <p class="text-violet-500 text-xs mt-1">Forecast → Report → Promo Suggest</p>
+            <div class="mt-2 flex gap-1 flex-wrap justify-center">
+              <span class="bg-violet-800 text-violet-300 text-xs px-1.5 py-0.5 rounded">forecast</span>
+              <span class="bg-violet-800 text-violet-300 text-xs px-1.5 py-0.5 rounded">gen_report</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integration arrow -->
+        <div class="flex justify-center gap-8 mb-2 text-xs text-gray-600">
+          <span>↓</span><span>↓</span><span>↓</span><span>↓</span>
+        </div>
+
+        <!-- System Integration Layer -->
+        <div class="grid grid-cols-4 gap-3">
+          <div class="bg-gray-800 rounded-xl p-2 text-center border border-gray-700">
+            <p class="text-gray-400 text-xs">⚙️ ERP System</p>
+            <p class="text-gray-600 text-xs">SAP / NetSuite</p>
+          </div>
+          <div class="bg-gray-800 rounded-xl p-2 text-center border border-gray-700">
+            <p class="text-gray-400 text-xs">🗄️ Data Warehouse</p>
+            <p class="text-gray-600 text-xs">BigQuery / Snowflake</p>
+          </div>
+          <div class="bg-gray-800 rounded-xl p-2 text-center border border-gray-700">
+            <p class="text-gray-400 text-xs">📡 Logistics API</p>
+            <p class="text-gray-600 text-xs">3PL Tracking</p>
+          </div>
+          <div class="bg-gray-800 rounded-xl p-2 text-center border border-gray-700">
+            <p class="text-gray-400 text-xs">💬 LINE OA API</p>
+            <p class="text-gray-600 text-xs">Messaging Platform</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Human in the Loop -->
+      <div class="hl hl-amber mb-5">
+        <p class="font-700 text-amber-800 text-sm mb-2">🧑‍💼 Human-in-the-Loop: เมื่อไหร่ Agent ต้องส่งต่อคน?</p>
+        <div class="grid md:grid-cols-3 gap-3 mt-3">
+          <div class="bg-white rounded-lg p-3 border border-amber-200">
+            <p class="text-xs font-700 text-amber-700 mb-1">❗ Escalate ไป KAM</p>
+            <ul class="text-xs text-gray-600 space-y-1">
+              <li>• Order มูลค่า > 500,000 บาท</li>
+              <li>• Distributor ขอ Credit Term พิเศษ</li>
+              <li>• ของหมด แต่ Distributor รีบมาก</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-amber-200">
+            <p class="text-xs font-700 text-amber-700 mb-1">⚠️ Escalate ไป Supervisor</p>
+            <ul class="text-xs text-gray-600 space-y-1">
+              <li>• Agent Confidence < 70%</li>
+              <li>• ข้อมูล ERP ขัดแย้งกัน</li>
+              <li>• Distributor Complaint เรื่อง Quality</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-amber-200">
+            <p class="text-xs font-700 text-amber-700 mb-1">🛑 หยุดรอ Approval</p>
+            <ul class="text-xs text-gray-600 space-y-1">
+              <li>• Order ซ้ำกับที่สั่งไปใน 24 ชม.</li>
+              <li>• Address ส่งของเปลี่ยนกะทันหัน</li>
+              <li>• ยกเลิก Order หลัง Confirm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Communication Pattern -->
+      <div>
+        <p class="font-700 text-gray-700 text-sm mb-4">🔄 Agent Communication Patterns ใน FMCG Context</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="card p-4 border border-gray-200">
+            <p class="text-xs font-700 text-blue-700 mb-2">Pattern 1: Sequential (ทำตามลำดับ)</p>
+            <div class="flex items-center gap-2 flex-wrap text-xs">
+              <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-lg font-600">Parse Order</span>
+              <span class="text-gray-400">→</span>
+              <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-lg font-600">Check Stock</span>
+              <span class="text-gray-400">→</span>
+              <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-lg font-600">Create SO</span>
+              <span class="text-gray-400">→</span>
+              <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-lg font-600">Notify</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">ใช้กับงานที่ต้องทำเรียงลำดับ เช่น Order Processing</p>
+          </div>
+          <div class="card p-4 border border-gray-200">
+            <p class="text-xs font-700 text-teal-700 mb-2">Pattern 2: Parallel (ทำพร้อมกัน)</p>
+            <div class="flex items-start gap-2 text-xs">
+              <span class="bg-teal-100 text-teal-700 px-2 py-1 rounded-lg font-600 flex-shrink-0">Receive<br>Report Request</span>
+              <span class="text-gray-400 mt-2">→</span>
+              <div class="flex flex-col gap-1">
+                <span class="bg-teal-100 text-teal-700 px-2 py-1 rounded-lg font-600">Fetch Sales Data</span>
+                <span class="bg-teal-100 text-teal-700 px-2 py-1 rounded-lg font-600">Fetch Stock Data</span>
+                <span class="bg-teal-100 text-teal-700 px-2 py-1 rounded-lg font-600">Fetch Promo Data</span>
+              </div>
+              <span class="text-gray-400 mt-2">→</span>
+              <span class="bg-teal-100 text-teal-700 px-2 py-1 rounded-lg font-600 flex-shrink-0">Merge &<br>Generate PDF</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">ใช้กับงาน Report ที่ดึงข้อมูลหลายแหล่งพร้อมกัน ลดเวลา</p>
+          </div>
+          <div class="card p-4 border border-gray-200">
+            <p class="text-xs font-700 text-violet-700 mb-2">Pattern 3: Conditional (ตัดสินใจแยกทาง)</p>
+            <div class="flex items-center gap-2 text-xs flex-wrap">
+              <span class="bg-violet-100 text-violet-700 px-2 py-1 rounded-lg font-600">Check Order Size</span>
+              <span class="text-gray-400">→</span>
+              <div class="flex flex-col gap-1">
+                <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg">≤ 50K: Auto Approve</span>
+                <span class="bg-amber-100 text-amber-700 px-2 py-1 rounded-lg">50K–500K: Notify KAM</span>
+                <span class="bg-red-100 text-red-700 px-2 py-1 rounded-lg">&gt; 500K: Wait Approval</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">ใช้กับ Risk-based routing ตาม Business Rules</p>
+          </div>
+          <div class="card p-4 border border-gray-200">
+            <p class="text-xs font-700 text-rose-700 mb-2">Pattern 4: Event-Driven (Proactive)</p>
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="bg-rose-100 text-rose-700 px-2 py-1 rounded-lg font-600">Stock Monitor</span>
+                <span class="text-gray-400">→</span>
+                <span class="text-gray-600">ตรวจทุก 1 ชม.</span>
+              </div>
+              <div class="flex items-center gap-2 ml-4">
+                <span class="text-gray-400">↓ Stock &lt; 20%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-rose-100 text-rose-700 px-2 py-1 rounded-lg font-600">Alert Agent</span>
+                <span class="text-gray-400">→</span>
+                <span class="text-gray-600">แจ้ง KAM + Distributor</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">Agent ทำงานเอง ไม่รอ User สั่ง — Proactive Intelligence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison: Traditional vs AI Agent -->
+    <div class="card p-6 mb-8">
+      <h3 class="font-800 text-lg mb-5">⚖️ Traditional System vs AI Agent System: FMCG Order Flow</h3>
+      <table class="w-full cmp">
+        <thead>
+          <tr>
+            <th>มิติ</th>
+            <th class="text-gray-500">😤 วิธีเดิม (Excel + Email)</th>
+            <th class="text-blue-600">🤖 AI Agent System</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-600 text-gray-600">Order Processing Time</td>
+            <td class="text-gray-500">4–8 ชั่วโมง (รอ KAM ตอบ)</td>
+            <td class="text-green-600 font-600">30 วินาที (Auto Confirm)</td>
+          </tr>
+          <tr>
+            <td class="font-600 text-gray-600">Error Rate</td>
+            <td class="text-gray-500">15% (กรอก Excel ผิด)</td>
+            <td class="text-green-600 font-600">2% (NLP Parse + Validation)</td>
+          </tr>
+          <tr>
+            <td class="font-600 text-gray-600">Working Hours</td>
+            <td class="text-gray-500">Mon–Fri, 8:00–17:00 เท่านั้น</td>
+            <td class="text-green-600 font-600">24/7 ไม่มีวันหยุด</td>
+          </tr>
+          <tr>
+            <td class="font-600 text-gray-600">Stock Visibility</td>
+            <td class="text-gray-500">Update วันละ 1 ครั้ง (EOD)</td>
+            <td class="text-green-600 font-600">Real-time ทุก Transaction</td>
+          </tr>
+          <tr>
+            <td class="font-600 text-gray-600">KAM Workload</td>
+            <td class="text-gray-500">3 ชม./วัน ตอบ Routine Query</td>
+            <td class="text-green-600 font-600">KAM โฟกัส Strategic Account</td>
+          </tr>
+          <tr>
+            <td class="font-600 text-gray-600">Demand Forecast</td>
+            <td class="text-gray-500">Manual Excel, ความแม่นยำ 60%</td>
+            <td class="text-green-600 font-600">AI Model, ความแม่นยำ 85%+</td>
+          </tr>
+          <tr>
+            <td class="font-600 text-gray-600">Proactive Alert</td>
+            <td class="text-gray-500">ไม่มี — รู้ตอนของหมดแล้ว</td>
+            <td class="text-green-600 font-600">แจ้งก่อน 7 วัน (Reorder Point)</td>
+          </tr>
+          <tr>
+            <td class="font-600 text-gray-600">Scalability</td>
+            <td class="text-gray-500">เพิ่ม Distributor = เพิ่มคน</td>
+            <td class="text-green-600 font-600">เพิ่ม Distributor = ไม่ต้องเพิ่มคน</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     IMPLEMENTATION ROADMAP
+══════════════════════════════════════════════ -->
+<section class="bg-surface px-6 py-16" id="roadmap">
+  <div class="max-w-4xl mx-auto">
+    <div class="divider-line mb-5" style="background:#f43f5e"></div>
+    <div class="sec-label mb-2">Implementation Roadmap</div>
+    <h2 class="text-3xl font-800 mb-2">🛣️ จาก Workshop ไปถึง Production ใน 6 เดือน</h2>
+    <p class="text-gray-500 mb-10">แผนการ Deploy ที่เชื่อมทุก Framework เข้าด้วยกัน ตามหลัก Design Thinking → Build → Learn</p>
+
+    <div class="space-y-4 mb-10">
+      <!-- Month 1-2 -->
+      <div class="card p-6 border-l-4 border-blue-500">
+        <div class="flex gap-4 items-start">
+          <div class="bg-blue-500 text-white rounded-xl px-4 py-2 text-sm font-800 flex-shrink-0">เดือน 1–2</div>
+          <div class="flex-1">
+            <p class="font-700 text-gray-800 mb-1">🔍 Empathize & Define — ลงสนามจริง</p>
+            <div class="grid md:grid-cols-2 gap-4 mt-3">
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">Design Thinking Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ สัมภาษณ์ Distributor 10 ราย ด้วย Empathy Map</li>
+                  <li>✓ Shadow KAM 3 วัน เพื่อดู Workflow จริง</li>
+                  <li>✓ วาด Customer Journey Map แบบ As-Is</li>
+                  <li>✓ ระบุ Top 3 Pain Points ที่จะแก้ก่อน</li>
+                </ul>
+              </div>
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">AI/Technical Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ Map Pain Points → Agent Tools ที่ต้องการ</li>
+                  <li>✓ ออกแบบ Orchestrator Architecture (draft)</li>
+                  <li>✓ ทดสอบ LLM ที่เหมาะสม (Claude/GPT-4o)</li>
+                  <li>✓ ประเมิน ERP Integration Complexity</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month 2-3 -->
+      <div class="card p-6 border-l-4 border-violet-500">
+        <div class="flex gap-4 items-start">
+          <div class="bg-violet-500 text-white rounded-xl px-4 py-2 text-sm font-800 flex-shrink-0">เดือน 2–3</div>
+          <div class="flex-1">
+            <p class="font-700 text-gray-800 mb-1">💡 Ideate & Prototype — สร้าง MVP Agent</p>
+            <div class="grid md:grid-cols-2 gap-4 mt-3">
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">Design Thinking Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ Hybrid Brainstorm กับ Team (DT Workshop)</li>
+                  <li>✓ สร้าง Value Proposition Canvas ที่ Fit</li>
+                  <li>✓ ออกแบบ To-Be Customer Journey</li>
+                  <li>✓ Paper Prototype ก่อน Build จริง</li>
+                </ul>
+              </div>
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">AI/Technical Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ Build Order Processing Agent (MVP)</li>
+                  <li>✓ Connect กับ ERP Sandbox</li>
+                  <li>✓ Test บน LINE OA Test Channel</li>
+                  <li>✓ Human-in-the-Loop workflow design</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month 3-4 -->
+      <div class="card p-6 border-l-4 border-amber-500">
+        <div class="flex gap-4 items-start">
+          <div class="bg-amber-500 text-white rounded-xl px-4 py-2 text-sm font-800 flex-shrink-0">เดือน 3–4</div>
+          <div class="flex-1">
+            <p class="font-700 text-gray-800 mb-1">🧪 Test — ทดสอบกับ Distributor จริง</p>
+            <div class="grid md:grid-cols-2 gap-4 mt-3">
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">Design Thinking Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ User Test กับ Distributor Pilot 3 ราย</li>
+                  <li>✓ วัด Satisfaction Level ตาม Pyramid</li>
+                  <li>✓ รวบรวม Feedback สร้าง Iteration Plan</li>
+                  <li>✓ Problem-Solution Fit Check</li>
+                </ul>
+              </div>
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">AI/Technical Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ Monitor Agent Error Rate & Confidence</li>
+                  <li>✓ Fine-tune Prompt ตาม Edge Cases จริง</li>
+                  <li>✓ เพิ่ม Stock Alert Agent (Iteration 2)</li>
+                  <li>✓ Log & Analyze Escalation Patterns</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month 4-6 -->
+      <div class="card p-6 border-l-4 border-green-500">
+        <div class="flex gap-4 items-start">
+          <div class="bg-green-500 text-white rounded-xl px-4 py-2 text-sm font-800 flex-shrink-0">เดือน 4–6</div>
+          <div class="flex-1">
+            <p class="font-700 text-gray-800 mb-1">🚀 Scale — Rollout ทั่วประเทศ + Intelligence Layer</p>
+            <div class="grid md:grid-cols-2 gap-4 mt-3">
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">Design Thinking Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ Expand VPC สำหรับ Distributor กลุ่มอื่น</li>
+                  <li>✓ วาด Journey Map สำหรับ Modern Trade</li>
+                  <li>✓ Continuous Feedback Loop ทุกเดือน</li>
+                  <li>✓ NPS Measurement Program</li>
+                </ul>
+              </div>
+              <div>
+                <p class="text-xs font-600 text-gray-500 mb-2">AI/Technical Activities</p>
+                <ul class="text-xs text-gray-600 space-y-1">
+                  <li>✓ Deploy Full Multi-Agent System</li>
+                  <li>✓ Launch Demand Intelligence Agent</li>
+                  <li>✓ Build Auto Reporting Agent</li>
+                  <li>✓ Set up MLOps Monitoring Pipeline</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Insight Box -->
+    <div class="bg-slate-900 rounded-2xl p-8 text-white">
+      <h3 class="text-2xl font-800 mb-2" style="color:#22d3ee">💡 Big Lesson: Design Thinking เป็นรากฐานของ AI Agent ที่ดี</h3>
+      <p class="text-slate-400 text-sm leading-relaxed mb-6">
+        AI Agent ที่ดีไม่ได้เกิดจากการเลือก Model ที่ฉลาดที่สุด — มันเกิดจากการเข้าใจ "คน" ที่ใช้งานอย่างลึกซึ้งก่อน แล้วจึงออกแบบ Agent ที่แก้ปัญหาจริงๆ ของเขา
+      </p>
+      <div class="grid md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="font-700 text-cyan-400 text-sm mb-2">Empathy Map → System Prompt</p>
+          <p class="text-slate-400 text-xs leading-relaxed">ความเข้าใจลูกค้าที่ลึก = Context Window ที่ดี = Agent ที่ตอบสนองได้ถูกต้อง</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="font-700 text-lime-400 text-sm mb-2">Customer Journey → Agent Tools</p>
+          <p class="text-slate-400 text-xs leading-relaxed">ทุก Pain Point บน Journey = 1 Tool ที่ Agent ต้องมี ไม่มี Journey = ไม่รู้จะ Build อะไร</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="font-700 text-amber-400 text-sm mb-2">VPC → Architecture</p>
+          <p class="text-slate-400 text-xs leading-relaxed">Pain Reliever = Reactive Agent, Gain Creator = Proactive Agent — VPC บอก Architecture โดยตรง</p>
+        </div>
+      </div>
+      <div class="border-t border-slate-700 pt-5 flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap gap-2">
+          <span class="tag tag-cyan">#DHT5</span>
+          <span class="tag tag-blue">#AIAgent</span>
+          <span class="tag tag-purple">#MultiAgent</span>
+          <span class="tag tag-lime">#FMCG</span>
+          <span class="tag tag-amber">#DesignThinking</span>
+          <span class="tag tag-dark">#DigitalTransformation</span>
+        </div>
+        <p class="text-slate-500 text-xs">TH8 Decision Intelligence | Version 2</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

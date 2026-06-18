@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ถอดบทเรียน Digital Transformation ด้วย Design Thinking สำหรับ FMCG</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { font-family: 'Prompt', sans-serif; }
+  .gradient-hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+  .accent { color: #e94560; }
+  .accent-bg { background: #e94560; }
+  .accent2 { color: #f5a623; }
+  .accent2-bg { background: #f5a623; }
+  .section-divider { border-top: 3px solid #e94560; width: 60px; }
+  .framework-card { transition: transform 0.2s, box-shadow 0.2s; }
+  .framework-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+  .tag { display: inline-block; background: #e94560; color: white; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+  .tag-purple { background: #7c3aed; }
+  .tag-amber { background: #d97706; }
+  .tag-teal { background: #0d9488; }
+
+  /* VPC Diagram */
+  .vpc-circle { border-radius: 50%; border: 3px solid #1a1a2e; position: relative; }
+  .vpc-square { border: 3px solid #1a1a2e; position: relative; }
+
+  /* Journey row */
+  .journey-stage { position: relative; }
+  .journey-stage::after { content: '▶'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #0f3460; font-size: 16px; z-index:10; }
+  .journey-stage:last-child::after { display: none; }
+
+  /* Satisfaction line */
+  .sat-line { position: relative; height: 60px; }
+
+  /* Empathy quadrant */
+  .eq { border: 2px solid #e2e8f0; border-radius: 12px; padding: 16px; background: white; }
+
+  /* highlight box */
+  .insight-box { border-left: 4px solid #e94560; background: #fff5f5; }
+  .insight-box-blue { border-left: 4px solid #3b82f6; background: #eff6ff; }
+  .insight-box-green { border-left: 4px solid #10b981; background: #f0fdf4; }
+  .insight-box-purple { border-left: 4px solid #7c3aed; background: #f5f3ff; }
+
+  .step-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+
+  /* DT Steps */
+  .dt-step { border-radius: 16px; padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
+
+  /* Pyramid */
+  .pyramid-tier { clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%); display: flex; align-items: center; justify-content: center; }
+
+  /* Canvas grid */
+  .canvas-cell { border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 10px; background: #f8fafc; min-height: 70px; }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HERO -->
+<section class="gradient-hero text-white py-20 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="flex gap-2 mb-5 flex-wrap">
+      <span class="tag">Design Thinking</span>
+      <span class="tag tag-purple">Digital Transformation</span>
+      <span class="tag tag-amber">FMCG</span>
+    </div>
+    <h1 class="text-4xl md:text-5xl font-800 leading-tight mb-5">
+      ถอดบทเรียน<br>
+      <span style="color:#f5a623">Digital Transformation</span><br>
+      เมื่อนัก FMCG หันมาคิดแบบ<br>
+      <span style="color:#e94560">Design Thinking</span>
+    </h1>
+    <p class="text-gray-300 text-lg leading-relaxed max-w-2xl">
+      เรียนรู้ 5 เครื่องมือสำคัญ — Empathy Map, Customer Journey, Value Proposition Canvas, Hybrid Brainstorming และ Digital Project Idea Canvas — พร้อมตัวอย่างจริงจากธุรกิจ FMCG ที่นำไปใช้ได้ทันที
+    </p>
+    <div class="mt-8 flex items-center gap-3 text-sm text-gray-400">
+      <span>🧠 อ่าน 8 นาที</span>
+      <span>•</span>
+      <span>Workshop Series #DHT5</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="max-w-3xl mx-auto px-6 py-14">
+  <div class="section-divider mb-6"></div>
+  <h2 class="text-2xl font-700 mb-4">บทนำ: ทำไม FMCG ต้องคิดแบบ Design Thinking?</h2>
+  <p class="text-gray-600 leading-relaxed mb-5">
+    วันนี้ผมอยากมาเล่าสิ่งที่ได้เรียนรู้จากเวิร์กชอป Digital Transformation ให้ฟัง โดยเฉพาะการนำเครื่องมือ Design Thinking มาประยุกต์ใช้กับงาน FMCG — ซึ่งเป็นธุรกิจที่ผมคุ้นเคย ทั้งการจัดการ Trade Channel, Demand Planning, และ Route-to-Market
+  </p>
+  <p class="text-gray-600 leading-relaxed mb-5">
+    ในอดีต เวลาเกิดปัญหาในองค์กร เรามักกระโดดไปออกแบบ "โครงการใหญ่" ทันที — ระบบ ERP ใหม่, Dashboard กลาง, หรือ App สำหรับทีมขาย — โดยไม่ได้เข้าใจ Pain Point จริง ๆ ของคนที่ใช้งาน ผลลัพธ์? ระบบสร้างเสร็จแต่ไม่มีใครใช้
+  </p>
+  <div class="insight-box rounded-lg p-5">
+    <p class="font-600 text-gray-800 mb-1">💡 สิ่งที่ Design Thinking เปลี่ยนวิธีคิด</p>
+    <p class="text-gray-600 text-sm leading-relaxed">เริ่มจาก <strong>คนก่อน</strong> — เข้าใจความต้องการและ Pain Point ของผู้ใช้จริง ก่อนจะคิดหา Solution และนำเทคโนโลยีมาช่วย</p>
+  </div>
+</section>
+
+<!-- SECTION 1: Digitization vs Digitalization -->
+<section class="bg-white py-14 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="section-divider mb-6"></div>
+    <span class="tag tag-purple mb-4 block">บทเรียนที่ 1</span>
+    <h2 class="text-2xl font-700 mb-3">👁️ Digitization vs Digitalization — 2 คำที่ต่างกันโดยสิ้นเชิง</h2>
+    <p class="text-gray-600 leading-relaxed mb-8">ก่อนเริ่มทำ Digital Transformation ต้องเข้าใจก่อนว่าเราจะเดินไปถึงระดับไหน</p>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <!-- Digitization -->
+      <div class="rounded-2xl border-2 border-gray-200 p-6 bg-gray-50">
+        <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-2xl mb-4">📄</div>
+        <h3 class="font-700 text-lg mb-2 text-gray-700">Digitization</h3>
+        <p class="text-xs font-600 text-gray-400 uppercase tracking-wide mb-3">เปลี่ยนรูปแบบข้อมูล</p>
+        <p class="text-gray-600 text-sm leading-relaxed">การแปลงข้อมูลจากกระดาษ/อนาล็อก ให้เป็นดิจิทัล <strong>แต่กระบวนการทำงานยังเหมือนเดิม</strong></p>
+        <div class="mt-4 bg-white rounded-lg p-3 border border-gray-200">
+          <p class="text-xs text-gray-500 mb-1">ตัวอย่าง FMCG</p>
+          <p class="text-sm text-gray-700">สแกนใบสั่งซื้อของ Distributor จากกระดาษเก็บเป็นไฟล์ PDF ใน Google Drive — ข้อมูลอยู่ในระบบ แต่ Sales ยังต้องพิมพ์ออกมาดูทุกครั้ง</p>
+        </div>
+      </div>
+
+      <!-- Digitalization -->
+      <div class="rounded-2xl border-2 border-red-200 p-6 bg-red-50">
+        <div class="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-2xl mb-4">⚡</div>
+        <h3 class="font-700 text-lg mb-2 text-red-700">Digitalization</h3>
+        <p class="text-xs font-600 text-red-400 uppercase tracking-wide mb-3">เปลี่ยนกระบวนการทำงาน</p>
+        <p class="text-gray-600 text-sm leading-relaxed">นำข้อมูลดิจิทัลมา <strong>ออกแบบกระบวนการใหม่</strong> ทำให้ทำงานได้เร็วขึ้น ดีขึ้น</p>
+        <div class="mt-4 bg-white rounded-lg p-3 border border-red-200">
+          <p class="text-xs text-gray-500 mb-1">ตัวอย่าง FMCG</p>
+          <p class="text-sm text-gray-700">Sales Rep กรอก Order ผ่าน App บนมือถือ → ระบบส่งข้อมูล Real-time ไป Warehouse → Distributor ได้รับการยืนยันทันที ไม่ต้องโทรตามอีกต่อไป</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box-blue rounded-lg p-5">
+      <p class="font-600 text-gray-800 mb-1">⚠️ ข้อคิดจาก Workshop</p>
+      <p class="text-gray-600 text-sm leading-relaxed">แม้ AI จะฉลาดแค่ไหน แต่ใน <strong>กระบวนการค้นหาความต้องการที่แท้จริงของมนุษย์</strong> — เราต้องลงมือสำรวจด้วยตัวเอง การพึ่ง AI มากเกินไปทำให้เราพลาด Insight ที่ซ่อนอยู่ในความรู้สึกและพฤติกรรมของคน</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: WHO IS CUSTOMER -->
+<section class="max-w-3xl mx-auto px-6 py-14">
+  <div class="section-divider mb-6"></div>
+  <span class="tag tag-teal mb-4 block">บทเรียนที่ 2</span>
+  <h2 class="text-2xl font-700 mb-3">👀 มองลูกค้าให้กว้างกว่าที่คิด</h2>
+  <p class="text-gray-600 leading-relaxed mb-8">
+    ใน FMCG เรามักนึกว่า "ลูกค้า" คือ End Consumer หรือร้านค้าปลีก แต่ Design Thinking ขยายคำนิยามให้ใหญ่ขึ้น
+  </p>
+
+  <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 mb-8 border border-purple-100">
+    <p class="text-center text-gray-500 text-sm mb-5">ใครก็ตามที่มาปฏิสัมพันธ์เพื่อขอรับ "บริการ" จากเรา = ลูกค้าของเรา</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-white rounded-xl p-3 text-center border border-purple-100">
+        <div class="text-2xl mb-1">🛒</div>
+        <p class="text-xs font-600 text-purple-700">End Consumer</p>
+        <p class="text-xs text-gray-500 mt-1">ซื้อสินค้า</p>
+      </div>
+      <div class="bg-white rounded-xl p-3 text-center border border-purple-100">
+        <div class="text-2xl mb-1">🏪</div>
+        <p class="text-xs font-600 text-purple-700">Modern Trade</p>
+        <p class="text-xs text-gray-500 mt-1">สั่งซื้อ/รับโปรโมชัน</p>
+      </div>
+      <div class="bg-white rounded-xl p-3 text-center border border-purple-100">
+        <div class="text-2xl mb-1">🚚</div>
+        <p class="text-xs font-600 text-purple-700">Distributor</p>
+        <p class="text-xs text-gray-500 mt-1">กระจายสินค้า</p>
+      </div>
+      <div class="bg-white rounded-xl p-3 text-center border border-purple-100">
+        <div class="text-2xl mb-1">📊</div>
+        <p class="text-xs font-600 text-purple-700">แผนกภายใน</p>
+        <p class="text-xs text-gray-500 mt-1">Finance, Logistics ขอข้อมูล</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAMEWORK 1: EMPATHY MAP -->
+  <div class="framework-card bg-white rounded-2xl shadow-md overflow-hidden mb-6">
+    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-sm font-600">Framework 1</span>
+        <h3 class="text-xl font-700">Empathy Map Canvas</h3>
+      </div>
+      <p class="text-indigo-200 text-sm mt-1">เครื่องมือ "สวมบทบาท" เข้าใจลูกค้าอย่างลึกซึ้ง</p>
+    </div>
+    <div class="p-6">
+      <p class="text-gray-600 text-sm leading-relaxed mb-5">
+        Empathy Map ช่วยให้เราเข้าไปอยู่ในรองเท้าของลูกค้า วิเคราะห์ว่าขณะนี้เขา คิด รู้สึก ได้ยิน เห็น พูด และทำ อะไรอยู่ — เพื่อค้นหา Pain & Gain ที่แท้จริง
+      </p>
+
+      <!-- Empathy Map Visual -->
+      <div class="border-2 border-indigo-100 rounded-xl overflow-hidden mb-4">
+        <!-- Header -->
+        <div class="bg-indigo-600 text-white text-center py-2 text-sm font-600">
+          👤 ลูกค้า: Sales Manager ของ Distributor
+        </div>
+        <!-- 4 quadrants -->
+        <div class="grid grid-cols-2">
+          <div class="eq border-r-2 border-b-2 border-indigo-100 rounded-none">
+            <p class="text-xs font-700 text-indigo-600 mb-2">🧠 คิด & รู้สึก (Think & Feel)</p>
+            <ul class="text-xs text-gray-600 space-y-1">
+              <li>• กังวลว่า Stock จะไม่พอช่วง Peak</li>
+              <li>• รู้สึกเหนื่อยกับการ Report ซ้ำซ้อน</li>
+              <li>• ต้องการข้อมูลที่เชื่อถือได้มากกว่านี้</li>
+            </ul>
+          </div>
+          <div class="eq border-b-2 border-indigo-100 rounded-none">
+            <p class="text-xs font-700 text-amber-600 mb-2">👂 ได้ยิน (Hear)</p>
+            <ul class="text-xs text-gray-600 space-y-1">
+              <li>• "Order ไม่ตรงกับ Demand จริง"</li>
+              <li>• "ยิ่งปลายเดือนยิ่งวุ่น"</li>
+              <li>• "ทำไม Forecast ถึงผิดบ่อย"</li>
+            </ul>
+          </div>
+          <div class="eq border-r-2 border-indigo-100 rounded-none">
+            <p class="text-xs font-700 text-green-600 mb-2">👁️ มองเห็น (See)</p>
+            <ul class="text-xs text-gray-600 space-y-1">
+              <li>• Excel หลายไฟล์ไม่ Sync กัน</li>
+              <li>• Sales Rep กรอกข้อมูลบนกระดาษ</li>
+              <li>• ของค้างสต็อกในคลังเยอะ</li>
+            </ul>
+          </div>
+          <div class="eq rounded-none">
+            <p class="text-xs font-700 text-red-600 mb-2">🗣️ พูด & ทำ (Say & Do)</p>
+            <ul class="text-xs text-gray-600 space-y-1">
+              <li>• โทรหา KAM ทุกวัน ถามสต็อก</li>
+              <li>• Export Excel ส่ง HQ ทุกจันทร์</li>
+              <li>• ประชุม Review ยาวเกิน 2 ชั่วโมง</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Bottom Pain/Gain -->
+        <div class="grid grid-cols-2 border-t-2 border-indigo-100">
+          <div class="p-3 bg-red-50 border-r-2 border-indigo-100">
+            <p class="text-xs font-700 text-red-600 mb-1">😣 Pain Points</p>
+            <p class="text-xs text-gray-600">ข้อมูลกระจัดกระจาย / ไม่มี Real-time Visibility / ตัดสินใจช้า</p>
+          </div>
+          <div class="p-3 bg-green-50">
+            <p class="text-xs font-700 text-green-600 mb-1">😊 Gains (ความต้องการ)</p>
+            <p class="text-xs text-gray-600">Dashboard เดียว / แจ้งเตือนอัตโนมัติ / Forecast แม่นยำ</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box-purple rounded-lg p-4 text-sm">
+        <strong>🔑 Key Insight:</strong> Sales Manager ไม่ได้ต้องการ "ระบบใหม่" — เขาต้องการ <strong>ข้อมูลที่เชื่อถือได้ ในเวลาที่ตัดสินใจ</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: CUSTOMER JOURNEY -->
+<section class="bg-white py-14 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="section-divider mb-6"></div>
+    <span class="tag mb-4 block">บทเรียนที่ 3</span>
+    <h2 class="text-2xl font-700 mb-3">🗺️ เดินตามลูกค้าด้วย Customer Journey Map</h2>
+    <p class="text-gray-600 leading-relaxed mb-8">
+      แผนที่การเดินทางของลูกค้า — มองทุก Touchpoint ตั้งแต่ต้นจนจบ และมองหาจุดที่ลูกค้า "หน้าบึ้ง" มากที่สุด เพื่อโฟกัสแก้ไขเพียงจุดนั้นก่อน
+    </p>
+
+    <!-- FRAMEWORK 2: Customer Journey -->
+    <div class="framework-card bg-white rounded-2xl shadow-md overflow-hidden mb-8">
+      <div class="bg-gradient-to-r from-rose-500 to-pink-600 text-white px-6 py-4">
+        <div class="flex items-center gap-3">
+          <span class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-sm font-600">Framework 2</span>
+          <h3 class="text-xl font-700">Customer Journey Canvas</h3>
+        </div>
+        <p class="text-pink-200 text-sm mt-1">เดินตามเส้นทางของลูกค้าเพื่อหา Pain Point ที่ซ่อนอยู่</p>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-600 text-sm mb-4 font-500">กรณีศึกษา: Distributor สั่งซื้อสินค้า FMCG</p>
+        <!-- Journey Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="bg-gray-100">
+                <td class="p-2 font-700 text-gray-600 w-28">Dimension</td>
+                <td class="p-2 font-700 text-indigo-600 text-center">รับรู้/ค้นหา</td>
+                <td class="p-2 font-700 text-indigo-600 text-center">เจรจา/ตัดสินใจ</td>
+                <td class="p-2 font-700 text-red-600 text-center">สั่งซื้อ ⚠️</td>
+                <td class="p-2 font-700 text-indigo-600 text-center">รับสินค้า</td>
+                <td class="p-2 font-700 text-indigo-600 text-center">ติดตาม/ซื้อซ้ำ</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-100">
+                <td class="p-2 font-600 text-gray-500">Needs</td>
+                <td class="p-2 text-center text-gray-600">ข้อมูล Promo ที่ถูกต้อง</td>
+                <td class="p-2 text-center text-gray-600">เงื่อนไขชัดเจน</td>
+                <td class="p-2 text-center font-600 text-red-700 bg-red-50">ยืนยัน Order ได้เร็ว</td>
+                <td class="p-2 text-center text-gray-600">สินค้าตรง ครบ ตรงเวลา</td>
+                <td class="p-2 text-center text-gray-600">ข้อมูล Sell-through</td>
+              </tr>
+              <tr class="border-t border-gray-100 bg-gray-50">
+                <td class="p-2 font-600 text-gray-500">Activities</td>
+                <td class="p-2 text-center text-gray-600">รับ Line จาก KAM</td>
+                <td class="p-2 text-center text-gray-600">ต่อรองผ่านโทรศัพท์</td>
+                <td class="p-2 text-center text-red-700 bg-red-50 font-600">กรอก Excel ส่ง Email</td>
+                <td class="p-2 text-center text-gray-600">รับสินค้า ตรวจนับ</td>
+                <td class="p-2 text-center text-gray-600">ส่ง Report รายเดือน</td>
+              </tr>
+              <tr class="border-t border-gray-100">
+                <td class="p-2 font-600 text-gray-500 align-middle">Satisfaction</td>
+                <td class="p-2 text-center text-2xl">😊</td>
+                <td class="p-2 text-center text-2xl">😐</td>
+                <td class="p-2 text-center text-2xl bg-red-50">😤</td>
+                <td class="p-2 text-center text-2xl">😐</td>
+                <td class="p-2 text-center text-2xl">😊</td>
+              </tr>
+              <tr class="border-t border-gray-100 bg-amber-50">
+                <td class="p-2 font-600 text-amber-700">Opportunity</td>
+                <td class="p-2 text-center text-amber-700 text-xs">Push Notification แจ้ง Promo</td>
+                <td class="p-2 text-center text-amber-700 text-xs">Trade Terms Digital</td>
+                <td class="p-2 text-center font-700 text-red-700 text-xs">🎯 Order App แทน Excel</td>
+                <td class="p-2 text-center text-amber-700 text-xs">Tracking Delivery</td>
+                <td class="p-2 text-center text-amber-700 text-xs">Dashboard Sell-out</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-5 bg-red-50 rounded-xl p-4 border border-red-200">
+          <p class="text-sm font-700 text-red-700 mb-2">🎯 Pain Point หลัก: ขั้นตอนการสั่งซื้อ</p>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Distributor ต้องกรอก Excel ด้วยตนเอง → ส่ง Email → รอ KAM ตอบกลับ → ไม่รู้ว่า Order ถูกรับแล้วหรือยัง → โทรถามซ้ำ ใช้เวลาเฉลี่ย <strong>3-4 ชั่วโมง</strong> ต่อ Order ทั้งที่ควรทำได้ใน 10 นาที
+          </p>
+        </div>
+
+        <!-- Satisfaction Pyramid -->
+        <div class="mt-6">
+          <p class="text-sm font-700 text-gray-700 mb-4 text-center">พีระมิด 3 ระดับความพึงพอใจ</p>
+          <div class="flex flex-col items-center gap-1">
+            <div class="pyramid-tier w-40 h-14 bg-amber-400 flex items-center justify-center rounded-lg shadow">
+              <span class="text-white text-xs font-700 text-center px-2">😍 Enjoyable<br><span class="font-400 text-amber-100">ชอบ อยากแนะนำคนอื่น</span></span>
+            </div>
+            <div class="pyramid-tier w-56 h-14 bg-indigo-500 flex items-center justify-center rounded-lg shadow">
+              <span class="text-white text-xs font-700 text-center px-2">😊 Easy to Use<br><span class="font-400 text-indigo-200">สะดวก ใช้งานง่าย</span></span>
+            </div>
+            <div class="pyramid-tier w-72 h-14 bg-gray-600 flex items-center justify-center rounded-lg shadow">
+              <span class="text-white text-xs font-700 text-center px-2">😐 Meet the Needs<br><span class="font-400 text-gray-300">ตอบสนองความต้องการพื้นฐาน</span></span>
+            </div>
+          </div>
+          <p class="text-xs text-gray-500 text-center mt-3">เป้าหมาย: ยกระดับ Order System ของ Distributor จาก 😐 ไปสู่ 😍</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: VALUE PROPOSITION CANVAS -->
+<section class="max-w-3xl mx-auto px-6 py-14">
+  <div class="section-divider mb-6"></div>
+  <span class="tag tag-teal mb-4 block">บทเรียนที่ 4</span>
+  <h2 class="text-2xl font-700 mb-3">🤝 Value Proposition Canvas — จับคู่ปัญหากับคำตอบ</h2>
+  <p class="text-gray-600 leading-relaxed mb-8">
+    เครื่องมือที่ช่วยให้เราแน่ใจว่า Solution ที่จะสร้างนั้น <strong>ตรงกับ Pain Point จริง ๆ</strong> ของลูกค้า ไม่ใช่แค่ Feature ที่เราคิดว่าดี
+  </p>
+
+  <!-- FRAMEWORK 3: VPC Concept -->
+  <div class="framework-card bg-white rounded-2xl shadow-md overflow-hidden mb-6">
+    <div class="bg-gradient-to-r from-teal-500 to-emerald-600 text-white px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-sm font-600">Framework 3</span>
+        <h3 class="text-xl font-700">Value Proposition Canvas</h3>
+      </div>
+      <p class="text-teal-200 text-sm mt-1">Problem-Solution Fit สำหรับงาน FMCG</p>
+    </div>
+    <div class="p-6">
+      <p class="text-gray-600 text-sm leading-relaxed mb-6">VPC แบ่งออกเป็น 2 ฝั่งหลัก เป้าหมายคือทำให้เกิด <strong class="text-teal-700">"Fit"</strong> ระหว่างทั้งสอง</p>
+
+      <!-- VPC Diagram -->
+      <div class="flex flex-col md:flex-row items-stretch gap-4 mb-6">
+        <!-- Left: Value Map (Square) -->
+        <div class="flex-1 border-2 border-teal-400 rounded-xl p-4 bg-teal-50">
+          <p class="text-xs font-700 text-teal-700 uppercase tracking-wide mb-4 text-center">🎁 Value Map (สิ่งที่เราส่งมอบ)</p>
+
+          <div class="bg-white rounded-lg p-3 mb-3 border border-teal-200">
+            <p class="text-xs font-700 text-gray-600 mb-1">📦 Products & Services</p>
+            <p class="text-xs text-gray-600">Order Management App บนมือถือ ใช้ง่าย ไม่ต้องฝึกนาน</p>
+          </div>
+          <div class="bg-white rounded-lg p-3 mb-3 border border-teal-200">
+            <p class="text-xs font-700 text-amber-600 mb-1">✨ Gain Creator</p>
+            <p class="text-xs text-gray-600">Dashboard Real-time / Promo Alert / ประวัติ Order ย้อนหลัง</p>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-teal-200">
+            <p class="text-xs font-700 text-red-600 mb-1">💊 Pain Reliever</p>
+            <p class="text-xs text-gray-600">ไม่ต้องกรอก Excel / ยืนยัน Order ทันที / แจ้งเตือนสถานะ Delivery</p>
+          </div>
+        </div>
+
+        <!-- FIT Arrow -->
+        <div class="flex items-center justify-center">
+          <div class="flex flex-col items-center gap-1">
+            <div class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center text-sm font-700">FIT</div>
+            <div class="text-xs text-gray-400">↔</div>
+          </div>
+        </div>
+
+        <!-- Right: Customer Profile (Circle) -->
+        <div class="flex-1 border-2 border-indigo-400 rounded-xl p-4 bg-indigo-50">
+          <p class="text-xs font-700 text-indigo-700 uppercase tracking-wide mb-4 text-center">😊 Customer Profile (ลูกค้า)</p>
+
+          <div class="bg-white rounded-lg p-3 mb-3 border border-indigo-200">
+            <p class="text-xs font-700 text-gray-600 mb-1">✅ Jobs to be Done</p>
+            <p class="text-xs text-gray-600">สั่งซื้อสินค้าได้รวดเร็ว ถูกต้อง ไม่ต้องโทรตาม KAM</p>
+          </div>
+          <div class="bg-white rounded-lg p-3 mb-3 border border-indigo-200">
+            <p class="text-xs font-700 text-amber-600 mb-1">😊 Gains (ความต้องการ)</p>
+            <p class="text-xs text-gray-600">ข้อมูล Stock แบบ Real-time / ยืนยันได้ทันที / Transparent ตลอด</p>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-indigo-200">
+            <p class="text-xs font-700 text-red-600 mb-1">😣 Pains</p>
+            <p class="text-xs text-gray-600">Excel ซับซ้อน / รอตอบนาน / ไม่รู้สถานะ / ข้อมูลผิดพลาดบ่อย</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FMCG Example: Grab-style -->
+      <div class="bg-gray-900 text-white rounded-xl p-5">
+        <p class="text-xs text-gray-400 mb-3">📖 เปรียบเทียบ: เหมือน Grab แก้ปัญหารถแท็กซี่</p>
+        <div class="grid grid-cols-2 gap-4 text-xs">
+          <div>
+            <p class="text-red-400 font-600 mb-2">😤 Pain ของ Distributor (เหมือนผู้โดยสาร)</p>
+            <ul class="text-gray-300 space-y-1">
+              <li>• ไม่รู้ว่า Order ถึง HQ แล้วหรือยัง</li>
+              <li>• KAM ไม่รับโทรศัพท์ช่วงเย็น</li>
+              <li>• ของส่งมาไม่ตรงกับที่สั่ง</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-teal-400 font-600 mb-2">💊 Pain Reliever (เหมือน Grab)</p>
+            <ul class="text-gray-300 space-y-1">
+              <li>• Push Notification ยืนยัน Order ทันที</li>
+              <li>• Track สถานะ Delivery แบบ Real-time</li>
+              <li>• ระบบตรวจสอบ Order อัตโนมัติ</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 bg-teal-900 rounded-lg p-3 text-center">
+          <p class="text-teal-300 text-xs font-600">Value Proposition Fit ✓ — Solution ตรง Pain Point พอดี</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: Hybrid Brainstorming -->
+<section class="bg-white py-14 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="section-divider mb-6"></div>
+    <span class="tag tag-purple mb-4 block">บทเรียนที่ 5</span>
+    <h2 class="text-2xl font-700 mb-3">❤️ Hybrid Brainstorming — ทุกเสียงมีคุณค่า</h2>
+    <p class="text-gray-600 leading-relaxed mb-8">
+      วิธีระดมสมองที่แก้ปัญหา "คนเดิมพูดคนเดิม" ในการประชุม — ให้ทุกคนได้คิดคนเดียวก่อน แล้วค่อยแชร์ร่วมกัน
+    </p>
+
+    <!-- FRAMEWORK 4: Hybrid Brainstorming -->
+    <div class="framework-card bg-white rounded-2xl shadow-md overflow-hidden mb-8">
+      <div class="bg-gradient-to-r from-violet-600 to-purple-700 text-white px-6 py-4">
+        <div class="flex items-center gap-3">
+          <span class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-sm font-600">Framework 4</span>
+          <h3 class="text-xl font-700">Hybrid Brainstorming</h3>
+        </div>
+        <p class="text-violet-200 text-sm mt-1">ดึงความคิดสร้างสรรค์จากทุกคนในทีมอย่างเท่าเทียม</p>
+      </div>
+      <div class="p-6">
+
+        <!-- Steps -->
+        <div class="space-y-4 mb-6">
+          <div class="dt-step bg-violet-50 border border-violet-200">
+            <div class="step-num bg-violet-600 text-white">1</div>
+            <div class="flex-1">
+              <p class="font-600 text-violet-800 text-sm">Silent Think (7 นาที)</p>
+              <p class="text-xs text-gray-600 mt-1">ทุกคนเขียนปัญหา + ไอเดียลงกระดาษหรือ Post-it <strong>คนเดียวเงียบ ๆ</strong> ไม่มีการหารือ — หลีกเลี่ยง HiPPO Effect (คนที่ตำแหน่งสูงสุดในห้องพูด คนอื่นเห็นด้วยตาม)</p>
+            </div>
+          </div>
+          <div class="dt-step bg-pink-50 border border-pink-200">
+            <div class="step-num bg-pink-600 text-white">2</div>
+            <div class="flex-1">
+              <p class="font-600 text-pink-800 text-sm">Share Round (คนละ 1 นาที)</p>
+              <p class="text-xs text-gray-600 mt-1">แต่ละคนนำเสนอไอเดียของตัวเองโดยไม่ถูกขัด ทีม 6 คน = 6 นาที ได้ไอเดียครบทุกมุมมอง รวมถึงเสียงจากคนที่ปกติ "ไม่กล้าพูด"</p>
+            </div>
+          </div>
+          <div class="dt-step bg-amber-50 border border-amber-200">
+            <div class="step-num bg-amber-600 text-white">3</div>
+            <div class="flex-1">
+              <p class="font-600 text-amber-800 text-sm">Vote & Select</p>
+              <p class="text-xs text-gray-600 mt-1">โหวตไอเดียที่ดีที่สุดร่วมกัน นำมาพัฒนาต่อ — ผลลัพธ์ที่ได้เป็นของทุกคน ไม่ใช่แค่ความคิดของ "เจ้านาย"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FMCG Application -->
+        <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+          <p class="text-xs font-700 text-gray-700 mb-3">💡 ตัวอย่างใน Workshop FMCG: ระดมสมองแก้ปัญหา Distributor สั่งซื้อ</p>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div class="bg-yellow-100 rounded-lg p-3 border border-yellow-300 text-xs">
+              <p class="font-600 text-yellow-800 mb-1">📝 KAM</p>
+              <p class="text-gray-700">"อยากมี Template Order ที่กรอกจากโทรศัพท์ได้เลย"</p>
+            </div>
+            <div class="bg-blue-100 rounded-lg p-3 border border-blue-300 text-xs">
+              <p class="font-600 text-blue-800 mb-1">📝 Logistics</p>
+              <p class="text-gray-700">"อยากเห็น Confirmed Order ก่อนจัดเตรียมสินค้า ไม่ใช่รู้เช้าส่งบ่าย"</p>
+            </div>
+            <div class="bg-green-100 rounded-lg p-3 border border-green-300 text-xs">
+              <p class="font-600 text-green-800 mb-1">📝 Distributor</p>
+              <p class="text-gray-700">"แค่ขอให้รู้ว่า Order เข้าระบบแล้ว ไม่ต้องโทรถาม"</p>
+            </div>
+          </div>
+          <div class="mt-3 text-center text-xs text-indigo-700 font-600 bg-indigo-50 rounded-lg p-2">
+            ✅ ไอเดียที่ชนะ: Push Notification ยืนยัน Order อัตโนมัติ — ตรงกับ Pain ของทุกฝ่าย
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: Digital Project Idea Canvas -->
+<section class="max-w-3xl mx-auto px-6 py-14">
+  <div class="section-divider mb-6"></div>
+  <span class="tag tag-amber mb-4 block">บทเรียนที่ 6</span>
+  <h2 class="text-2xl font-700 mb-3">🎯 Digital Project Idea Canvas — จากไอเดียสู่โปรเจกต์</h2>
+  <p class="text-gray-600 leading-relaxed mb-8">
+    เมื่อได้ไอเดียที่ชนะแล้ว ต้องนำมาวางแผนให้เป็นโปรเจกต์จริง ๆ ด้วย Canvas ที่เชื่อมโยง Project Idea → Product/Service → Value ที่ส่งมอบ
+  </p>
+
+  <!-- FRAMEWORK 5 & 6: Digital Project Idea Canvas -->
+  <div class="framework-card bg-white rounded-2xl shadow-md overflow-hidden mb-8">
+    <div class="bg-gradient-to-r from-amber-500 to-orange-600 text-white px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-sm font-600">Framework 5</span>
+        <h3 class="text-xl font-700">Digital Project Idea Canvas</h3>
+      </div>
+      <p class="text-amber-200 text-sm mt-1">แปลงไอเดียให้เป็นโปรเจกต์ดิจิทัลที่วัดผลได้</p>
+    </div>
+    <div class="p-6">
+
+      <!-- Project Type -->
+      <div class="mb-5">
+        <p class="text-xs font-700 text-gray-500 uppercase tracking-wide mb-2">Project Type (เลือกได้หลายอย่าง)</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-indigo-100 text-indigo-700 text-xs font-600 px-3 py-1 rounded-full border border-indigo-300">✅ Customer Experience Improvement</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-600 px-3 py-1 rounded-full border border-amber-300">✅ Knowledge & Database</span>
+          <span class="bg-gray-100 text-gray-500 text-xs px-3 py-1 rounded-full border border-gray-200">○ Process Automation</span>
+          <span class="bg-gray-100 text-gray-500 text-xs px-3 py-1 rounded-full border border-gray-200">○ Performance Management</span>
+          <span class="bg-green-100 text-green-700 text-xs font-600 px-3 py-1 rounded-full border border-green-300">✅ Service Development Process</span>
+        </div>
+      </div>
+
+      <!-- Main Canvas: 3 columns -->
+      <div class="grid md:grid-cols-3 gap-3 mb-5">
+        <!-- Project Idea -->
+        <div class="canvas-cell">
+          <p class="text-xs font-700 text-indigo-600 mb-2">💡 Project Idea</p>
+          <ul class="text-xs text-gray-600 space-y-1">
+            <li>• Distributor Order App (Mobile)</li>
+            <li>• เชื่อมต่อกับ ERP ของ HQ</li>
+            <li>• แจ้งเตือน Push Notification</li>
+            <li>• Dashboard Stock Real-time</li>
+            <li>• AI วิเคราะห์ Demand Pattern</li>
+          </ul>
+        </div>
+        <!-- Product/Service -->
+        <div class="canvas-cell border-indigo-200 bg-indigo-50">
+          <p class="text-xs font-700 text-indigo-700 mb-2">📱 Product/Service/Process</p>
+          <div class="bg-white rounded-lg p-2 mb-2 border border-indigo-200 text-center">
+            <p class="text-xs font-700 text-indigo-700">Distributor Connect App</p>
+          </div>
+          <div class="bg-white rounded-lg p-2 border border-indigo-200 text-center">
+            <p class="text-xs font-700 text-indigo-700">Order Intelligence Dashboard</p>
+          </div>
+        </div>
+        <!-- Value -->
+        <div class="canvas-cell border-green-200 bg-green-50">
+          <p class="text-xs font-700 text-green-700 mb-2">🏆 Internal/External Value</p>
+          <p class="text-xs text-green-800 mb-1"><strong>ภายนอก:</strong> Distributor พึงพอใจ ลด Order Error 80%</p>
+          <p class="text-xs text-green-800 mb-1"><strong>ภายใน:</strong> KAM ลดเวลา Admin งาน 3 ชั่วโมง/วัน</p>
+          <p class="text-xs text-green-800"><strong>Data:</strong> Demand Forecast แม่นขึ้น 30%</p>
+        </div>
+      </div>
+
+      <!-- Digital Capability -->
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        <div class="bg-gray-100 px-4 py-2">
+          <p class="text-xs font-700 text-gray-600">How does this transform your organization?</p>
+        </div>
+        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+          <div class="p-4">
+            <p class="text-xs font-700 text-gray-500 mb-2">Digital Capability</p>
+            <div class="space-y-2">
+              <div>
+                <p class="text-xs font-700 text-indigo-700">✅ Customer Experience</p>
+                <p class="text-xs text-gray-500 ml-4">Distributor สั่งซื้อได้ตลอด 24 ชม. ไม่ต้องรอ Office Hours</p>
+              </div>
+              <div>
+                <p class="text-xs font-700 text-teal-700">✅ Data Driven</p>
+                <p class="text-xs text-gray-500 ml-4">Order Data ทุกรายการเข้าระบบอัตโนมัติ วิเคราะห์ Trend ได้ทันที</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-700 text-gray-500 mb-2">Digital Leadership Capability</p>
+            <div class="space-y-2">
+              <div>
+                <p class="text-xs font-700 text-violet-700">✅ Organization Engagement</p>
+                <p class="text-xs text-gray-500 ml-4">Sales, Logistics, Finance ใช้ข้อมูลชุดเดียวกัน ลด Silo</p>
+              </div>
+              <div>
+                <p class="text-xs font-700 text-amber-700">✅ Digital Mindset/Skills</p>
+                <p class="text-xs text-gray-500 ml-4">ทีม Sales เปลี่ยนจาก "รายงาน" เป็น "วิเคราะห์" ข้อมูล</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAMEWORK 6: Problem-Solution Fit summary -->
+  <div class="framework-card bg-white rounded-2xl shadow-md overflow-hidden mb-8">
+    <div class="bg-gradient-to-r from-gray-700 to-gray-900 text-white px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-sm font-600">Framework 6</span>
+        <h3 class="text-xl font-700">Problem-Solution Fit Summary</h3>
+      </div>
+      <p class="text-gray-300 text-sm mt-1">ตรวจสอบว่า Solution ของเรา "Fit" กับปัญหาจริง ๆ หรือเปล่า</p>
+    </div>
+    <div class="p-6">
+      <p class="text-gray-600 text-sm mb-5">ก่อน Deploy ต้องตอบคำถาม 3 ข้อนี้ให้ได้:</p>
+      <div class="space-y-4">
+        <div class="flex gap-4 items-start">
+          <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-700 text-sm flex-shrink-0">1</div>
+          <div>
+            <p class="font-600 text-sm text-gray-800">Problem จริงหรือเปล่า?</p>
+            <p class="text-xs text-gray-500 mt-1">✅ ใช่ — เราสัมภาษณ์ Distributor 5 ราย ทุกรายบ่นเรื่อง Excel Order เหมือนกัน</p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start">
+          <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 font-700 text-sm flex-shrink-0">2</div>
+          <div>
+            <p class="font-600 text-sm text-gray-800">Solution แก้ Problem ได้จริงหรือ?</p>
+            <p class="text-xs text-gray-500 mt-1">✅ Prototype App ทดสอบกับ 2 Distributor ลด Order Error จาก 15% เหลือ 2%</p>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start">
+          <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-700 text-sm flex-shrink-0">3</div>
+          <div>
+            <p class="font-600 text-sm text-gray-800">ลูกค้าอยากใช้จริงหรือ?</p>
+            <p class="text-xs text-gray-500 mt-1">✅ Distributor ทั้ง 2 รายขอ Rollout ให้เร็วขึ้น — นี่คือ Signal ที่ดีที่สุด</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 bg-green-50 rounded-xl p-4 border border-green-200 text-center">
+        <p class="text-green-700 font-700 text-sm">✅ Problem-Solution Fit Achieved!</p>
+        <p class="text-green-600 text-xs mt-1">พร้อมพัฒนาต่อในระดับ MVP</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAMEWORK 7: Summary / What's Next -->
+  <div class="framework-card bg-white rounded-2xl shadow-md overflow-hidden mb-8">
+    <div class="bg-gradient-to-r from-rose-500 to-red-600 text-white px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="bg-white bg-opacity-20 rounded-lg px-3 py-1 text-sm font-600">Framework 7</span>
+        <h3 class="text-xl font-700">Design Thinking Process Overview</h3>
+      </div>
+      <p class="text-red-200 text-sm mt-1">5 ขั้นตอนที่เชื่อมทุก Framework เข้าด้วยกัน</p>
+    </div>
+    <div class="p-6">
+      <div class="flex flex-wrap gap-2 mb-6">
+        <div class="flex-1 min-w-[100px] text-center">
+          <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-xl mx-auto mb-2">🫀</div>
+          <p class="text-xs font-700 text-indigo-700">Empathize</p>
+          <p class="text-xs text-gray-500">Empathy Map</p>
+        </div>
+        <div class="flex items-center text-gray-300 text-lg">→</div>
+        <div class="flex-1 min-w-[100px] text-center">
+          <div class="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center text-xl mx-auto mb-2">🔍</div>
+          <p class="text-xs font-700 text-rose-700">Define</p>
+          <p class="text-xs text-gray-500">Journey Map</p>
+        </div>
+        <div class="flex items-center text-gray-300 text-lg">→</div>
+        <div class="flex-1 min-w-[100px] text-center">
+          <div class="w-12 h-12 rounded-full bg-violet-100 flex items-center justify-center text-xl mx-auto mb-2">💡</div>
+          <p class="text-xs font-700 text-violet-700">Ideate</p>
+          <p class="text-xs text-gray-500">Hybrid Brainstorm</p>
+        </div>
+        <div class="flex items-center text-gray-300 text-lg">→</div>
+        <div class="flex-1 min-w-[100px] text-center">
+          <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-xl mx-auto mb-2">🔨</div>
+          <p class="text-xs font-700 text-amber-700">Prototype</p>
+          <p class="text-xs text-gray-500">VPC + Canvas</p>
+        </div>
+        <div class="flex items-center text-gray-300 text-lg">→</div>
+        <div class="flex-1 min-w-[100px] text-center">
+          <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-xl mx-auto mb-2">🧪</div>
+          <p class="text-xs font-700 text-green-700">Test</p>
+          <p class="text-xs text-gray-500">P-S Fit Check</p>
+        </div>
+      </div>
+
+      <!-- Summary table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs">
+          <thead>
+            <tr class="bg-gray-100 text-gray-600">
+              <th class="p-2 text-left font-700">Framework</th>
+              <th class="p-2 text-left font-700">ใช้ตอนไหน</th>
+              <th class="p-2 text-left font-700">ผลลัพธ์ที่ได้</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr><td class="p-2 font-600 text-indigo-700">Empathy Map</td><td class="p-2 text-gray-600">ก่อนเริ่มโปรเจกต์</td><td class="p-2 text-gray-600">เข้าใจ Pain & Gain ของลูกค้า</td></tr>
+            <tr class="bg-gray-50"><td class="p-2 font-600 text-rose-700">Customer Journey</td><td class="p-2 text-gray-600">หลัง Empathy Map</td><td class="p-2 text-gray-600">ระบุ Touchpoint และ Pain Point หลัก</td></tr>
+            <tr><td class="p-2 font-600 text-teal-700">Value Proposition Canvas</td><td class="p-2 text-gray-600">ก่อนออกแบบ Solution</td><td class="p-2 text-gray-600">ยืนยัน Solution ตรงกับ Pain Point</td></tr>
+            <tr class="bg-gray-50"><td class="p-2 font-600 text-violet-700">Hybrid Brainstorming</td><td class="p-2 text-gray-600">ระหว่างประชุมทีม</td><td class="p-2 text-gray-600">ไอเดียจากทุกคน ไม่ใช่แค่ผู้บริหาร</td></tr>
+            <tr><td class="p-2 font-600 text-amber-700">Digital Project Canvas</td><td class="p-2 text-gray-600">ก่อนเสนอโปรเจกต์</td><td class="p-2 text-gray-600">แผนงานที่ชัดเจน วัดผลได้</td></tr>
+            <tr class="bg-gray-50"><td class="p-2 font-600 text-gray-700">Problem-Solution Fit</td><td class="p-2 text-gray-600">ก่อน Deploy</td><td class="p-2 text-gray-600">ยืนยันว่าคุ้มค่าลงทุน</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="gradient-hero text-white py-16 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="section-divider mb-6"></div>
+    <h2 class="text-2xl font-700 mb-5">🎯 สิ่งที่ผมจะนำกลับไปทำต่อในงาน FMCG</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="bg-white bg-opacity-10 rounded-xl p-5">
+        <p class="font-600 mb-2">🗺️ สร้าง Journey Map ให้ Distributor ทุกกลุ่ม</p>
+        <p class="text-gray-300 text-sm">เริ่มจาก Traditional Trade → Modern Trade เพื่อหา Pain Point เฉพาะแต่ละ Channel</p>
+      </div>
+      <div class="bg-white bg-opacity-10 rounded-xl p-5">
+        <p class="font-600 mb-2">📊 ทำ Empathy Session กับ KAM ทุกเดือน</p>
+        <p class="text-gray-500 text-sm text-gray-300">แทนที่จะรอปัญหาลอยขึ้นมา เชิญ KAM มา Share Friction ที่เจอในสนาม</p>
+      </div>
+      <div class="bg-white bg-opacity-10 rounded-xl p-5">
+        <p class="font-600 mb-2">💡 Hybrid Brainstorm ก่อนทุก Sprint Planning</p>
+        <p class="text-gray-300 text-sm">ให้ทีม Tech + Business คิดคนเดียวก่อน แล้วค่อย Align เพื่อลด Bias</p>
+      </div>
+      <div class="bg-white bg-opacity-10 rounded-xl p-5">
+        <p class="font-600 mb-2">🎯 ใช้ VPC ก่อนอนุมัติโปรเจกต์ทุกชิ้น</p>
+        <p class="text-gray-300 text-sm">ถ้าวาด VPC แล้วยัง Fit ไม่ได้ — หยุดก่อน อย่าเพิ่งลงทุน</p>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-white border-opacity-20 pt-8 text-center">
+      <p class="text-gray-400 text-sm mb-2">บทความนี้เป็นส่วนหนึ่งของ Workshop Series</p>
+      <div class="flex justify-center gap-2 flex-wrap">
+        <span class="tag">#DHT5</span>
+        <span class="tag tag-purple">#DesignThinking</span>
+        <span class="tag tag-amber">#FMCG</span>
+        <span class="tag tag-teal">#DigitalTransformation</span>
+      </div>
+      <p class="text-gray-500 text-xs mt-4">Framework ภาพ: T Plus Interserve Co., Ltd. | Adapted for FMCG Context</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

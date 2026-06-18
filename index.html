@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TH8 Decision Intelligence — คลังความรู้ด้าน AI, Enterprise Architecture และ Decision Intelligence สำหรับองค์กรไทย">
+<meta property="og:title" content="TH8 Decision Intelligence · Knowledge Hub">
+<meta property="og:description" content="6 คู่มือเชิงลึก ครอบคลุม AI Agent, Design Thinking, DaaS และปรัชญาการทำงานยุค AI">
+<meta property="og:type" content="website">
+<title>TH8 Decision Intelligence · Knowledge Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0a12;
+  --navy:#0d1b3e;
+  --blue:#1d4ed8;
+  --gold:#d4a017;
+  --amber:#f59e0b;
+  --teal:#0d9488;
+  --mint:#4ecdc4;
+  --slate:#64748b;
+  --surface:#f8fafc;
+  --card:#ffffff;
+}
+*{font-family:'Prompt',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#f1f5f9;min-height:100vh}
+
+/* ── HERO ── */
+.hero{
+  background:var(--ink);
+  position:relative;overflow:hidden;
+  padding:80px 24px 72px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 35%,rgba(29,78,216,.22) 0%,transparent 60%),
+    radial-gradient(ellipse 45% 55% at 8% 85%,rgba(212,160,23,.14) 0%,transparent 55%),
+    radial-gradient(ellipse 35% 35% at 50% 5%,rgba(13,148,136,.1) 0%,transparent 50%);
+}
+/* subtle grid */
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.hero-inner{position:relative;z-index:1;max-width:960px;margin:0 auto}
+
+/* Logo / Brand */
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:48px}
+.brand-mark{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,#d4a017,#f59e0b);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:18px;color:#fff;letter-spacing:-1px;
+  box-shadow:0 4px 16px rgba(212,160,23,.35);
+}
+.brand-name{font-weight:800;font-size:20px;color:#fff}
+.brand-sep{color:#334155;font-size:18px}
+.brand-sub{font-size:12px;color:#64748b;font-weight:500;letter-spacing:.5px}
+
+/* Hero headline */
+.hero-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:16px;
+}
+.hero-h1{
+  font-size:clamp(2.4rem,5vw,4rem);font-weight:900;
+  line-height:1.1;color:#fff;margin-bottom:20px;
+}
+.hero-h1 span{color:var(--gold)}
+.hero-lead{
+  font-size:1rem;line-height:1.75;color:#94a3b8;
+  max-width:560px;margin-bottom:40px;
+}
+
+/* Stats row */
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:0}
+.stat-item{text-align:center}
+.stat-num{font-size:2.2rem;font-weight:900;color:var(--gold);line-height:1}
+.stat-label{font-size:11px;color:#64748b;margin-top:4px;font-weight:500}
+
+/* ── MAIN CONTENT ── */
+.main{max-width:960px;margin:0 auto;padding:64px 24px 80px}
+
+/* Section header */
+.section-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:8px;
+}
+.section-title{
+  font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:8px;
+}
+.section-sub{font-size:.9rem;color:#64748b;margin-bottom:40px}
+.gold-rule{width:40px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:20px}
+
+/* ── ARTICLE GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:64px}
+
+.article-card{
+  background:#0f172a;border-radius:20px;
+  border:1.5px solid #1e293b;
+  overflow:hidden;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  display:flex;flex-direction:column;
+  text-decoration:none;
+  position:relative;
+}
+.article-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 16px 48px rgba(212,160,23,.12);
+}
+.article-card:hover .card-arrow{transform:translateX(4px)}
+
+/* colour top bar per category */
+.card-bar{height:3px;width:100%;flex-shrink:0}
+
+.card-inner{padding:22px 22px 20px;flex:1;display:flex;flex-direction:column}
+
+.card-category{
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;
+}
+.card-icon{font-size:20px;margin-bottom:10px}
+.card-title{
+  font-size:1rem;font-weight:800;color:#f1f5f9;
+  line-height:1.35;margin-bottom:10px;
+}
+.card-desc{font-size:.8rem;color:#64748b;line-height:1.65;flex:1;margin-bottom:16px}
+
+/* Tags */
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.tag{
+  font-size:10px;font-weight:700;padding:2px 9px;
+  border-radius:20px;letter-spacing:.3px;
+}
+
+/* Footer of card */
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:14px;border-top:1px solid #1e293b;
+}
+.card-read{font-size:11px;color:#475569;font-weight:600}
+.card-arrow{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(212,160,23,.12);
+  border:1px solid rgba(212,160,23,.25);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:13px;
+  transition:transform .2s;
+}
+
+/* ── READING PATHS ── */
+.paths-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:64px}
+.path-card{
+  background:#0f172a;border:1.5px solid #1e293b;
+  border-radius:16px;padding:20px;
+}
+.path-role{font-size:.9rem;font-weight:800;color:#fff;margin-bottom:4px}
+.path-time{font-size:11px;color:var(--gold);font-weight:600;margin-bottom:12px}
+.path-step{
+  display:flex;gap:10px;align-items:flex-start;
+  margin-bottom:8px;font-size:.78rem;color:#94a3b8;
+}
+.path-num{
+  width:20px;height:20px;border-radius:6px;
+  background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.25);
+  color:var(--gold);font-weight:800;font-size:10px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.path-link{color:#94a3b8;text-decoration:none;transition:color .15s}
+.path-link:hover{color:var(--gold)}
+
+/* ── FOOTER ── */
+.site-footer{
+  border-top:1px solid #1e293b;
+  padding:32px 24px;
+  text-align:center;
+}
+.footer-inner{max-width:960px;margin:0 auto}
+.footer-logo{font-weight:900;font-size:1.1rem;color:#fff;margin-bottom:6px}
+.footer-logo span{color:var(--gold)}
+.footer-sub{font-size:.78rem;color:#475569;margin-bottom:16px}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.footer-links a{font-size:.78rem;color:#64748b;text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:.72rem;color:#334155;margin-top:16px}
+
+/* chip helpers */
+.chip-gold   {background:#78350f;color:#fde68a;border:1px solid #92400e}
+.chip-blue   {background:#1e3a8a;color:#bfdbfe;border:1px solid #1d4ed8}
+.chip-teal   {background:#134e4a;color:#99f6e4;border:1px solid #0d9488}
+.chip-purple {background:#4c1d95;color:#ddd6fe;border:1px solid #7c3aed}
+.chip-lime   {background:#1a2e05;color:#bef264;border:1px solid #65a30d}
+.chip-rose   {background:#881337;color:#fecdd3;border:1px solid #e11d48}
+.chip-slate  {background:#1e293b;color:#94a3b8;border:1px solid #334155}
+
+/* search bar */
+.search-wrap{margin-bottom:32px;position:relative}
+.search-input{
+  width:100%;background:#0f172a;border:1.5px solid #1e293b;
+  border-radius:12px;padding:12px 44px 12px 16px;
+  font-size:.9rem;color:#f1f5f9;font-family:'Prompt',sans-serif;
+  outline:none;transition:border-color .2s;
+}
+.search-input::placeholder{color:#475569}
+.search-input:focus{border-color:var(--gold)}
+.search-icon{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:#475569;font-size:16px;pointer-events:none;
+}
+.no-results{
+  display:none;text-align:center;padding:48px 24px;color:#475569;
+}
+
+/* filter tabs */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filter-btn{
+  font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;
+  border:1.5px solid #1e293b;background:transparent;color:#64748b;
+  cursor:pointer;transition:all .15s;font-family:'Prompt',sans-serif;
+}
+.filter-btn:hover,.filter-btn.active{
+  border-color:var(--gold);color:var(--gold);
+  background:rgba(212,160,23,.08);
+}
+
+@media(max-width:600px){
+  .hero{padding:56px 16px 56px}
+  .stats{gap:20px}
+  .main{padding:48px 16px 64px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-inner">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-mark">T8</div>
+      <div>
+        <div class="brand-name">TH8 Decision Intelligence</div>
+        <div class="brand-sub">Knowledge Hub · th8.ai</div>
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <p class="hero-eyebrow">AI · Enterprise Architecture · Decision Intelligence</p>
+    <h1 class="hero-h1">
+      คลังความรู้<br>
+      สำหรับองค์กรไทย<br>
+      ยุค <span>AI</span>
+    </h1>
+    <p class="hero-lead">
+      6 คู่มือเชิงลึกที่ครอบคลุมตั้งแต่ปรัชญา AI, Design Thinking, Multi-Agent System, เป็ด.AI Framework ไปถึง Decision as a Service — สร้างจากประสบการณ์จริงในอุตสาหกรรม FMCG, Manufacturing และ F&B
+    </p>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num">6</div>
+        <div class="stat-label">คู่มือเชิงลึก</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Frameworks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">อุตสาหกรรม</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Use Cases</div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="main">
+
+  <!-- Section: Articles -->
+  <div class="gold-rule"></div>
+  <p class="section-eyebrow">บทความและคู่มือทั้งหมด</p>
+  <h2 class="section-title">Knowledge Base</h2>
+  <p class="section-sub">คลิกที่บทความเพื่ออ่านเนื้อหาแบบเต็ม — ทุกหน้าทำงานได้แบบ Offline</p>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="ค้นหา... เช่น AI Agent, Design Thinking, FMCG, DaaS">
+    <div class="search-icon">🔍</div>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterCards('all',this)">ทั้งหมด</button>
+    <button class="filter-btn" onclick="filterCards('philosophy',this)">ปรัชญา & วิสัยทัศน์</button>
+    <button class="filter-btn" onclick="filterCards('framework',this)">Frameworks</button>
+    <button class="filter-btn" onclick="filterCards('aiagent',this)">AI Agent</button>
+    <button class="filter-btn" onclick="filterCards('business',this)">Business Model</button>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="grid" id="cardGrid">
+
+    <!-- Card 1: TH8 Philosophy -->
+    <a class="article-card" href="th8-philosophy-framework.html" data-cat="philosophy" data-keywords="วิสัยทัศน์ปรัชญา extension brain ikigai สามเสาหลัก dna มองเป็น คิดเป็น ทำเป็น maturity model epoch work types right size ai triple wins ai slop context engineering">
+      <div class="card-bar" style="background:linear-gradient(90deg,#d4a017,#f59e0b)"></div>
+      <div class="card-inner">
+        <div class="card-icon">🧭</div>
+        <div class="card-category" style="color:var(--gold)">
+          <span>ปรัชญา & วิสัยทัศน์</span>
+        </div>
+        <div class="card-title">TH8 Decision Intelligence — วิสัยทัศน์และปรัชญา</div>
+        <div class="card-desc">
+          ครอบคลุมตั้งแต่ Extension of Brain, Ikigai × AI, 3 เสาหลัก (Education/Advisory/Product), DNA มองเป็น-คิดเป็น-ทำเป็น, AI Maturity 5 ระดับ, EPOCH Framework, Triple Wins และ AI SLOP
+        </div>
+        <div class="card-tags">
+          <span class="tag chip-gold">Philosophy</span>
+          <span class="tag chip-blue">Maturity Model</span>
+          <span class="tag chip-teal">EPOCH</span>
+          <span class="tag chip-purple">Triple Wins</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-read">อ่าน ~25 นาที</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 2: Design Thinking FMCG v1 -->
+    <a class="article-card" href="design-thinking-fmcg.html" data-cat="framework" data-keywords="design thinking fmcg empathy map customer journey value proposition canvas hybrid brainstorming digital project idea canvas distributor order">
+      <div class="card-bar" style="background:linear-gradient(90deg,#1d4ed8,#7c3aed)"></div>
+      <div class="card-inner">
+        <div class="card-icon">🗺️</div>
+        <div class="card-category" style="color:#818cf8">
+          <span>Design Thinking</span>
+        </div>
+        <div class="card-title">Design Thinking × FMCG — 7 Frameworks ฉบับ FMCG</div>
+        <div class="card-desc">
+          แปลง 7 Framework จาก Workshop จริง สู่ Use Case FMCG: Empathy Map, Customer Journey, Value Proposition Canvas, Hybrid Brainstorming, Digital Project Canvas, Satisfaction Pyramid
+        </div>
+        <div class="card-tags">
+          <span class="tag chip-blue">Empathy Map</span>
+          <span class="tag chip-purple">Journey Map</span>
+          <span class="tag chip-teal">VPC</span>
+          <span class="tag chip-slate">Workshop</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-read">อ่าน ~15 นาที</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 3: Design Thinking + AI Agent v2 -->
+    <a class="article-card" href="design-thinking-fmcg-ai-agents.html" data-cat="aiagent" data-keywords="ai agent multi agent design thinking fmcg system prompt tool trigger orchestrator worker order processing stock delivery intelligence react loop langchain langgraph">
+      <div class="card-bar" style="background:linear-gradient(90deg,#0d9488,#06b6d4)"></div>
+      <div class="card-inner">
+        <div class="card-icon">🤖</div>
+        <div class="card-category" style="color:#2dd4bf">
+          <span>AI Agent Architecture</span>
+        </div>
+        <div class="card-title">Design Thinking × AI Agent — Version 2 เชิงลึก</div>
+        <div class="card-desc">
+          เชื่อมโยง Empathy Map → System Prompt, Journey → Agent Triggers, VPC → Architecture พร้อม Multi-Agent Diagram, 4 Communication Patterns, Human-in-the-Loop และ Roadmap 6 เดือน
+        </div>
+        <div class="card-tags">
+          <span class="tag chip-teal">Multi-Agent</span>
+          <span class="tag chip-blue">LangGraph</span>
+          <span class="tag chip-lime">Orchestrator</span>
+          <span class="tag chip-gold">FMCG</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-read">อ่าน ~30 นาที</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 4: เป็ด.AI -->
+    <a class="article-card" href="ped-ai-framework.html" data-cat="framework" data-keywords="เป็ด duck ai sit framework mcq framework rag mcp i shape t shape duck shape soft skills hard skills epoch work types augmentation automation leadership">
+      <div class="card-bar" style="background:linear-gradient(90deg,#f59e0b,#d4a017)"></div>
+      <div class="card-inner">
+        <div class="card-icon">🦆</div>
+        <div class="card-category" style="color:#fbbf24">
+          <span>Future of Work</span>
+        </div>
+        <div class="card-title">เป็ด.AI — ทักษะที่แท้จริงของมนุษย์ยุค AI</div>
+        <div class="card-desc">
+          Duck-Shape Worker แทน I/T-Shape, SIT Framework (Subtract-Multiply-Divide-Unify-Attribute), MCQ Framework (Man-Co-pilot-Quality), RAG → MCP Knowledge Stack พร้อม Cheatsheet สรุป
+        </div>
+        <div class="card-tags">
+          <span class="tag chip-gold">SIT Framework</span>
+          <span class="tag chip-blue">MCQ</span>
+          <span class="tag chip-teal">RAG / MCP</span>
+          <span class="tag chip-purple">Duck-Shape</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-read">อ่าน ~20 นาที</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 5: DaaS Positioning -->
+    <a class="article-card" href="th8-daas-positioning.html" data-cat="business" data-keywords="daas decision as a service raas result tool trap ai infrastructure electricity dji model data moat 98 physical world fmcg manufacturing flywheel">
+      <div class="card-bar" style="background:linear-gradient(90deg,#e11d48,#f43f5e)"></div>
+      <div class="card-inner">
+        <div class="card-icon">⚡</div>
+        <div class="card-category" style="color:#fb7185">
+          <span>Business Model</span>
+        </div>
+        <div class="card-title">จาก AI Tools สู่ Decision as a Service</div>
+        <div class="card-desc">
+          Tool Trap วิเคราะห์, AI = ไฟฟ้า (3 Layers), โอกาส 98% Physical World, DaaS Model เทียบ SaaS, Data Moat 4 Layers, TH8 Flywheel และ DJI Model ที่ TH8 ใช้
+        </div>
+        <div class="card-tags">
+          <span class="tag chip-rose">DaaS</span>
+          <span class="tag chip-gold">Data Moat</span>
+          <span class="tag chip-teal">98% Opportunity</span>
+          <span class="tag chip-blue">DJI Model</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-read">อ่าน ~20 นาที</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 6: Missing Pieces -->
+    <a class="article-card" href="th8-missing-pieces.html" data-cat="business" data-keywords="why now how we work results proof roi team credibility engagement mode client journey readiness assessment content map urgency competitive window">
+      <div class="card-bar" style="background:linear-gradient(90deg,#7c3aed,#8b5cf6)"></div>
+      <div class="card-inner">
+        <div class="card-icon">🎯</div>
+        <div class="card-category" style="color:#a78bfa">
+          <span>ทำไม · อย่างไร · ได้อะไร</span>
+        </div>
+        <div class="card-title">TH8 — ทำไม ทำอย่างไร และได้อะไร</div>
+        <div class="card-desc">
+          Why Now (3 แรงกดดัน), 3 Engagement Modes (A/B/C), Client Journey 6 ขั้นตอน, KPI Benchmarks 3 อุตสาหกรรม, ROI Calculator, AI Readiness Self-Assessment และ Team Credibility
+        </div>
+        <div class="card-tags">
+          <span class="tag chip-purple">Why Now</span>
+          <span class="tag chip-teal">How We Work</span>
+          <span class="tag chip-lime">ROI Proof</span>
+          <span class="tag chip-gold">Credibility</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-read">อ่าน ~25 นาที</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+  </div><!-- /grid -->
+
+  <div class="no-results" id="noResults">
+    <p style="font-size:2rem;margin-bottom:12px">🔍</p>
+    <p style="color:#64748b">ไม่พบบทความที่ตรงกับคำค้นหา</p>
+  </div>
+
+  <!-- ══ READING PATHS ══ -->
+  <div class="gold-rule"></div>
+  <p class="section-eyebrow">เส้นทางการอ่านแนะนำ</p>
+  <h2 class="section-title">เริ่มต้นจากที่ไหน?</h2>
+  <p class="section-sub">เลือกเส้นทางตาม Role ของคุณ — แต่ละ Path ใช้เวลา 30-60 นาที</p>
+
+  <div class="paths-grid">
+
+    <div class="path-card" style="border-color:rgba(212,160,23,.3)">
+      <div class="path-role">👔 CEO / C-Suite</div>
+      <div class="path-time">⏱ ~35 นาที</div>
+      <div class="path-step"><div class="path-num">1</div><a class="path-link" href="th8-philosophy-framework.html">TH8 วิสัยทัศน์ & ปรัชญา</a></div>
+      <div class="path-step"><div class="path-num">2</div><a class="path-link" href="th8-daas-positioning.html">DaaS Business Model</a></div>
+      <div class="path-step"><div class="path-num">3</div><a class="path-link" href="th8-missing-pieces.html">Why Now + How We Work + ROI</a></div>
+    </div>
+
+    <div class="path-card" style="border-color:rgba(29,78,216,.4)">
+      <div class="path-role">🏗️ IT Director / Enterprise Architect</div>
+      <div class="path-time">⏱ ~55 นาที</div>
+      <div class="path-step"><div class="path-num">1</div><a class="path-link" href="design-thinking-fmcg.html">Design Thinking × FMCG (Basics)</a></div>
+      <div class="path-step"><div class="path-num">2</div><a class="path-link" href="design-thinking-fmcg-ai-agents.html">Design Thinking × AI Agent (Deep)</a></div>
+      <div class="path-step"><div class="path-num">3</div><a class="path-link" href="th8-philosophy-framework.html">Right Size AI + Maturity Model</a></div>
+    </div>
+
+    <div class="path-card" style="border-color:rgba(13,148,136,.4)">
+      <div class="path-role">🧑‍💼 HR / L&D Manager</div>
+      <div class="path-time">⏱ ~45 นาที</div>
+      <div class="path-step"><div class="path-num">1</div><a class="path-link" href="ped-ai-framework.html">เป็ด.AI — SIT & MCQ Framework</a></div>
+      <div class="path-step"><div class="path-num">2</div><a class="path-link" href="th8-philosophy-framework.html">EPOCH + Work Types</a></div>
+      <div class="path-step"><div class="path-num">3</div><a class="path-link" href="th8-missing-pieces.html">AI Readiness Self-Assessment</a></div>
+    </div>
+
+    <div class="path-card" style="border-color:rgba(124,58,237,.4)">
+      <div class="path-role">🛠️ Product / Project Manager</div>
+      <div class="path-time">⏱ ~50 นาที</div>
+      <div class="path-step"><div class="path-num">1</div><a class="path-link" href="design-thinking-fmcg.html">Design Thinking Frameworks</a></div>
+      <div class="path-step"><div class="path-num">2</div><a class="path-link" href="ped-ai-framework.html">เป็ด.AI + MCQ Work Design</a></div>
+      <div class="path-step"><div class="path-num">3</div><a class="path-link" href="design-thinking-fmcg-ai-agents.html">Multi-Agent + Roadmap</a></div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">TH8 <span>Decision Intelligence</span></div>
+    <div class="footer-sub">Knowledge Hub · สร้างจากประสบการณ์จริง สำหรับองค์กรไทย</div>
+    <div class="footer-links">
+      <a href="th8-philosophy-framework.html">วิสัยทัศน์</a>
+      <a href="design-thinking-fmcg-ai-agents.html">AI Agent</a>
+      <a href="ped-ai-framework.html">เป็ด.AI</a>
+      <a href="th8-daas-positioning.html">DaaS</a>
+      <a href="th8-missing-pieces.html">How We Work</a>
+    </div>
+    <div class="footer-copy">© 2025 TH8 Decision Intelligence · th8.ai · All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+// ── Search ──
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.article-card');
+const noResults = document.getElementById('noResults');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+  cards.forEach(card => {
+    const kw = (card.dataset.keywords + ' ' + card.querySelector('.card-title').textContent).toLowerCase();
+    const match = !q || kw.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  noResults.style.display = visible === 0 ? 'block' : 'none';
+});
+
+// ── Filter ──
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let visible = 0;
+  cards.forEach(card => {
+    const match = cat === 'all' || card.dataset.cat === cat;
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  noResults.style.display = visible === 0 ? 'block' : 'none';
+  // Clear search when filtering
+  searchInput.value = '';
+}
+</script>
+
+</body>
+</html>

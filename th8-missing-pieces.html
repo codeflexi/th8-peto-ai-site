@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TH8 Decision Intelligence — ทำไม ทำอย่างไร และได้อะไร</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { font-family:'Prompt',sans-serif; }
+
+:root {
+  --ink:     #0a0a12;
+  --navy:    #0d1b3e;
+  --mid:     #1e3a8a;
+  --gold:    #d4a017;
+  --amber:   #f59e0b;
+  --teal:    #0d9488;
+  --mint:    #4ecdc4;
+  --rose:    #e11d48;
+  --slate:   #64748b;
+  --cream:   #FDFCF8;
+  --warm:    #fffbeb;
+}
+
+body { background: var(--cream); color: var(--ink); }
+
+/* ── Hero: deep navy + gold grid ── */
+.hero-bg {
+  background: var(--navy);
+  position: relative; overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 90% 40%, rgba(29,78,216,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 5%  80%, rgba(212,160,23,.13) 0%, transparent 55%);
+}
+/* Subtle grid lines */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.z1 { position: relative; z-index: 1; }
+
+/* ── Type ── */
+.eyebrow { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); }
+.gold-rule { width:40px; height:3px; background:var(--gold); border-radius:2px; }
+.section-num { font-size:11px; font-weight:700; color:var(--gold); letter-spacing:2px; }
+
+/* ── Chips ── */
+.chip { display:inline-block; font-size:11px; font-weight:700; padding:3px 12px; border-radius:20px; }
+.chip-gold   { background:#78350f; color:#fde68a; border:1px solid #92400e; }
+.chip-blue   { background:#1e3a8a; color:#bfdbfe; border:1px solid #1d4ed8; }
+.chip-teal   { background:#134e4a; color:#99f6e4; border:1px solid #0d9488; }
+.chip-lime   { background:#1a2e05; color:#bef264; border:1px solid #65a30d; }
+.chip-rose   { background:#881337; color:#fecdd3; border:1px solid #e11d48; }
+.chip-slate  { background:#1e293b; color:#94a3b8; border:1px solid #334155; }
+.chip-purple { background:#4c1d95; color:#ddd6fe; border:1px solid #7c3aed; }
+.chip-gray   { background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; }
+
+/* ── Cards ── */
+.card { background:white; border-radius:20px; box-shadow:0 2px 18px rgba(10,10,18,.07); }
+.card-dark { background:#0f172a; border-radius:20px; }
+.lift { transition:transform .2s, box-shadow .2s; }
+.lift:hover { transform:translateY(-4px); box-shadow:0 14px 36px rgba(10,10,18,.13); }
+
+/* ── Highlights ── */
+.hl { border-radius:14px; padding:16px 20px; }
+.hl-gold   { background:var(--warm);  border-left:4px solid var(--gold); }
+.hl-blue   { background:#eff6ff;      border-left:4px solid #3b82f6; }
+.hl-teal   { background:#f0fdfa;      border-left:4px solid var(--teal); }
+.hl-rose   { background:#fff1f2;      border-left:4px solid var(--rose); }
+.hl-lime   { background:#f7fee7;      border-left:4px solid #84cc16; }
+.hl-dark   { background:#020617;      border-left:4px solid var(--gold); }
+.hl-purple { background:#f5f3ff;      border-left:4px solid #7c3aed; }
+
+/* ── Section stripes ── */
+.s-cream { background: var(--cream); }
+.s-white { background: white; }
+.s-warm  { background: var(--warm); }
+.s-navy  { background: var(--navy); }
+.s-dark  { background: #0f172a; }
+.s-ink   { background: var(--ink); }
+
+/* ── Urgency clock ── */
+@keyframes tick {
+  0%  { transform: rotate(0deg); }
+  100%{ transform: rotate(360deg); }
+}
+@keyframes pulse-gold {
+  0%,100%{ box-shadow: 0 0 0 0   rgba(212,160,23,.45); }
+  50%    { box-shadow: 0 0 0 14px rgba(212,160,23,0); }
+}
+.clock-hand { animation: tick 8s linear infinite; transform-origin: center bottom; }
+.gold-pulse { animation: pulse-gold 2.8s infinite; }
+
+/* ── Journey steps ── */
+.step-line {
+  width:2px; background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 4px 0 4px 15px; flex-shrink:0;
+}
+
+/* ── Result card ── */
+.result-card {
+  border-radius:18px; padding:24px;
+  border: 2px solid transparent;
+  transition: border-color .2s, transform .2s;
+  background: white;
+}
+.result-card:hover { border-color: var(--gold); transform:translateY(-4px); }
+
+/* ── Proof metric ── */
+.metric { font-size:48px; font-weight:900; line-height:1; }
+
+/* ── Team card ── */
+.team-card {
+  border-radius:20px; overflow:hidden;
+  box-shadow: 0 2px 16px rgba(10,10,18,.08);
+  transition: transform .2s, box-shadow .2s;
+  background: white;
+}
+.team-card:hover { transform:translateY(-5px); box-shadow:0 20px 48px rgba(10,10,18,.15); }
+.team-head { padding:28px 24px 20px; }
+.team-body { padding:18px 24px 24px; background:white; }
+
+/* ── Timeline item ── */
+.tl-item  { display:flex; gap:16px; }
+.tl-dot   { width:14px; height:14px; border-radius:50%; flex-shrink:0; margin-top:3px; }
+.tl-vline { width:2px; background:#e2e8f0; margin:4px 0 4px 6px; flex-shrink:0; }
+
+/* ── Sticky nav ── */
+.snav {
+  position:sticky; top:0; z-index:50;
+  background: rgba(10,10,18,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #1e293b;
+}
+
+/* ── Nbadge ── */
+.nb { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px; flex-shrink:0; }
+
+/* ── Assessment toggle ── */
+.asmnt-row { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-radius:12px; cursor:pointer; transition:background .15s; border:1px solid #e2e8f0; background:white; }
+.asmnt-row:hover { background:#fffbeb; border-color: rgba(212,160,23,.4); }
+.asmnt-score { width:120px; height:8px; border-radius:4px; background:#f1f5f9; overflow:hidden; }
+.asmnt-fill  { height:100%; border-radius:4px; transition:width .6s ease; }
+
+/* ── Content map ── */
+.cmap-card {
+  border-radius:14px; padding:14px 16px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  transition: border-color .15s, transform .15s;
+}
+.cmap-card:hover { border-color: var(--gold); transform:translateY(-2px); }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="snav">
+  <div class="max-w-5xl mx-auto px-5 py-2.5 flex gap-1 overflow-x-auto text-xs font-600 text-slate-400 whitespace-nowrap items-center">
+    <span class="text-amber-400 font-900 mr-3">TH8.ai</span>
+    <a href="#whynow"   class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">ทำไมต้องตอนนี้</a>
+    <span class="text-slate-700">·</span>
+    <a href="#howwork"  class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">ทำงานอย่างไร</a>
+    <span class="text-slate-700">·</span>
+    <a href="#results"  class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">ผลลัพธ์จริง</a>
+    <span class="text-slate-700">·</span>
+    <a href="#assess"   class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">ประเมินองค์กร</a>
+    <span class="text-slate-700">·</span>
+    <a href="#team"     class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">ทีม TH8</a>
+    <span class="text-slate-700">·</span>
+    <a href="#contentmap" class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">แผนที่ความรู้</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section class="hero-bg text-white px-6 pt-20 pb-24">
+  <div class="z1 max-w-5xl mx-auto">
+
+    <div class="flex flex-wrap gap-2 mb-7">
+      <span class="chip chip-gold">TH8 Decision Intelligence</span>
+      <span class="chip chip-teal">FMCG · Manufacturing · F&B</span>
+      <span class="chip chip-slate">th8.ai</span>
+    </div>
+
+    <!-- Split headline: question + answer -->
+    <div class="grid md:grid-cols-2 gap-10 items-end mb-12">
+      <div>
+        <p class="text-slate-400 text-sm mb-3">4 คำถามที่ทุกองค์กรถามก่อนตัดสินใจ</p>
+        <h1 class="font-900 text-4xl md:text-5xl leading-tight text-white mb-2">
+          ทำไม<span style="color:var(--gold)">ตอนนี้</span>?<br>
+          ทำงาน<span style="color:var(--mint)">อย่างไร</span>?<br>
+          ได้<span style="color:var(--lime,#84cc16)">อะไร</span>?<br>
+          <span class="text-slate-400">ใครพาไป?</span>
+        </h1>
+      </div>
+      <div class="space-y-3">
+        <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-4">
+          <p class="text-amber-400 text-xs font-700 mb-1">ทำไมตอนนี้ — Not covered yet</p>
+          <p class="text-slate-300 text-sm">Window แห่งโอกาสกำลังแคบลง คู่แข่งเริ่มก้าวแล้ว</p>
+        </div>
+        <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-4">
+          <p class="text-teal-400 text-xs font-700 mb-1">How We Work — Not covered yet</p>
+          <p class="text-slate-300 text-sm">ขั้นตอนการทำงานร่วมกับ TH8 ตั้งแต่วันแรก</p>
+        </div>
+        <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-4">
+          <p class="text-lime-400 text-xs font-700 mb-1">Results & Proof — Not covered yet</p>
+          <p class="text-slate-300 text-sm">ตัวเลขที่วัดได้จริง ไม่ใช่แค่ Promise</p>
+        </div>
+        <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-4">
+          <p class="text-slate-300 text-xs font-700 mb-1">Team Credibility — Not covered yet</p>
+          <p class="text-slate-400 text-sm">ทำไมเชื่อถือ TH8 ได้ — ประสบการณ์จริงมาจากไหน</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary of what exists -->
+    <div class="border border-slate-700 rounded-2xl p-5">
+      <p class="text-slate-500 text-xs font-700 uppercase tracking-wider mb-3">สิ่งที่มีแล้วใน TH8 Content Universe</p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5 font-600">✓ Philosophy & Vision</span>
+        <span class="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5 font-600">✓ Design Thinking × AI Agent</span>
+        <span class="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5 font-600">✓ เป็ด.AI Framework</span>
+        <span class="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5 font-600">✓ DaaS Business Model</span>
+        <span class="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5 font-600">✓ AI Maturity Model</span>
+        <span class="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5 font-600">✓ EPOCH / Work Types</span>
+        <span class="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5 font-600">✓ Data Moat Strategy</span>
+        <span class="rounded-lg px-3 py-1.5 font-700 text-amber-800" style="background:rgba(212,160,23,.2); border:1px solid rgba(212,160,23,.4)">← หน้านี้เติมส่วนที่เหลือ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PART 1: WHY NOW
+═══════════════════════════════════════ -->
+<section class="s-white px-6 py-20" id="whynow">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="gold-rule mb-4"></div>
+    <div class="eyebrow mb-3">ส่วนที่ 1 — Why Now</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">ทำไมต้องเริ่มตอนนี้<br>ไม่ใช่ปีหน้า?</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-12">
+      มี 3 แรงกดดันที่บีบพร้อมกัน — และ Window ของการได้ First-Mover Advantage กำลังแคบลงทุกเดือน
+    </p>
+
+    <!-- Urgency Clock SVG -->
+    <div class="grid md:grid-cols-2 gap-10 items-start mb-12">
+
+      <!-- Clock visual -->
+      <div class="card p-8 flex flex-col items-center">
+        <p class="eyebrow mb-6">Competitive Window</p>
+        <div class="relative mb-6">
+          <svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Clock face -->
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="url(#urgGrad)" stroke-width="6"
+              stroke-dasharray="440" stroke-dashoffset="132"
+              stroke-linecap="round" transform="rotate(-90 100 100)"/>
+            <defs>
+              <linearGradient id="urgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#d4a017"/>
+                <stop offset="60%"  stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#e11d48"/>
+              </linearGradient>
+            </defs>
+            <!-- Tick marks -->
+            <line x1="100" y1="14" x2="100" y2="26" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="100" y1="174" x2="100" y2="186" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="14"  y1="100" x2="26"  y2="100" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="174" y1="100" x2="186" y2="100" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- Hour hand -->
+            <line x1="100" y1="100" x2="100" y2="44" stroke="#0d1b3e" stroke-width="4" stroke-linecap="round" class="clock-hand"/>
+            <!-- Minute hand -->
+            <line x1="100" y1="100" x2="140" y2="70" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+            <!-- Center dot -->
+            <circle cx="100" cy="100" r="6" fill="#d4a017" class="gold-pulse"/>
+            <!-- Label -->
+            <text x="100" y="130" text-anchor="middle" font-size="10" fill="#64748b" font-family="sans-serif">เวลากำลังเดิน</text>
+            <text x="100" y="148" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="sans-serif">70% ของ Window เหลืออยู่</text>
+          </svg>
+        </div>
+        <div class="w-full">
+          <div class="flex justify-between text-xs text-gray-500 mb-1">
+            <span>First Movers กำลัง Build</span>
+            <span style="color:var(--rose)">Late → ตามยาก</span>
+          </div>
+          <div class="h-3 rounded-full bg-gray-100 overflow-hidden">
+            <div class="h-full rounded-full" style="width:30%; background:linear-gradient(90deg,#d4a017,#e11d48)"></div>
+          </div>
+          <p class="text-center text-xs text-gray-400 mt-2">ตลาดอยู่ที่ช่วงต้น — โอกาสยังมี แต่ไม่นาน</p>
+        </div>
+      </div>
+
+      <!-- 3 Pressure forces -->
+      <div class="space-y-4">
+
+        <div class="card lift p-5 border-l-4 border-rose-400">
+          <div class="flex gap-3 items-start">
+            <div class="nb bg-red-100 text-red-700 flex-shrink-0">⚡</div>
+            <div>
+              <p class="font-800 text-gray-900 text-base mb-1">แรงกดที่ 1: AI Cost กำลังตกต่ำลงอย่างรวดเร็ว</p>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                ค่าใช้จ่าย AI ลดลง 10× ทุก 12-18 เดือน สิ่งที่แพงเกินไปเมื่อ 2 ปีที่แล้ว ตอนนี้ทำได้ด้วยงบประมาณปกติ ขณะเดียวกัน คู่แข่งที่เริ่มก่อนกำลัง Compound Learning ไปเรื่อยๆ
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <div class="bg-red-50 rounded-lg p-2 text-center">
+                  <p class="font-800 text-red-700">2022</p>
+                  <p class="text-gray-500">AI Pilot:<br>฿5-10M</p>
+                </div>
+                <div class="bg-amber-50 rounded-lg p-2 text-center">
+                  <p class="font-800 text-amber-700">2024</p>
+                  <p class="text-gray-500">AI Pilot:<br>฿500K-1M</p>
+                </div>
+                <div class="bg-green-50 rounded-lg p-2 text-center">
+                  <p class="font-800 text-green-700">2025</p>
+                  <p class="text-gray-500">AI Pilot:<br>฿100-300K</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card lift p-5 border-l-4 border-amber-400">
+          <div class="flex gap-3 items-start">
+            <div class="nb bg-amber-100 text-amber-700 flex-shrink-0">🏃</div>
+            <div>
+              <p class="font-800 text-gray-900 text-base mb-1">แรงกดที่ 2: คู่แข่งกำลัง Build Data Moat</p>
+              <p class="text-sm text-gray-600 leading-relaxed mb-2">
+                องค์กรที่เริ่มก่อนกำลังสะสม <strong>Domain Data</strong> และ <strong>Decision Intelligence</strong> ที่ไม่สามารถ "ซื้อ" ทีหลังได้ ต้องสะสมผ่านเวลาเท่านั้น ยิ่งช้า ยิ่งตาม
+              </p>
+              <div class="hl hl-gold text-xs text-amber-800">
+                Data Moat เปรียบเหมือนต้นไม้ — ปลูกช้า ต้นที่คนอื่นปลูกก่อนจะใหญ่กว่าเสมอ
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card lift p-5 border-l-4 border-blue-400">
+          <div class="flex gap-3 items-start">
+            <div class="nb bg-blue-100 text-blue-700 flex-shrink-0">👥</div>
+            <div>
+              <p class="font-800 text-gray-900 text-base mb-1">แรงกดที่ 3: Talent Gap กำลังเปิดกว้าง</p>
+              <p class="text-sm text-gray-600 leading-relaxed mb-2">
+                พนักงานรุ่นใหม่คาดหวัง AI-augmented workplace — องค์กรที่ยังทำงานแบบเดิมจะดึงดูด Talent ได้ยากขึ้น ในขณะที่ AI-native organizations กำลัง grow เร็วกว่า 2-3 เท่า
+              </p>
+              <div class="flex gap-2 text-xs flex-wrap">
+                <span class="bg-blue-50 text-blue-700 rounded-lg px-2 py-1 font-600">Gen Z คาดหวัง AI Tools</span>
+                <span class="bg-blue-50 text-blue-700 rounded-lg px-2 py-1 font-600">AI-native firms grow 2-3×</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- The Tipping Point -->
+    <div class="card-dark p-7">
+      <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-4">จุดเปลี่ยนที่ TH8 มองเห็น — ปี 2025-2026</p>
+      <div class="grid md:grid-cols-4 gap-4 text-center text-sm mb-5">
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-2xl mb-2">🌱</p>
+          <p class="text-white font-700">Early Adopter</p>
+          <p class="text-slate-400 text-xs mt-1">ตอนนี้ — ต้นทุนต่ำ คู่แข่งน้อย Data เริ่มสะสม</p>
+          <div class="mt-2 text-amber-400 text-xs font-700">← เราอยู่ตรงนี้</div>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-2xl mb-2">📈</p>
+          <p class="text-white font-700">Tipping Point</p>
+          <p class="text-slate-400 text-xs mt-1">12-18 เดือน — องค์กรชั้นนำพร้อมทำงาน</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-2xl mb-2">🏃</p>
+          <p class="text-white font-700">Mainstream</p>
+          <p class="text-slate-400 text-xs mt-1">2-3 ปี — ทุกองค์กรมี AI แต่ช้าแล้ว</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-2xl mb-2">🚪</p>
+          <p class="text-white font-700">Must Have</p>
+          <p class="text-slate-400 text-xs mt-1">3+ ปี — ไม่มีก็อยู่ไม่รอด</p>
+        </div>
+      </div>
+      <div class="border-t border-slate-700 pt-4">
+        <p class="text-amber-300 text-sm font-600">
+          "คำถามไม่ใช่ว่าจะ Deploy AI ไหม — แต่คือจะ Deploy ก่อนหรือหลังคู่แข่ง"
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PART 2: HOW WE WORK
+═══════════════════════════════════════ -->
+<section class="s-cream px-6 py-20" id="howwork">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="gold-rule mb-4"></div>
+    <div class="eyebrow mb-3">ส่วนที่ 2 — How We Work</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">ทำงานร่วมกับ TH8<br>อย่างไร?</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-4">
+      ไม่ใช่ "ซื้อ Software แล้วดูแลตัวเอง" — TH8 เดินไปด้วยกันตั้งแต่วันแรก จนถึงวันที่ AI ทำงานแทนได้จริง
+    </p>
+    <div class="hl hl-blue mb-12 max-w-2xl">
+      <p class="text-blue-800 text-sm"><strong>Engagement Model:</strong> เลือกได้ 3 รูปแบบตามความพร้อม — ทุกรูปแบบเริ่มจาก Business Outcome ไม่ใช่ Technology</p>
+    </div>
+
+    <!-- 3 Engagement Modes -->
+    <div class="grid md:grid-cols-3 gap-5 mb-14">
+
+      <div class="card lift overflow-hidden">
+        <div class="h-1.5" style="background:#3b82f6"></div>
+        <div class="p-6">
+          <div class="chip chip-blue mb-4">Mode A</div>
+          <h3 class="font-800 text-blue-700 text-xl mb-2">Awareness Sprint</h3>
+          <p class="text-xs text-blue-500 mb-4">เหมาะกับองค์กรที่อยู่ Maturity Level 0-1</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            เริ่มด้วยการสร้างความเข้าใจและ Mindset ให้ทีมผู้บริหาร ก่อนตัดสินใจลงทุนใหญ่
+          </p>
+          <div class="space-y-2 text-xs text-gray-600 mb-4">
+            <div class="flex gap-2"><span class="text-blue-400 font-700">✓</span><span>Executive AI Immersion (ครึ่งวัน)</span></div>
+            <div class="flex gap-2"><span class="text-blue-400 font-700">✓</span><span>AI Maturity Assessment เบื้องต้น</span></div>
+            <div class="flex gap-2"><span class="text-blue-400 font-700">✓</span><span>Quick Win Identification (3-5 Use Cases)</span></div>
+            <div class="flex gap-2"><span class="text-blue-400 font-700">✓</span><span>Personal AI Assistant ให้ผู้เข้าร่วม</span></div>
+          </div>
+          <div class="bg-blue-50 rounded-xl p-3 text-xs">
+            <p class="font-700 text-blue-700">Timeline: 1 วัน</p>
+            <p class="text-blue-600 mt-0.5">Deliverable: AI Readiness Report + Roadmap Draft</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card lift overflow-hidden" style="border:2px solid rgba(212,160,23,.4)">
+        <div class="h-1.5" style="background:var(--gold)"></div>
+        <div class="p-6">
+          <div class="chip chip-gold mb-4">Mode B · แนะนำ</div>
+          <h3 class="font-800 text-xl mb-2" style="color:#92400e">Advisory & Design Sprint</h3>
+          <p class="text-xs text-amber-600 mb-4">เหมาะกับองค์กรที่อยู่ Maturity Level 2-3</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            ลงลึกถึงปัญหาจริง ออกแบบ Solution ที่ตรงจุด และ Prototype ก่อน Commit งบประมาณใหญ่
+          </p>
+          <div class="space-y-2 text-xs text-gray-600 mb-4">
+            <div class="flex gap-2"><span class="text-amber-500 font-700">✓</span><span>Deep Discovery (สัมภาษณ์ทีมจริง)</span></div>
+            <div class="flex gap-2"><span class="text-amber-500 font-700">✓</span><span>Customer Journey + Pain Point Analysis</span></div>
+            <div class="flex gap-2"><span class="text-amber-500 font-700">✓</span><span>AI Agent Architecture Design</span></div>
+            <div class="flex gap-2"><span class="text-amber-500 font-700">✓</span><span>Working Prototype (2 สัปดาห์)</span></div>
+            <div class="flex gap-2"><span class="text-amber-500 font-700">✓</span><span>ROI Model + Business Case</span></div>
+          </div>
+          <div class="rounded-xl p-3 text-xs" style="background:rgba(212,160,23,.1); border:1px solid rgba(212,160,23,.3)">
+            <p class="font-700 text-amber-800">Timeline: 4-6 สัปดาห์</p>
+            <p class="text-amber-700 mt-0.5">Deliverable: Prototype + Full Roadmap + ROI Projection</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card lift overflow-hidden">
+        <div class="h-1.5" style="background:var(--teal)"></div>
+        <div class="p-6">
+          <div class="chip chip-teal mb-4">Mode C · Premium</div>
+          <h3 class="font-800 text-teal-700 text-xl mb-2">Embedded Partner</h3>
+          <p class="text-xs text-teal-500 mb-4">เหมาะกับองค์กรที่พร้อมเปลี่ยนแปลงจริงๆ</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            TH8 ฝังตัวอยู่กับองค์กร ร่วมรับผิดชอบผลลัพธ์ สร้าง Domain Intelligence ไปพร้อมกัน
+          </p>
+          <div class="space-y-2 text-xs text-gray-600 mb-4">
+            <div class="flex gap-2"><span class="text-teal-500 font-700">✓</span><span>ทุกอย่างใน Mode B +</span></div>
+            <div class="flex gap-2"><span class="text-teal-500 font-700">✓</span><span>Full Multi-Agent Deployment</span></div>
+            <div class="flex gap-2"><span class="text-teal-500 font-700">✓</span><span>Context Engineering + MCP Setup</span></div>
+            <div class="flex gap-2"><span class="text-teal-500 font-700">✓</span><span>Ongoing Optimization (12 เดือน)</span></div>
+            <div class="flex gap-2"><span class="text-teal-500 font-700">✓</span><span>KPI-based Outcome Pricing</span></div>
+          </div>
+          <div class="bg-teal-50 rounded-xl p-3 text-xs">
+            <p class="font-700 text-teal-700">Timeline: 12+ เดือน · รับ max 5 องค์กร/ปี</p>
+            <p class="text-teal-600 mt-0.5">Deliverable: Full DaaS Platform + Ongoing Intelligence</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Client Journey Timeline -->
+    <div class="card p-7">
+      <p class="font-700 text-gray-700 mb-7 text-sm">📍 เส้นทางของลูกค้าตั้งแต่วันแรกถึงวัน AI ทำงานแทนได้จริง</p>
+
+      <div class="space-y-0 max-w-3xl">
+
+        <div class="tl-item">
+          <div class="flex flex-col items-center">
+            <div class="tl-dot" style="background:var(--gold)"></div>
+            <div class="tl-vline" style="height:60px"></div>
+          </div>
+          <div class="pb-6 flex-1 pl-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="font-700 text-sm text-gray-800">วันที่ 1 — Discovery Call</span>
+              <span class="chip chip-gold text-xs">ฟรี</span>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed">คุยเรื่อง Business Context และ Pain Point จริงๆ TH8 ไม่ขาย Solution ก่อนเข้าใจปัญหา ถ้า Fit ไม่ตรงจะบอกตรงๆ และแนะนำทางออกอื่น</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="flex flex-col items-center">
+            <div class="tl-dot bg-blue-500"></div>
+            <div class="tl-vline" style="height:60px"></div>
+          </div>
+          <div class="pb-6 flex-1 pl-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="font-700 text-sm text-gray-800">สัปดาห์ 1-2 — Deep Discovery</span>
+              <span class="chip chip-blue text-xs">Mode B+C</span>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed">สัมภาษณ์ผู้ใช้จริง, วาด Customer Journey, ทำ Empathy Map, วิเคราะห์ Data Architecture ที่มีอยู่ — ก่อนออกแบบอะไรทั้งนั้น</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="flex flex-col items-center">
+            <div class="tl-dot bg-purple-500"></div>
+            <div class="tl-vline" style="height:60px"></div>
+          </div>
+          <div class="pb-6 flex-1 pl-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="font-700 text-sm text-gray-800">สัปดาห์ 3-4 — Architecture Design + Prototype</span>
+              <span class="chip chip-purple text-xs">Mode B+C</span>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed">ออกแบบ AI Architecture ที่เหมาะ (Right Size AI), เลือก Agent Pattern, สร้าง Prototype ที่ลูกค้าทดลองใช้จริงได้</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="flex flex-col items-center">
+            <div class="tl-dot bg-teal-500"></div>
+            <div class="tl-vline" style="height:60px"></div>
+          </div>
+          <div class="pb-6 flex-1 pl-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="font-700 text-sm text-gray-800">เดือน 2-3 — Pilot Deployment</span>
+              <span class="chip chip-teal text-xs">Mode C</span>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed">Deploy กับ User กลุ่มเล็ก, วัด KPI จริง, Tune ตาม Edge Cases ที่พบในสนาม, ปรับ Human-in-the-Loop ให้เหมาะ</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="flex flex-col items-center">
+            <div class="tl-dot" style="background:var(--lime,#84cc16)"></div>
+            <div class="tl-vline" style="height:60px"></div>
+          </div>
+          <div class="pb-6 flex-1 pl-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="font-700 text-sm text-gray-800">เดือน 3-6 — Scale + Intelligence Layer</span>
+              <span class="chip chip-lime text-xs">Mode C</span>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed">Rollout ขยาย, เพิ่ม Proactive Agents, สร้าง Demand Forecast Model จาก Data ที่สะสม, Reporting Auto-generation</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="flex flex-col items-center">
+            <div class="tl-dot bg-amber-500"></div>
+          </div>
+          <div class="flex-1 pl-4">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="font-800 text-base text-gray-900">เดือน 6+ — Ongoing DaaS</span>
+              <span class="chip chip-gold text-xs">Long-term Value</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed">ระบบทำงานเองได้ คน focus ที่ High-value Work, TH8 ทำ Monthly Intelligence Review + Optimization ต่อเนื่อง</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PART 3: RESULTS & PROOF
+═══════════════════════════════════════ -->
+<section class="s-white px-6 py-20" id="results">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="gold-rule mb-4"></div>
+    <div class="eyebrow mb-3">ส่วนที่ 3 — Results & Proof</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">ตัวเลขที่ TH8<br>รับผิดชอบร่วม</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-4">
+      ไม่ใช่แค่ Promise ใน Deck — นี่คือ Benchmark KPI ที่เราตั้งเป้าร่วมกับลูกค้า และวัดผลได้จริง
+    </p>
+    <div class="hl hl-gold mb-12 max-w-2xl">
+      <p class="text-amber-800 text-sm"><strong>หมายเหตุ:</strong> ตัวเลขเหล่านี้เป็น Target Benchmark จากการออกแบบ Solution — ผลลัพธ์จริงขึ้นอยู่กับ Context และ Quality ของ Implementation</p>
+    </div>
+
+    <!-- Results by domain -->
+    <div class="space-y-8 mb-12">
+
+      <!-- FMCG Results -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="nb bg-amber-100 text-amber-700">🏭</div>
+          <p class="font-700 text-gray-800">FMCG — Distributor Intelligence</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--rose)">↓85%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Order Error Rate</p>
+            <p class="text-xs text-gray-400 mt-1">จาก 15% → 2%<br>ด้วย NLP Order Processing</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--teal)">↓95%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Response Time</p>
+            <p class="text-xs text-gray-400 mt-1">จาก 4 ชม. → 30 วินาที<br>Auto-confirm System</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--blue)">↑30%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Forecast Accuracy</p>
+            <p class="text-xs text-gray-400 mt-1">จาก ~60% → 85%+<br>AI Demand Model</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--gold)">3hr</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">KAM Time Saved</p>
+            <p class="text-xs text-gray-400 mt-1">Admin งานต่อวัน<br>คืนสู่ Strategic Work</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manufacturing Results -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="nb bg-teal-100 text-teal-700">⚙️</div>
+          <p class="font-700 text-gray-800">Manufacturing — Procurement & Operations</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--rose)">↓15%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Procurement Cost</p>
+            <p class="text-xs text-gray-400 mt-1">AI Supplier Analysis<br>+ Decision Support</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--teal)">↓60%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Cycle Time</p>
+            <p class="text-xs text-gray-400 mt-1">RFQ → PO Processing<br>Automated Pipeline</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--blue)">100%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Compliance Rate</p>
+            <p class="text-xs text-gray-400 mt-1">Auto Policy Check<br>Zero Manual Review</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--gold)">↑10×</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Decision Speed</p>
+            <p class="text-xs text-gray-400 mt-1">จากวัน → ชั่วโมง<br>AI-assisted Analysis</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- F&B Results -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="nb bg-blue-100 text-blue-700">🍽️</div>
+          <p class="font-700 text-gray-800">F&B — Franchise Performance Intelligence</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--rose)">↓20%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Food Waste</p>
+            <p class="text-xs text-gray-400 mt-1">Predictive Ordering<br>+ Menu Intelligence</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--teal)">↑12%</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Same-store Sales</p>
+            <p class="text-xs text-gray-400 mt-1">AI-driven Promo<br>+ Timing Optimization</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--blue)">↑40</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Distributor NPS</p>
+            <p class="text-xs text-gray-400 mt-1">+40 points จาก<br>Better Experience</p>
+          </div>
+          <div class="result-card text-center">
+            <p class="metric" style="color:var(--gold)">24/7</p>
+            <p class="text-sm font-700 text-gray-700 mt-2">Service Uptime</p>
+            <p class="text-xs text-gray-400 mt-1">AI Agent ทำงาน<br>ไม่มีวันหยุด</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROI Calculator concept -->
+    <div class="card p-7 border-2 border-amber-200">
+      <p class="font-700 text-gray-700 mb-6 text-sm">💰 คำนวณ ROI เบื้องต้น: กรณี FMCG Order Intelligence</p>
+      <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <div>
+          <p class="text-xs font-700 text-gray-500 uppercase tracking-wide mb-3">ต้นทุนเดิม (ปีละ)</p>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center py-1.5 border-b border-gray-100">
+              <span class="text-gray-600">KAM Admin Time (3hr/วัน × 5 คน)</span>
+              <span class="font-700 text-rose-600">฿1.8M</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 border-b border-gray-100">
+              <span class="text-gray-600">Order Error Cost (15% × มูลค่า Order)</span>
+              <span class="font-700 text-rose-600">฿3.6M</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5">
+              <span class="text-gray-600">Forecast Error (Overstock + Stockout)</span>
+              <span class="font-700 text-rose-600">฿4.2M</span>
+            </div>
+            <div class="flex justify-between items-center pt-2">
+              <span class="font-700 text-gray-800">รวมต้นทุนที่หายไป</span>
+              <span class="font-800 text-rose-700">฿9.6M/ปี</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-700 text-gray-500 uppercase tracking-wide mb-3">หลัง TH8 DaaS</p>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center py-1.5 border-b border-gray-100">
+              <span class="text-gray-600">KAM Admin Time (↓85%)</span>
+              <span class="font-700 text-green-600">฿0.27M</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 border-b border-gray-100">
+              <span class="text-gray-600">Order Error Cost (↓85%)</span>
+              <span class="font-700 text-green-600">฿0.54M</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5">
+              <span class="text-gray-600">Forecast Error (↓50%)</span>
+              <span class="font-700 text-green-600">฿2.1M</span>
+            </div>
+            <div class="flex justify-between items-center pt-2">
+              <span class="font-700 text-gray-800">รวมต้นทุนที่เหลือ</span>
+              <span class="font-800 text-green-700">฿2.91M/ปี</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col justify-center items-center text-center rounded-2xl p-5" style="background:var(--warm); border:2px solid rgba(212,160,23,.4)">
+          <p class="text-xs font-700 text-amber-700 mb-2">ประหยัดสุทธิ</p>
+          <p class="font-900 text-4xl" style="color:var(--gold)">฿6.7M</p>
+          <p class="text-amber-700 text-sm mt-1">ต่อปี</p>
+          <div class="border-t border-amber-200 mt-3 pt-3 w-full">
+            <p class="text-xs text-amber-700">TH8 DaaS Investment</p>
+            <p class="font-700 text-amber-800">฿1.5-2.5M/ปี</p>
+            <p class="text-xs text-green-700 font-700 mt-2">ROI: 2.7-4.5×</p>
+            <p class="text-xs text-gray-500">Payback: 4-6 เดือน</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PART 4: AI READINESS ASSESSMENT
+═══════════════════════════════════════ -->
+<section class="s-cream px-6 py-20" id="assess">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="gold-rule mb-4"></div>
+    <div class="eyebrow mb-3">ส่วนที่ 4 — Self-Assessment</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">องค์กรของคุณ<br>พร้อมแค่ไหน?</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-4">
+      ประเมิน 5 มิติในสถานะปัจจุบันขององค์กรด้วยตัวเอง — เพื่อรู้ว่าควรเริ่มต้นที่จุดไหน
+    </p>
+    <div class="hl hl-teal mb-10 max-w-2xl">
+      <p class="text-teal-800 text-sm">คลิกที่แต่ละแถวเพื่อดูคำอธิบายและ Action ที่แนะนำ</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Assessment scorecard -->
+      <div class="space-y-3" id="assessList">
+
+        <div class="asmnt-row" onclick="toggleAssess(this)">
+          <div class="flex-1">
+            <p class="font-700 text-sm text-gray-800">มิติ 1: Data Readiness</p>
+            <p class="text-xs text-gray-400 mt-0.5">ข้อมูลในองค์กรเป็นระเบียบและเข้าถึงได้ง่ายแค่ไหน?</p>
+          </div>
+          <div class="ml-4 flex items-center gap-3">
+            <div class="text-right text-xs w-16">
+              <span class="font-700 text-amber-600" id="d1-score">กลาง</span>
+            </div>
+            <div class="asmnt-score w-24">
+              <div class="asmnt-fill bg-amber-400" style="width:45%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hidden text-xs bg-amber-50 border border-amber-200 rounded-xl p-4 mx-1 -mt-1" id="assess-0">
+          <p class="font-700 text-amber-800 mb-2">สัญญาณที่ต้องดู:</p>
+          <div class="grid md:grid-cols-2 gap-2">
+            <div class="space-y-1 text-gray-600">
+              <p>🔴 ข้อมูลกระจัดกระจาย Excel หลายไฟล์</p>
+              <p>🔴 ไม่มี Single Source of Truth</p>
+              <p>🟡 มี ERP แต่ใช้ไม่เต็มที่</p>
+            </div>
+            <div class="space-y-1 text-gray-600">
+              <p>🟢 ข้อมูล Structured ใน Database</p>
+              <p>🟢 มี Data Pipeline ทำงาน</p>
+              <p>🟢 ทีมเข้าถึงข้อมูลได้เองได้</p>
+            </div>
+          </div>
+          <p class="mt-3 font-700 text-amber-700">TH8 ช่วย: Data Architecture Review + Knowledge Base Setup</p>
+        </div>
+
+        <div class="asmnt-row" onclick="toggleAssess(this)">
+          <div class="flex-1">
+            <p class="font-700 text-sm text-gray-800">มิติ 2: Process Clarity</p>
+            <p class="text-xs text-gray-400 mt-0.5">กระบวนการทำงานมีเอกสารและมาตรฐานชัดเจนแค่ไหน?</p>
+          </div>
+          <div class="ml-4 flex items-center gap-3">
+            <div class="text-right text-xs w-16"><span class="font-700 text-rose-600">ต่ำ</span></div>
+            <div class="asmnt-score w-24"><div class="asmnt-fill bg-rose-400" style="width:25%"></div></div>
+          </div>
+        </div>
+        <div class="hidden text-xs bg-red-50 border border-red-200 rounded-xl p-4 mx-1 -mt-1" id="assess-1">
+          <p class="font-700 text-rose-800 mb-2">ปัญหาที่พบบ่อย:</p>
+          <p class="text-gray-600 leading-relaxed">กระบวนการส่วนใหญ่ "อยู่ในหัวคน" ไม่ได้เขียนเป็นขั้นตอน ทำให้ AI ไม่สามารถเรียนรู้และทำซ้ำได้ ต้องเริ่มด้วยการ Document Process ก่อน Deploy AI</p>
+          <p class="mt-2 font-700 text-rose-700">TH8 ช่วย: Process Mapping Workshop + SOP Documentation</p>
+        </div>
+
+        <div class="asmnt-row" onclick="toggleAssess(this)">
+          <div class="flex-1">
+            <p class="font-700 text-sm text-gray-800">มิติ 3: AI Literacy</p>
+            <p class="text-xs text-gray-400 mt-0.5">ทีมและผู้บริหารเข้าใจ AI ในระดับใด?</p>
+          </div>
+          <div class="ml-4 flex items-center gap-3">
+            <div class="text-right text-xs w-16"><span class="font-700 text-amber-600">กลาง</span></div>
+            <div class="asmnt-score w-24"><div class="asmnt-fill bg-amber-400" style="width:40%"></div></div>
+          </div>
+        </div>
+        <div class="hidden text-xs bg-amber-50 border border-amber-200 rounded-xl p-4 mx-1 -mt-1" id="assess-2">
+          <p class="font-700 text-amber-800 mb-2">ระดับที่พบบ่อยในองค์กรไทย:</p>
+          <div class="space-y-1 text-gray-600">
+            <p>📱 ใช้ ChatGPT เป็นส่วนตัว — แต่ยังไม่เชื่อมกับ Business Process</p>
+            <p>😰 ผู้บริหารกังวลว่า AI จะ "แทนที่คน" ทำให้ลังเล</p>
+            <p>🤷 ทีม IT รู้จัก AI Tools แต่ไม่รู้ว่าจะ Deploy แบบไหน</p>
+          </div>
+          <p class="mt-2 font-700 text-amber-700">TH8 ช่วย: Executive AI Session + Hands-on Workshop</p>
+        </div>
+
+        <div class="asmnt-row" onclick="toggleAssess(this)">
+          <div class="flex-1">
+            <p class="font-700 text-sm text-gray-800">มิติ 4: Leadership Commitment</p>
+            <p class="text-xs text-gray-400 mt-0.5">ผู้บริหารระดับสูง Commit กับการเปลี่ยนแปลงแค่ไหน?</p>
+          </div>
+          <div class="ml-4 flex items-center gap-3">
+            <div class="text-right text-xs w-16"><span class="font-700 text-green-600">สูง</span></div>
+            <div class="asmnt-score w-24"><div class="asmnt-fill bg-green-500" style="width:72%"></div></div>
+          </div>
+        </div>
+        <div class="hidden text-xs bg-green-50 border border-green-200 rounded-xl p-4 mx-1 -mt-1" id="assess-3">
+          <p class="font-700 text-green-800 mb-2">ดีมาก! สัญญาณที่ดี:</p>
+          <p class="text-gray-600 leading-relaxed">Leadership Commitment คือปัจจัยสำคัญที่สุดใน AI Adoption สำเร็จ มีผู้บริหารที่ Sponsor เต็มตัวทำให้โปรเจกต์ผ่าน Resistance ได้เร็วกว่ามาก</p>
+          <p class="mt-2 font-700 text-green-700">ขั้นต่อไป: กำหนด AI Champion และ Governance Structure</p>
+        </div>
+
+        <div class="asmnt-row" onclick="toggleAssess(this)">
+          <div class="flex-1">
+            <p class="font-700 text-sm text-gray-800">มิติ 5: Budget Readiness</p>
+            <p class="text-xs text-gray-400 mt-0.5">มีงบประมาณที่เป็นรูปธรรมสำหรับ AI Transformation?</p>
+          </div>
+          <div class="ml-4 flex items-center gap-3">
+            <div class="text-right text-xs w-16"><span class="font-700 text-amber-600">กลาง</span></div>
+            <div class="asmnt-score w-24"><div class="asmnt-fill bg-amber-400" style="width:50%"></div></div>
+          </div>
+        </div>
+        <div class="hidden text-xs bg-amber-50 border border-amber-200 rounded-xl p-4 mx-1 -mt-1" id="assess-4">
+          <p class="font-700 text-amber-800 mb-2">TH8 Approach สำหรับงบประมาณ:</p>
+          <p class="text-gray-600 leading-relaxed mb-2">เริ่มด้วย Mode A (ต้นทุนต่ำ) เพื่อ Prove Value ก่อน แล้ว Scale ด้วย ROI ที่พิสูจน์ได้ ลดความเสี่ยงการลงทุน</p>
+          <div class="flex gap-2 flex-wrap">
+            <span class="bg-amber-100 text-amber-700 rounded-lg px-2 py-1 font-600">Mode A: ≤฿300K</span>
+            <span class="bg-amber-100 text-amber-700 rounded-lg px-2 py-1 font-600">Mode B: ฿500K-1.5M</span>
+            <span class="bg-amber-100 text-amber-700 rounded-lg px-2 py-1 font-600">Mode C: ฿1.5M+/ปี</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Overall readiness -->
+      <div class="space-y-5">
+        <div class="card p-6">
+          <p class="font-700 text-gray-700 mb-4 text-sm">ภาพรวม AI Readiness</p>
+          <div class="relative mb-2">
+            <div class="h-4 rounded-full bg-gray-100 overflow-hidden">
+              <div class="h-full rounded-full" style="width:46%; background:linear-gradient(90deg,#d4a017,#f59e0b)"></div>
+            </div>
+          </div>
+          <div class="flex justify-between text-xs text-gray-400 mb-4">
+            <span>Not Ready</span>
+            <span class="font-700 text-amber-600">46% — กำลังพร้อม</span>
+            <span>Fully Ready</span>
+          </div>
+          <div class="hl hl-gold text-xs text-amber-800">
+            <p class="font-700 mb-1">การอ่านผล</p>
+            <p>Data &amp; Process ยังต้องพัฒนา แต่ Leadership Commitment สูง — เริ่มด้วย Mode B ได้เลย โดย TH8 ช่วย Build Data Foundation ไปพร้อมกัน</p>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <p class="font-700 text-gray-700 mb-4 text-sm">Recommended Starting Point</p>
+          <div class="space-y-3 text-sm">
+            <div class="flex gap-3 items-start">
+              <div class="nb bg-amber-100 text-amber-700 flex-shrink-0 mt-0.5">1</div>
+              <div>
+                <p class="font-600 text-gray-800">เริ่มด้วย Awareness Sprint (Mode A)</p>
+                <p class="text-xs text-gray-500 mt-0.5">สร้าง Alignment ในทีมผู้บริหารก่อน — 1 วัน เห็นภาพเดียวกัน</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="nb bg-blue-100 text-blue-700 flex-shrink-0 mt-0.5">2</div>
+              <div>
+                <p class="font-600 text-gray-800">เลือก 1 Use Case ที่ Pain Point สูงสุด</p>
+                <p class="text-xs text-gray-500 mt-0.5">ไม่ต้อง Transform ทั้งองค์กรพร้อมกัน เริ่มจากจุดที่ ROI เห็นชัดสุด</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="nb bg-teal-100 text-teal-700 flex-shrink-0 mt-0.5">3</div>
+              <div>
+                <p class="font-600 text-gray-800">Build → Measure → Expand</p>
+                <p class="text-xs text-gray-500 mt-0.5">Prove ROI กับ Use Case แรก แล้ว Scale ด้วยตัวเลขจริง</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PART 5: TEAM & CREDIBILITY
+═══════════════════════════════════════ -->
+<section class="s-white px-6 py-20" id="team">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="gold-rule mb-4"></div>
+    <div class="eyebrow mb-3">ส่วนที่ 5 — Team & Credibility</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">ทำไมเชื่อ TH8 ได้?</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-4">
+      TH8 คือกลุ่ม Practitioner ที่เคยลงมือทำจริงมาก่อน — ไม่ใช่บริษัทที่ปรึกษาที่เรียนรู้จากตำราเท่านั้น
+    </p>
+    <div class="hl hl-teal mb-12 max-w-2xl">
+      <p class="text-teal-800 text-sm"><strong>Practitioner DNA:</strong> ทุกคนใน TH8 Core Team เคยทำงานจริงในอุตสาหกรรมที่ตัวเองให้คำปรึกษา — Banking, Retail, FMCG, Manufacturing, F&B</p>
+    </div>
+
+    <!-- Credibility pillars -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+      <div class="team-card lift">
+        <div class="team-head" style="background:linear-gradient(135deg,#0d1b3e,#1d4ed8)">
+          <div class="w-14 h-14 rounded-2xl bg-white bg-opacity-15 flex items-center justify-center text-3xl mb-4">🏦</div>
+          <div class="chip chip-blue mb-3">Industry Track Record</div>
+          <h3 class="text-white font-800 text-xl">ประสบการณ์อุตสาหกรรมจริง</h3>
+        </div>
+        <div class="team-body">
+          <div class="space-y-3 text-sm">
+            <div class="flex gap-2 items-start">
+              <span class="text-blue-400 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Banking & FinTech</p>
+                <p class="text-xs text-gray-500">Alpha Mobile Banking, AI Agents with LangChain/LangGraph, Face Liveness Detection</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-blue-400 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">FMCG & Beverage</p>
+                <p class="text-xs text-gray-500">AB Food & Beverage/Ovaltine, Siam Winery SAP ECC, Demand Planning Systems</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-blue-400 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Retail & Logistics</p>
+                <p class="text-xs text-gray-500">CJ Express Pick-to-Light Automation, Route-to-Market Intelligence, SCM Optimization</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-blue-400 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">DSG International</p>
+                <p class="text-xs text-gray-500">Manufacturing Operations, Enterprise Architecture, Multi-country Rollout</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card lift">
+        <div class="team-head" style="background:linear-gradient(135deg,#065f46,#0d9488)">
+          <div class="w-14 h-14 rounded-2xl bg-white bg-opacity-15 flex items-center justify-center text-3xl mb-4">🛠️</div>
+          <div class="chip chip-teal mb-3">Technical Depth</div>
+          <h3 class="text-white font-800 text-xl">Build จริง ไม่ใช่แค่ Design</h3>
+        </div>
+        <div class="team-body">
+          <div class="space-y-3 text-sm">
+            <div class="flex gap-2 items-start">
+              <span class="text-teal-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">AI Agent Architecture</p>
+                <p class="text-xs text-gray-500">LangGraph, FastAPI, Multi-Agent Systems, Orchestrator Pattern — ทำจริง ไม่ใช่แค่พูดถึง</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-teal-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Data Engineering</p>
+                <p class="text-xs text-gray-500">Supabase/pgvector, RAG Systems, BI RAG with 6-agent LangGraph, Data Warehouse Design</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-teal-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Security & Compliance</p>
+                <p class="text-xs text-gray-500">PDPA Thailand, Zero Trust Architecture, iBeta PAD Level 2 Liveness Detection, Bank of Thailand Notification</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-teal-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Enterprise Architecture</p>
+                <p class="text-xs text-gray-500">TOGAF Application, EA × AI Enablement, Architecture Communication for Executive Level</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card lift">
+        <div class="team-head" style="background:linear-gradient(135deg,#78350f,#d97706)">
+          <div class="w-14 h-14 rounded-2xl bg-white bg-opacity-15 flex items-center justify-center text-3xl mb-4">📚</div>
+          <div class="chip chip-gold mb-3">Thought Leadership</div>
+          <h3 class="text-white font-800 text-xl">สร้างองค์ความรู้ไทย</h3>
+        </div>
+        <div class="team-body">
+          <div class="space-y-3 text-sm">
+            <div class="flex gap-2 items-start">
+              <span class="text-amber-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Knowledge Base ภาษาไทย</p>
+                <p class="text-xs text-gray-500">100+ คู่มือครอบคลุม AI Architecture, Enterprise Architecture, Data Engineering, Security</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-amber-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Academic Foundation</p>
+                <p class="text-xs text-gray-500">Master's in Applied Statistics / Information Systems Management, NIDA — ความเข้มข้นทั้ง Theory และ Practice</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-amber-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">Content Creation</p>
+                <p class="text-xs text-gray-500">LinkedIn & Facebook Thought Leadership, Workshop Materials, AI Education Content สำหรับ Thai Enterprise</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-amber-500 font-700 flex-shrink-0">✓</span>
+              <div>
+                <p class="font-600 text-gray-800">TH8 Sense DCC</p>
+                <p class="text-xs text-gray-500">Product ที่ Build จริง — FastAPI, Supabase, Vue 3, Pinia — ไม่ใช่แค่ Concept</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Partner principle -->
+    <div class="card-dark p-7">
+      <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-4">หลักการเลือก Engagement</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <p class="text-white font-700 text-sm mb-3">TH8 ปฏิเสธเมื่อ:</p>
+          <div class="space-y-2 text-sm">
+            <div class="flex gap-2 items-start">
+              <span class="text-rose-400 flex-shrink-0">✗</span>
+              <p class="text-slate-400">เป้าหมายหลักคือ "ปลดคนเพื่อลดต้นทุน" อย่างเดียว</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-rose-400 flex-shrink-0">✗</span>
+              <p class="text-slate-400">ผู้บริหารไม่ Commit — ส่ง IT Manager มาคุยคนเดียว</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-rose-400 flex-shrink-0">✗</span>
+              <p class="text-slate-400">ต้องการ "เร็วมาก" จน Skip Discovery Phase</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-rose-400 flex-shrink-0">✗</span>
+              <p class="text-slate-400">วิสัยทัศน์ด้านจริยธรรม AI ไม่ตรงกัน</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="text-white font-700 text-sm mb-3">TH8 เลือก Partner ที่:</p>
+          <div class="space-y-2 text-sm">
+            <div class="flex gap-2 items-start">
+              <span class="text-green-400 flex-shrink-0">✓</span>
+              <p class="text-slate-300">มองเห็น Triple Wins — ธุรกิจ ลูกค้า พนักงาน</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-green-400 flex-shrink-0">✓</span>
+              <p class="text-slate-300">CEO / C-Suite Sponsor เข้ามาเองตั้งแต่ต้น</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-green-400 flex-shrink-0">✓</span>
+              <p class="text-slate-300">ยอมรับว่า "เราไม่รู้ทุกอย่าง" และพร้อมเรียนรู้ร่วมกัน</p>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-green-400 flex-shrink-0">✓</span>
+              <p class="text-slate-300">พร้อม Commit ในระยะยาว ไม่ใช่แค่ Pilot แล้วจบ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PART 6: CONTENT MAP
+═══════════════════════════════════════ -->
+<section class="s-cream px-6 py-20" id="contentmap">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="gold-rule mb-4"></div>
+    <div class="eyebrow mb-3">ส่วนที่ 6 — Content Universe</div>
+    <h2 class="font-800 text-3xl md:text-4xl mb-3">แผนที่ความรู้ TH8<br>ทั้งหมด</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-10">
+      ทุก Content ที่ TH8 สร้างเชื่อมถึงกัน — นี่คือ Knowledge Universe ที่สร้างขึ้นจากประสบการณ์จริง
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-8">
+
+      <!-- Column 1: Why & Philosophy -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-3 h-3 rounded-full" style="background:var(--gold)"></div>
+          <p class="font-700 text-gray-700 text-sm">ทำไม · WHY</p>
+        </div>
+        <div class="space-y-2">
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-amber-700 mb-1">TH8 Philosophy & Vision</p>
+            <p class="text-xs text-gray-500">Extension of Brain, Ikigai × AI, Triple Wins, Supercar Principle</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-amber-700 mb-1">DaaS Business Model</p>
+            <p class="text-xs text-gray-500">Tool Trap, AI = ไฟฟ้า, 2% vs 98%, Data Moat, DJI Model</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-amber-700 mb-1">Why Now (หน้านี้)</p>
+            <p class="text-xs text-gray-500">3 แรงกดดัน, Competitive Window, Tipping Point Timeline</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-amber-700 mb-1">AI Maturity Model</p>
+            <p class="text-xs text-gray-500">5 ระดับ, Readiness Assessment, Roadmap Design</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: What & Framework -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+          <p class="font-700 text-gray-700 text-sm">อะไร · WHAT</p>
+        </div>
+        <div class="space-y-2">
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-blue-700 mb-1">Design Thinking × AI Agent</p>
+            <p class="text-xs text-gray-500">Empathy Map → System Prompt, Journey → Triggers, VPC → Architecture</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-blue-700 mb-1">Multi-Agent System (FMCG)</p>
+            <p class="text-xs text-gray-500">Orchestrator + 4 Workers, Communication Patterns, Human-in-the-Loop</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-blue-700 mb-1">เป็ด.AI Framework</p>
+            <p class="text-xs text-gray-500">SIT, MCQ, I→T→Duck Shape, RAG→MCP</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-blue-700 mb-1">EPOCH + Work Types</p>
+            <p class="text-xs text-gray-500">3 กลุ่มงาน: Human / Augmentation / Automation</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-blue-700 mb-1">Right Size AI (6 Tiers)</p>
+            <p class="text-xs text-gray-500">Chatbot → RAG → Agent → Multi-Agent → Platform → Hybrid</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: How & Proof -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-3 h-3 rounded-full bg-teal-500"></div>
+          <p class="font-700 text-gray-700 text-sm">อย่างไร · HOW</p>
+        </div>
+        <div class="space-y-2">
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-teal-700 mb-1">How We Work (หน้านี้)</p>
+            <p class="text-xs text-gray-500">3 Engagement Modes, Client Journey 6 ขั้นตอน</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-teal-700 mb-1">Results & Proof (หน้านี้)</p>
+            <p class="text-xs text-gray-500">KPI Benchmarks 3 อุตสาหกรรม, ROI Calculator FMCG</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-teal-700 mb-1">Context Engineering</p>
+            <p class="text-xs text-gray-500">Memory, Tool, History, Rules Layer, MCP Protocol</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-teal-700 mb-1">Team Credibility (หน้านี้)</p>
+            <p class="text-xs text-gray-500">Industry Track Record, Technical Depth, Knowledge Base</p>
+          </div>
+          <div class="cmap-card">
+            <p class="font-700 text-xs text-teal-700 mb-1">Self-Assessment Tool (หน้านี้)</p>
+            <p class="text-xs text-gray-500">5 มิติ, Readiness Score, Recommended Path</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading paths -->
+    <div class="card p-6">
+      <p class="font-700 text-gray-700 mb-5 text-sm">🗺️ เส้นทางการอ่านตาม Role</p>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-xl p-4" style="background:var(--warm); border:1.5px solid rgba(212,160,23,.3)">
+          <p class="font-700 text-amber-800 mb-3 text-sm">👔 สำหรับ CEO / C-Suite</p>
+          <div class="space-y-1.5 text-xs text-gray-600">
+            <p>1. TH8 Philosophy & Vision</p>
+            <p>2. DaaS Business Model</p>
+            <p>3. Why Now</p>
+            <p>4. Results & Proof</p>
+            <p>5. How We Work</p>
+          </div>
+          <p class="text-amber-600 text-xs font-600 mt-3">เวลาอ่าน: ~30 นาที</p>
+        </div>
+        <div class="bg-blue-50 rounded-xl p-4 border border-blue-200">
+          <p class="font-700 text-blue-800 mb-3 text-sm">🏗️ สำหรับ IT Director / EA</p>
+          <div class="space-y-1.5 text-xs text-gray-600">
+            <p>1. AI Maturity Model</p>
+            <p>2. Design Thinking × AI Agent</p>
+            <p>3. Multi-Agent System</p>
+            <p>4. Context Engineering</p>
+            <p>5. Right Size AI</p>
+          </div>
+          <p class="text-blue-600 text-xs font-600 mt-3">เวลาอ่าน: ~60 นาที</p>
+        </div>
+        <div class="bg-teal-50 rounded-xl p-4 border border-teal-200">
+          <p class="font-700 text-teal-800 mb-3 text-sm">🧑‍💼 สำหรับ HR / L&D Manager</p>
+          <div class="space-y-1.5 text-xs text-gray-600">
+            <p>1. เป็ด.AI Framework</p>
+            <p>2. EPOCH + Work Types</p>
+            <p>3. TH8 Philosophy (Ikigai)</p>
+            <p>4. Self-Assessment Tool</p>
+            <p>5. How We Work (Mode A)</p>
+          </div>
+          <p class="text-teal-600 text-xs font-600 mt-3">เวลาอ่าน: ~45 นาที</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CLOSING CTA
+═══════════════════════════════════════ -->
+<section class="s-ink text-white px-6 py-24">
+  <div class="max-w-5xl mx-auto text-center">
+
+    <div class="inline-block mb-6">
+      <div class="gold-rule mx-auto mb-4"></div>
+    </div>
+    <h2 class="font-900 text-4xl md:text-5xl text-white mb-6 max-w-2xl mx-auto leading-tight">
+      พร้อมเริ่มต้น<br>
+      <span style="color:var(--gold)">Decision Intelligence</span><br>
+      สำหรับองค์กรของคุณ?
+    </h2>
+    <p class="text-slate-400 text-lg leading-relaxed max-w-xl mx-auto mb-12">
+      เริ่มด้วย Discovery Call 30 นาที — ไม่มีการ Pitch ไม่มีการขาย
+      มีแค่การฟัง Pain Point และบอกตรงๆ ว่า TH8 ช่วยได้หรือไม่
+    </p>
+
+    <!-- What happens in discovery call -->
+    <div class="grid md:grid-cols-3 gap-4 max-w-3xl mx-auto mb-12">
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-5 text-left">
+        <p class="text-amber-400 font-700 text-sm mb-2">นาทีที่ 0-10</p>
+        <p class="text-slate-300 text-sm">เราฟัง Context ธุรกิจและ Challenge ที่กำลังเผชิญ</p>
+      </div>
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-5 text-left">
+        <p class="text-teal-400 font-700 text-sm mb-2">นาทีที่ 10-20</p>
+        <p class="text-slate-300 text-sm">TH8 ประเมิน Fit และแนะนำ Approach เบื้องต้น</p>
+      </div>
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-8 rounded-2xl p-5 text-left">
+        <p class="text-lime-400 font-700 text-sm mb-2">นาทีที่ 20-30</p>
+        <p class="text-slate-300 text-sm">ตอบคำถาม และตกลง Next Step หากสนใจ</p>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="flex flex-wrap gap-2 justify-center mb-8">
+      <span class="chip chip-gold">#TH8DecisionIntelligence</span>
+      <span class="chip chip-teal">#HowWeWork</span>
+      <span class="chip chip-blue">#WhyNow</span>
+      <span class="chip chip-lime">#ResultsProof</span>
+      <span class="chip chip-purple">#TeamCredibility</span>
+      <span class="chip chip-slate">#AIReadiness</span>
+    </div>
+
+    <p class="text-slate-600 text-xs">TH8 Decision Intelligence · th8.ai · ส่วนที่ขาด — 2025</p>
+  </div>
+</section>
+
+<script>
+// Assessment accordion
+function toggleAssess(row) {
+  const rows = document.querySelectorAll('.asmnt-row');
+  const index = Array.from(rows).indexOf(row);
+  const panel = document.querySelectorAll('[id^="assess-"]')[index];
+  if (panel) {
+    panel.classList.toggle('hidden');
+    row.style.background = panel.classList.contains('hidden') ? '' : '#fffbeb';
+    row.style.borderColor = panel.classList.contains('hidden') ? '' : 'rgba(212,160,23,.5)';
+  }
+}
+</script>
+</body>
+</html>

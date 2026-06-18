@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TH8 Decision Intelligence — วิสัยทัศน์และปรัชญา</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { font-family: 'Prompt', sans-serif; }
+
+/* ── TH8 Brand Tokens ── */
+:root {
+  --th8-black:   #0a0a0f;
+  --th8-navy:    #0d1b3e;
+  --th8-ink:     #111827;
+  --th8-blue:    #1d4ed8;
+  --th8-gold:    #d4a017;
+  --th8-amber:   #f59e0b;
+  --th8-lime:    #84cc16;
+  --th8-teal:    #0d9488;
+  --th8-rose:    #e11d48;
+  --th8-purple:  #7c3aed;
+  --th8-slate:   #64748b;
+  --th8-surface: #f8fafc;
+  --th8-card:    #ffffff;
+}
+
+body { background: var(--th8-surface); color: var(--th8-ink); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--th8-black);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 30%, rgba(29,78,216,.22) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(212,160,23,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 10%, rgba(124,58,237,.1) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; }
+
+/* ── Typography ── */
+.eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--th8-gold);
+}
+.section-title { font-weight: 800; line-height: 1.15; }
+.prose-body { color: #374151; line-height: 1.85; font-size: 15px; }
+
+/* ── Gold accent line ── */
+.gold-bar { width: 40px; height: 3px; background: var(--th8-gold); border-radius: 2px; }
+
+/* ── Tags ── */
+.chip {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 3px 11px; border-radius: 20px; letter-spacing: .4px;
+}
+.chip-gold   { background: #78350f; color: #fde68a; border: 1px solid #92400e; }
+.chip-blue   { background: #1e3a8a; color: #bfdbfe; border: 1px solid #1d4ed8; }
+.chip-teal   { background: #134e4a; color: #99f6e4; border: 1px solid #0d9488; }
+.chip-purple { background: #4c1d95; color: #ddd6fe; border: 1px solid #7c3aed; }
+.chip-lime   { background: #1a2e05; color: #bef264; border: 1px solid #65a30d; }
+.chip-rose   { background: #881337; color: #fecdd3; border: 1px solid #e11d48; }
+.chip-slate  { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+
+/* ── Cards ── */
+.card {
+  background: white; border-radius: 20px;
+  box-shadow: 0 1px 12px rgba(10,10,15,.07);
+}
+.card-dark {
+  background: #0f172a; border-radius: 20px;
+}
+.card-lift { transition: transform .2s ease, box-shadow .2s ease; }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,10,15,.14); }
+
+/* ── Section stripe ── */
+.section-stripe-light { background: white; }
+.section-stripe-surface { background: var(--th8-surface); }
+.section-stripe-dark { background: #0f172a; }
+
+/* ── Highlight boxes ── */
+.hl { border-radius: 14px; padding: 18px 20px; }
+.hl-gold   { background: #fffbeb; border-left: 4px solid var(--th8-gold); }
+.hl-blue   { background: #eff6ff; border-left: 4px solid var(--th8-blue); }
+.hl-teal   { background: #f0fdfa; border-left: 4px solid var(--th8-teal); }
+.hl-purple { background: #f5f3ff; border-left: 4px solid var(--th8-purple); }
+.hl-rose   { background: #fff1f2; border-left: 4px solid var(--th8-rose); }
+.hl-dark   { background: #020617; border-left: 4px solid var(--th8-gold); }
+
+/* ── Pillar card ── */
+.pillar {
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 2px 16px rgba(10,10,15,.08);
+  transition: transform .2s, box-shadow .2s;
+}
+.pillar:hover { transform: translateY(-5px); box-shadow: 0 20px 48px rgba(10,10,15,.15); }
+.pillar-head { padding: 24px 24px 20px; }
+.pillar-body { background: white; padding: 20px 24px 24px; }
+
+/* ── Maturity row ── */
+.mat-row { display: flex; gap: 14px; align-items: flex-start; }
+.mat-num {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 16px; flex-shrink: 0;
+}
+.mat-bar {
+  width: 2px; background: #e2e8f0;
+  margin: 4px 0 4px 19px; flex-shrink: 0;
+}
+
+/* ── DNA card ── */
+.dna-card {
+  border-radius: 18px; padding: 22px 24px;
+  border: 2px solid transparent;
+  transition: border-color .2s;
+}
+.dna-card:hover { border-color: var(--th8-gold); }
+
+/* ── Work type row ── */
+.work-type {
+  display: flex; gap: 16px; align-items: stretch;
+  padding: 16px; border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: white;
+}
+
+/* ── Code block ── */
+.code-box {
+  background: #020617; border-radius: 14px;
+  padding: 18px 22px; font-family: 'Courier New', monospace;
+  font-size: 12px; line-height: 1.8;
+}
+.ck { color: #67e8f9; }   /* key */
+.cv { color: #86efac; }   /* value */
+.cs { color: #fde68a; }   /* string */
+.cc { color: #475569; }   /* comment */
+
+/* ── Triple win ── */
+.win-node {
+  border-radius: 16px; padding: 20px;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color .2s, transform .2s;
+}
+.win-node:hover { border-color: var(--th8-gold); transform: translateY(-4px); }
+
+/* ── Sticky nav ── */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10,10,15,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1e293b;
+}
+
+/* ── Scroll pulse animation ── */
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212,160,23,.4); }
+  50%       { box-shadow: 0 0 0 10px rgba(212,160,23,0); }
+}
+.gold-pulse { animation: gold-pulse 3s infinite; }
+
+/* ── Quote block ── */
+.th8-quote {
+  border-left: 4px solid var(--th8-gold);
+  padding: 16px 20px;
+  background: #fffbeb;
+  border-radius: 0 12px 12px 0;
+}
+
+/* ── TH8 number badge ── */
+.th8-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  font-weight: 800; font-size: 13px; flex-shrink: 0;
+}
+
+/* ── Tier table ── */
+.tier-tbl th { background: #0f172a; color: #94a3b8; font-size: 11px; font-weight: 700; padding: 10px 14px; text-align: left; }
+.tier-tbl td { font-size: 12px; padding: 10px 14px; border-top: 1px solid #f1f5f9; vertical-align: top; }
+.tier-tbl tr:hover td { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     STICKY NAV
+════════════════════════════════ -->
+<nav class="sticky-nav">
+  <div class="max-w-5xl mx-auto px-5 py-3 flex gap-1 overflow-x-auto text-xs font-600 text-slate-400 whitespace-nowrap">
+    <span class="text-amber-400 font-800 mr-3">TH8.ai</span>
+    <a href="#vision"   class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">วิสัยทัศน์</a>
+    <span class="text-slate-700">·</span>
+    <a href="#ikigai"   class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">Ikigai × AI</a>
+    <span class="text-slate-700">·</span>
+    <a href="#pillars"  class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">3 เสาหลัก</a>
+    <span class="text-slate-700">·</span>
+    <a href="#dna"      class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">DNA ของ TH8</a>
+    <span class="text-slate-700">·</span>
+    <a href="#maturity" class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">Maturity Model</a>
+    <span class="text-slate-700">·</span>
+    <a href="#worktype" class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">3 ประเภทงาน</a>
+    <span class="text-slate-700">·</span>
+    <a href="#rightsizeai" class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">Right Size AI</a>
+    <span class="text-slate-700">·</span>
+    <a href="#triple"   class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">Triple Wins</a>
+    <span class="text-slate-700">·</span>
+    <a href="#slop"     class="hover:text-amber-300 px-2 py-1 rounded hover:bg-slate-800 transition">AI SLOP</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section class="hero text-white px-6 pt-20 pb-28" id="vision">
+  <div class="hero-content max-w-5xl mx-auto">
+
+    <div class="eyebrow mb-5">TH8 Decision Intelligence · วิสัยทัศน์และปรัชญา 2025</div>
+
+    <h1 class="section-title text-4xl md:text-6xl text-white mb-8 max-w-3xl">
+      ไม่ใช่แค่<br>
+      <span style="color:#d4a017">เครื่องมือ</span><br>
+      แต่คือ<br>
+      <span style="color:#67e8f9">สมองที่สอง</span><br>
+      <span class="text-2xl md:text-3xl text-slate-400 font-500">ขององค์กรไทย</span>
+    </h1>
+
+    <p class="text-slate-400 text-lg leading-relaxed max-w-2xl mb-10">
+      ตลอดประวัติศาสตร์ เทคโนโลยีทำหน้าที่เป็น <strong class="text-white">Extension of Body</strong> — ขยายพลังกาย
+      วันนี้ AI ก้าวข้ามจุดนั้น มาเป็น <strong style="color:#d4a017">Extension of Brain</strong> — ขยายพลังคิด
+      TH8 คือพันธมิตรที่จะพาองค์กรของคุณกลายเป็น <strong class="text-white">"เจ้านาย"</strong> ของเทคโนโลยีนี้
+      ไม่ใช่ผู้ถูกแทนที่
+    </p>
+
+    <!-- Body Extension vs Brain Extension -->
+    <div class="grid md:grid-cols-2 gap-4 max-w-2xl mb-12">
+      <div class="border border-slate-700 rounded-2xl p-5 bg-slate-900 bg-opacity-60">
+        <p class="text-slate-500 text-xs font-700 uppercase tracking-wider mb-3">ยุคก่อน · Extension of Body</p>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3 text-sm text-slate-400">
+            <span class="text-xl">🪨</span><span>เครื่องมือหิน — ขยายมือ</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-slate-400">
+            <span class="text-xl">🚗</span><span>รถยนต์ — ขยายเท้า</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-slate-400">
+            <span class="text-xl">📱</span><span>มือถือ — ขยายเสียงและภาพ</span>
+          </div>
+        </div>
+        <p class="text-slate-600 text-xs mt-3">ทำทั้งหมดนี้: <strong class="text-slate-500">ผ่อนแรงกาย</strong></p>
+      </div>
+      <div class="border border-amber-800 rounded-2xl p-5" style="background: rgba(212,160,23,.08)">
+        <p class="text-amber-500 text-xs font-700 uppercase tracking-wider mb-3">ยุคนี้ · Extension of Brain</p>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3 text-sm text-amber-200">
+            <span class="text-xl">🤖</span><span>AI Agent — ขยายการตัดสินใจ</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-amber-200">
+            <span class="text-xl">🧠</span><span>Multi-Agent — ขยายการวิเคราะห์</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-amber-200">
+            <span class="text-xl">⚡</span><span>Decision Intelligence — ขยายปัญญา</span>
+          </div>
+        </div>
+        <p class="text-amber-700 text-xs mt-3">ทำสิ่งนี้: <strong class="text-amber-500">ผ่อนแรงสมอง — และขยายศักยภาพ</strong></p>
+      </div>
+    </div>
+
+    <!-- Core belief -->
+    <div class="border border-slate-700 rounded-2xl p-6 max-w-2xl" style="background: rgba(15,23,42,.7)">
+      <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-3">ความเชื่อหลักของ TH8</p>
+      <p class="text-white text-lg font-600 leading-relaxed">
+        "มนุษย์ทุกคนเกิดมาพร้อมศักยภาพ สิ่งที่ต่างกันคือ <span style="color:#d4a017">โอกาสในการใช้มัน</span><br>
+        AI คือตัวเปิดโอกาสนั้นในยุคของเรา"
+      </p>
+      <p class="text-slate-500 text-xs mt-3">— ปรัชญาพื้นฐาน TH8 Decision Intelligence</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     IKIGAI × AI
+════════════════════════════════ -->
+<section class="section-stripe-light px-6 py-20" id="ikigai">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">ปรัชญาที่ 1</div>
+    <h2 class="section-title text-3xl md:text-4xl mb-4">อิคิไก × AI</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-12">
+      เมื่อ AI มาอุดช่องว่างทักษะ ทุกองค์กรและทุกคนสามารถบรรลุจุดสมดุลที่แท้จริงได้ง่ายขึ้น
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+
+      <!-- Ikigai Diagram -->
+      <div class="relative flex items-center justify-center" style="min-height:320px">
+        <!-- Outer circle group -->
+        <div class="relative w-72 h-72">
+          <!-- BG circles -->
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-amber-200 opacity-40"></div>
+
+          <!-- 4 quadrant labels -->
+          <div class="absolute top-2 left-1/2 -translate-x-1/2 text-center">
+            <p class="text-xs font-700 text-indigo-600 bg-indigo-50 rounded-lg px-2 py-1">สิ่งที่รัก</p>
+          </div>
+          <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-center">
+            <p class="text-xs font-700 text-rose-600 bg-rose-50 rounded-lg px-2 py-1">สิ่งที่มีประโยชน์</p>
+          </div>
+          <div class="absolute left-2 top-1/2 -translate-y-1/2 text-center">
+            <p class="text-xs font-700 text-teal-600 bg-teal-50 rounded-lg px-2 py-1">สิ่งที่ถนัด</p>
+          </div>
+          <div class="absolute right-2 top-1/2 -translate-y-1/2 text-center">
+            <p class="text-xs font-700 text-amber-600 bg-amber-50 rounded-lg px-2 py-1">สิ่งที่สร้างรายได้</p>
+          </div>
+
+          <!-- Center -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-24 h-24 rounded-full flex flex-col items-center justify-center text-center gold-pulse"
+                 style="background:linear-gradient(135deg,#d4a017,#f59e0b)">
+              <p class="text-white text-xs font-800">อิคิไก</p>
+              <p class="text-yellow-100 text-xs mt-0.5">IKIGAI</p>
+              <p class="text-yellow-200 text-xs mt-1">จุดหมายชีวิต</p>
+            </div>
+          </div>
+
+          <!-- Overlap circles -->
+          <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 288 288">
+            <circle cx="144" cy="100" r="60" fill="#6366f1"/>
+            <circle cx="100" cy="180" r="60" fill="#0d9488"/>
+            <circle cx="188" cy="180" r="60" fill="#f59e0b"/>
+            <circle cx="144" cy="160" r="50" fill="#e11d48"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- TH8 Ikigai breakdown -->
+      <div class="space-y-4">
+        <div class="hl hl-gold">
+          <p class="font-700 text-amber-800 mb-1 text-sm">🔓 ปัญหาเดิมที่ AI แก้ได้</p>
+          <p class="text-sm text-gray-600">หลายองค์กรมี <strong>ความหลงใหล</strong> และ <strong>วิสัยทัศน์</strong> ที่ชัดเจน แต่ขาด <strong>ทักษะ หรือ กำลังคน</strong> ที่จะไปถึงเป้าหมาย AI Agent คือทีมงานที่ไม่ต้องจ้างเพิ่ม</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start card p-4 card-lift">
+            <span class="text-2xl flex-shrink-0">🏭</span>
+            <div>
+              <p class="font-700 text-sm text-gray-800">FMCG / Retail</p>
+              <p class="text-xs text-gray-500 mt-1">มีข้อมูล Sell-out มหาศาล แต่ขาดทีม Data Analyst — AI Agent วิเคราะห์และสรุปให้ทุกวัน ไม่ต้องรอรายงานรายเดือน</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start card p-4 card-lift">
+            <span class="text-2xl flex-shrink-0">🏗️</span>
+            <div>
+              <p class="font-700 text-sm text-gray-800">Manufacturing</p>
+              <p class="text-xs text-gray-500 mt-1">มีวิศวกรที่เชี่ยวชาญ แต่จมอยู่กับงาน Admin — Multi-Agent จัดการ Report/Compliance ให้ คนคืนสู่งานวิศวกรรมจริงๆ</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start card p-4 card-lift">
+            <span class="text-2xl flex-shrink-0">🏦</span>
+            <div>
+              <p class="font-700 text-sm text-gray-800">F&B / ธุรกิจบริการ</p>
+              <p class="text-xs text-gray-500 mt-1">มี Customer Insight แต่ไม่มีเวลาวิเคราะห์ — AI สรุป Pattern ให้ทันที เจ้าของโฟกัสที่การสร้างประสบการณ์ลูกค้า</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="th8-quote text-sm text-amber-900 font-500">
+          "TH8 ไม่ได้ขาย AI — เราช่วยให้องค์กรของคุณบรรลุ Ikigai ของตัวเอง ด้วย Decision Intelligence ที่ออกแบบมาเพื่อธุรกิจของคุณโดยเฉพาะ"
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     3 เสาหลัก TH8
+════════════════════════════════ -->
+<section class="section-stripe-surface px-6 py-20" id="pillars">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">ปรัชญาที่ 2</div>
+    <h2 class="section-title text-3xl md:text-4xl mb-4">3 เสาหลักของ TH8</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-12">
+      เชื่อมโยงช่องว่างระหว่าง <strong>เทคโนโลยีขั้นสูง</strong> กับ <strong>การนำไปใช้จริงในองค์กรไทย</strong> — ไม่ใช่แค่ทฤษฎี แต่ลงมือทำร่วมกัน
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Pillar 1: Awareness & Education -->
+      <div class="pillar card-lift">
+        <div class="pillar-head" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8)">
+          <div class="w-12 h-12 rounded-2xl bg-white bg-opacity-15 flex items-center justify-center text-2xl mb-4">🎓</div>
+          <div class="chip chip-slate text-xs mb-3">เสาที่ 1</div>
+          <h3 class="text-white font-800 text-xl mb-2">Awareness &<br>Education</h3>
+          <p class="text-blue-200 text-xs">สร้างความตระหนักรู้และปรับ Mindset</p>
+        </div>
+        <div class="pillar-body">
+          <div class="space-y-3">
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-blue-100 text-blue-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Executive AI Session</p>
+                <p class="text-xs text-gray-500 mt-0.5">ปรับ Mindset ผู้บริหาร ด้วยกรณีศึกษาจากอุตสาหกรรมจริง</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-blue-100 text-blue-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Hands-On Workshop</p>
+                <p class="text-xs text-gray-500 mt-0.5">ไม่แค่สอนทฤษฎี — ผู้เข้าอบรมได้ AI Assistant ติดตัวกลับไปใช้ที่องค์กรจริง</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-blue-100 text-blue-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Decision Intelligence Content</p>
+                <p class="text-xs text-gray-500 mt-0.5">Knowledge Base ภาษาไทย 100+ คู่มือ ครอบคลุม EA, AI Agent, Data Architecture</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-blue-100 text-blue-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Culture-Driven AI Adoption</p>
+                <p class="text-xs text-gray-500 mt-0.5">สร้างให้ AI กลายเป็นวัฒนธรรมองค์กร ไม่ใช่แค่ช่วงเห่อแรกแล้วทิ้ง</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 bg-blue-50 rounded-xl p-3 text-xs text-blue-700 font-600 text-center">
+            เป้าหมาย: สร้างความตระหนักรู้ 200+ องค์กร/ปี
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 2: Advisory & Consulting -->
+      <div class="pillar card-lift">
+        <div class="pillar-head" style="background:linear-gradient(135deg,#065f46,#0d9488)">
+          <div class="w-12 h-12 rounded-2xl bg-white bg-opacity-15 flex items-center justify-center text-2xl mb-4">🔍</div>
+          <div class="chip chip-teal text-xs mb-3">เสาที่ 2</div>
+          <h3 class="text-white font-800 text-xl mb-2">Advisory &<br>Consulting</h3>
+          <p class="text-teal-200 text-xs">เข้าไปคิดร่วม ทำร่วม ไม่ใช่แค่แนะนำแล้วจาก</p>
+        </div>
+        <div class="pillar-body">
+          <div class="space-y-3">
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-teal-100 text-teal-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Enterprise Architecture Review</p>
+                <p class="text-xs text-gray-500 mt-0.5">วิเคราะห์ Architecture ปัจจุบัน ออกแบบ Blueprint AI-Ready สำหรับอนาคต</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-teal-100 text-teal-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Right Size AI Framework</p>
+                <p class="text-xs text-gray-500 mt-0.5">ออกแบบ AI Tier ที่เหมาะสม 6 ระดับ — ไม่ Oversize ไม่ Undersize</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-teal-100 text-teal-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">AI Agent Design Sprint</p>
+                <p class="text-xs text-gray-500 mt-0.5">ใช้ Design Thinking ค้นหา Pain Point → ออกแบบ Agent → Prototype ใน 2 สัปดาห์</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-teal-100 text-teal-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Embedded Advisory (Deep Dive)</p>
+                <p class="text-xs text-gray-500 mt-0.5">ฝังตัวเต็มรูปแบบ รับไม่เกิน 5 องค์กร/ปี เพื่อคุณภาพสูงสุด</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 bg-teal-50 rounded-xl p-3 text-xs text-teal-700 font-600 text-center">
+            Deep Advisory รับ 5 องค์กร/ปี · วิสัยทัศน์ต้องตรงกัน
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 3: Product & Platform -->
+      <div class="pillar card-lift">
+        <div class="pillar-head" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">
+          <div class="w-12 h-12 rounded-2xl bg-white bg-opacity-15 flex items-center justify-center text-2xl mb-4">⚙️</div>
+          <div class="chip chip-purple text-xs mb-3">เสาที่ 3</div>
+          <h3 class="text-white font-800 text-xl mb-2">Product &<br>Platform</h3>
+          <p class="text-purple-200 text-xs">โครงสร้างพื้นฐาน AI พร้อมใช้สำหรับองค์กรไทย</p>
+        </div>
+        <div class="pillar-body">
+          <div class="space-y-3">
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-purple-100 text-purple-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">TH8 Sense DCC</p>
+                <p class="text-xs text-gray-500 mt-0.5">Decision Control Center — แพลตฟอร์ม AI Decision Intelligence สำหรับ Procurement & Finance</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-purple-100 text-purple-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Context Engineering Platform</p>
+                <p class="text-xs text-gray-500 mt-0.5">MCP Server + Knowledge Base เฉพาะองค์กร ให้ AI ดึงข้อมูลบริษัทได้แม่นยำ</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-purple-100 text-purple-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Multi-Agent Workflow Engine</p>
+                <p class="text-xs text-gray-500 mt-0.5">Orchestrator + Specialized Agents สำหรับ FMCG, Manufacturing, F&B</p>
+              </div>
+            </div>
+            <div class="flex gap-2 items-start text-sm">
+              <span class="th8-badge bg-purple-100 text-purple-700 mt-0.5">▸</span>
+              <div>
+                <p class="font-600 text-gray-800">Agent Evaluation Framework</p>
+                <p class="text-xs text-gray-500 mt-0.5">วัดผล AI ที่ไม่มีคำตอบตายตัว ด้วย Confidence Score + Human Review Loop</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 bg-purple-50 rounded-xl p-3 text-xs text-purple-700 font-600 text-center">
+            FastAPI · Supabase · Vue 3 · LangGraph Stack
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Connector metaphor -->
+    <div class="mt-10 card p-6 border-l-4 border-amber-400">
+      <p class="text-amber-700 text-xs font-700 uppercase tracking-wider mb-2">ตำแหน่งของ TH8 ในระบบนิเวศ</p>
+      <div class="flex items-center gap-3 flex-wrap text-sm">
+        <span class="bg-blue-100 text-blue-700 rounded-lg px-3 py-2 font-600">Tech Vendor<br><span class="font-400 text-xs">แพลตฟอร์ม/โมเดล</span></span>
+        <span class="text-2xl text-gray-300">+</span>
+        <span class="bg-teal-100 text-teal-700 rounded-lg px-3 py-2 font-600">HR Consultant<br><span class="font-400 text-xs">คนและวัฒนธรรม</span></span>
+        <span class="text-2xl text-gray-300">+</span>
+        <span class="bg-purple-100 text-purple-700 rounded-lg px-3 py-2 font-600">Business Advisor<br><span class="font-400 text-xs">Strategy & EA</span></span>
+        <span class="text-2xl text-gray-300">=</span>
+        <div class="bg-amber-50 border-2 border-amber-400 text-amber-800 rounded-xl px-4 py-2 font-800">
+          TH8 Decision Intelligence<br>
+          <span class="font-500 text-xs">ตัวเชื่อมทั้งสามโลกเข้าด้วยกัน</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     DNA: มองเป็น คิดเป็น ทำเป็น
+════════════════════════════════ -->
+<section class="section-stripe-dark px-6 py-20" id="dna">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3" style="color:#d4a017">ปรัชญาที่ 3</div>
+    <h2 class="section-title text-3xl md:text-4xl text-white mb-4">DNA ของ TH8</h2>
+    <p class="text-slate-400 text-base max-w-2xl mb-12">
+      ไม่ใช่แค่ "เก่ง" — แต่เป็นสามองค์ประกอบที่หลอมรวมกันจนกลายเป็นวิธีทำงานที่เป็นเอกลักษณ์ของเรา
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- มองเป็น -->
+      <div class="dna-card" style="background:#0f172a; border-color:#1e293b">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-5"
+             style="background:rgba(29,78,216,.2); border:1px solid rgba(29,78,216,.3)">👁️</div>
+        <div class="chip chip-blue mb-4">มองเป็น · SEE</div>
+        <h3 class="text-white font-800 text-xl mb-3">มองผ่านเลนส์<br>ธุรกิจจริง</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+          ท่ามกลางกระแส AI ที่ซับซ้อน TH8 มองเทคโนโลยีผ่านเลนส์ของ <strong class="text-white">Business Value</strong> — ไม่ใช่ "ใช้ AI เพราะเท่" แต่ "ใช้ AI ตรงจุดที่สร้าง ROI จริง"
+        </p>
+        <div class="space-y-2 text-xs">
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+            มองเห็นโอกาสที่ซ่อนอยู่ในข้อมูลขององค์กร
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+            เห็นภาพ Architecture ทั้งระบบก่อน Build
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+            มองออกว่า Pain Point ไหนควรแก้ก่อน
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>
+            เห็นความเสี่ยงก่อนที่จะกลายเป็นวิกฤต
+          </div>
+        </div>
+        <div class="mt-4 border border-blue-800 rounded-xl p-3 text-xs text-blue-300">
+          เครื่องมือ: Enterprise Architecture · Design Thinking · Empathy Map
+        </div>
+      </div>
+
+      <!-- คิดเป็น -->
+      <div class="dna-card" style="background:#0f172a; border-color:#1e293b">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-5"
+             style="background:rgba(212,160,23,.15); border:1px solid rgba(212,160,23,.3)">🧠</div>
+        <div class="chip chip-gold mb-4">คิดเป็น · THINK</div>
+        <h3 class="text-white font-800 text-xl mb-3">คิดในบริบท<br>ขององค์กร</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+          ความรู้ทั่วไปเกี่ยวกับ AI มีอยู่ทุกที่ แต่สิ่งที่ขาดคือการ <strong class="text-white">คิดให้ตรงบริบท</strong> ของแต่ละองค์กร TH8 แปลงความรู้เป็น Framework ที่ประยุกต์ใช้ได้จริง
+        </p>
+        <div class="space-y-2 text-xs">
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+            วิเคราะห์ว่างานไหนควรให้ AI ทำ งานไหนต้องเป็นคน
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+            ออกแบบ Framework ที่เหมาะกับอุตสาหกรรมนั้นๆ
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+            คิด Right Size AI ไม่ Overengineer
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+            สมดุลหยิน-หยาง: ก้าวหน้า + กำกับดูแล
+          </div>
+        </div>
+        <div class="mt-4 border border-amber-900 rounded-xl p-3 text-xs text-amber-400">
+          เครื่องมือ: EPOCH Framework · AI Maturity Model · VPC
+        </div>
+      </div>
+
+      <!-- ทำเป็น -->
+      <div class="dna-card" style="background:#0f172a; border-color:#1e293b">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-5"
+             style="background:rgba(13,148,136,.15); border:1px solid rgba(13,148,136,.3)">⚡</div>
+        <div class="chip chip-teal mb-4">ทำเป็น · DO</div>
+        <h3 class="text-white font-800 text-xl mb-3">ลงมือทำจริง<br>ไม่แค่ที่ปรึกษา</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+          TH8 คือกลุ่ม Practitioner ที่เคย <strong class="text-white">ลงมือทำจริง</strong> มาก่อน ไม่ใช่บริษัทที่ปรึกษาที่แนะนำแล้วจากไป — เราอยู่ร่วมจนงานสำเร็จ
+        </p>
+        <div class="space-y-2 text-xs">
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"></span>
+            Build ระบบ AI Agent จริงด้วย LangGraph + FastAPI
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"></span>
+            Deploy Multi-Agent สำหรับ FMCG, Manufacturing
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"></span>
+            ประสบการณ์จริง Banking, Retail, F&B, FMCG
+          </div>
+          <div class="flex gap-2 items-center text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"></span>
+            Knowledge Base 100+ คู่มือที่มาจากการทำจริง
+          </div>
+        </div>
+        <div class="mt-4 border border-teal-900 rounded-xl p-3 text-xs text-teal-400">
+          Stack: LangGraph · FastAPI · Supabase · Vue 3 · Claude
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DNA Insight -->
+    <div class="mt-8 hl hl-dark">
+      <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-2">ข้อสังเกตสำคัญจาก TH8</p>
+      <p class="text-slate-300 text-sm leading-relaxed">
+        "ในยุคที่ AI เก่งเรื่อง <strong class="text-white">ทำเป็น</strong> ได้ดีกว่ามนุษย์มากขึ้นเรื่อยๆ สิ่งที่จะเป็นจุดชี้วัดความสำเร็จจริงๆ คือ <strong style="color:#d4a017">มองเป็น</strong> และ <strong style="color:#d4a017">คิดเป็น</strong> — สองสิ่งนี้ยังเป็นความได้เปรียบของมนุษย์ และเป็นคุณค่าหลักที่ TH8 สร้างให้องค์กร"
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     AI MATURITY MODEL
+════════════════════════════════ -->
+<section class="section-stripe-light px-6 py-20" id="maturity">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">Framework ที่ 1</div>
+    <h2 class="section-title text-3xl md:text-4xl mb-4">Decision Intelligence<br>Maturity Model</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-12">
+      5 ระดับที่ชัดเจน — องค์กรของคุณอยู่ที่ไหน และก้าวต่อไปคืออะไร
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <!-- Maturity Steps -->
+      <div class="space-y-0">
+
+        <div class="mat-row">
+          <div class="flex flex-col items-center">
+            <div class="mat-num bg-gray-100 text-gray-500">0</div>
+            <div class="mat-bar h-16"></div>
+          </div>
+          <div class="pb-6 flex-1 pt-1">
+            <p class="font-700 text-gray-500 text-sm">ระดับ 0 · No Formal AI Use</p>
+            <p class="text-xs text-gray-400 mt-1">ยังไม่มีการใช้ AI อย่างเป็นทางการ มีพนักงานใช้เองบ้าง แต่ไม่มีนโยบาย ไม่มี Governance</p>
+            <div class="mt-2 text-xs text-gray-400 italic">ส่วนใหญ่ขององค์กรไทยอยู่ที่นี่</div>
+          </div>
+        </div>
+
+        <div class="mat-row">
+          <div class="flex flex-col items-center">
+            <div class="mat-num bg-blue-100 text-blue-700">1</div>
+            <div class="mat-bar h-20"></div>
+          </div>
+          <div class="pb-6 flex-1 pt-1">
+            <p class="font-700 text-blue-700 text-sm">ระดับ 1 · Individual Productivity</p>
+            <p class="text-xs text-gray-500 mt-1">พนักงานใช้ AI ส่วนตัว เช่น ChatGPT, Gemini ช่วยร่างอีเมล เขียน Content สรุปประชุม</p>
+            <div class="mt-2 text-xs bg-blue-50 text-blue-600 rounded-lg px-2 py-1 inline-block">TH8 ช่วย: AI Literacy Workshop + Personal AI Setup</div>
+          </div>
+        </div>
+
+        <div class="mat-row">
+          <div class="flex flex-col items-center">
+            <div class="mat-num bg-teal-100 text-teal-700">2</div>
+            <div class="mat-bar h-20"></div>
+          </div>
+          <div class="pb-6 flex-1 pt-1">
+            <p class="font-700 text-teal-700 text-sm">ระดับ 2 · Departmental Optimization</p>
+            <p class="text-xs text-gray-500 mt-1">ระดับแผนก มี AI Tool ประจำ เช่น Copilot for Sales, AI Chatbot สำหรับ HR Helpdesk แต่ยังไม่ Cross-department</p>
+            <div class="mt-2 text-xs bg-teal-50 text-teal-600 rounded-lg px-2 py-1 inline-block">TH8 ช่วย: Right Size AI Design + Department Blueprint</div>
+          </div>
+        </div>
+
+        <div class="mat-row">
+          <div class="flex flex-col items-center">
+            <div class="mat-num bg-amber-100 text-amber-700">3</div>
+            <div class="mat-bar h-20"></div>
+          </div>
+          <div class="pb-6 flex-1 pt-1">
+            <p class="font-700 text-amber-700 text-sm">ระดับ 3 · Process Transformation ⭐</p>
+            <p class="text-xs text-gray-500 mt-1">
+              <strong>จุดเปลี่ยนสำคัญ</strong> — AI Agent เริ่มมีบทบาทในกระบวนการหลัก เช่น วิเคราะห์ข้อมูลก่อนอนุมัติ, Order Processing อัตโนมัติ, Demand Forecasting
+            </p>
+            <div class="mt-2 text-xs bg-amber-50 text-amber-600 rounded-lg px-2 py-1 inline-block">TH8 ช่วย: AI Agent Design Sprint + Multi-Agent Architecture</div>
+          </div>
+        </div>
+
+        <div class="mat-row">
+          <div class="flex flex-col items-center">
+            <div class="mat-num bg-purple-100 text-purple-700">4</div>
+            <div class="mat-bar h-16"></div>
+          </div>
+          <div class="pb-6 flex-1 pt-1">
+            <p class="font-700 text-purple-700 text-sm">ระดับ 4 · Organizational Platform</p>
+            <p class="text-xs text-gray-500 mt-1">มี AI Platform ระดับองค์กร เชื่อมข้ามแผนก ข้อมูล Real-time ทั้งองค์กร มี Governance ชัดเจน</p>
+            <div class="mt-2 text-xs bg-purple-50 text-purple-600 rounded-lg px-2 py-1 inline-block">TH8 ช่วย: TH8 Sense DCC + Context Engineering Platform</div>
+          </div>
+        </div>
+
+        <div class="mat-row">
+          <div class="flex flex-col items-center">
+            <div class="mat-num text-white" style="background:#d4a017">5</div>
+          </div>
+          <div class="flex-1 pt-1">
+            <p class="font-700 text-sm" style="color:#d4a017">ระดับ 5 · Hybrid Workforce</p>
+            <p class="text-xs text-gray-500 mt-1">มนุษย์และ AI ทำงานร่วมกันอย่างกลมกลืน AI Agent เป็น "เพื่อนร่วมงาน" ที่ทีมทุกคนรู้จักและไว้วางใจ</p>
+            <div class="mt-2 text-xs rounded-lg px-2 py-1 inline-block" style="background:#fffbeb;color:#92400e">เป้าหมาย: Hybrid Organization แห่งอนาคต</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Assessment Card -->
+      <div class="space-y-5">
+        <div class="card p-6 border-2 border-amber-200">
+          <p class="text-amber-700 text-xs font-700 uppercase tracking-wider mb-4">🎯 TH8 Maturity Assessment</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5">เราเริ่มต้นทุก Engagement ด้วยการประเมินระดับปัจจุบัน — เพื่อออกแบบ Roadmap ที่ถูกจุดที่สุด ไม่ Oversize ไม่ Skip ขั้นตอนสำคัญ</p>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-xs font-700 text-gray-500">1</span>
+              <span class="text-gray-600">Interview ทีมผู้บริหาร + ผู้ใช้งานจริง</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-xs font-700 text-gray-500">2</span>
+              <span class="text-gray-600">วิเคราะห์ Data Architecture & Tech Stack</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-xs font-700 text-gray-500">3</span>
+              <span class="text-gray-600">ประเมิน AI Readiness ตาม 5 มิติ</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs font-700 text-amber-700">4</span>
+              <span class="text-gray-600 font-600">ส่งมอบ Personalized AI Roadmap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-dark p-5">
+          <p class="text-amber-400 text-xs font-700 mb-3">Supercar Principle ของ TH8</p>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            การนำ AI มาใช้เปรียบเสมือน <strong class="text-white">การขับ Supercar</strong> — รถสมรรถนะสูงพาถึงเป้าหมายเร็วกว่า แต่ผู้ขับต้องรู้จังหวะ "แตะเบรก" ที่ถูกต้อง เพราะความเสียหายที่ความเร็วสูงนั้นรุนแรงกว่ามาก
+          </p>
+          <div class="grid grid-cols-2 gap-3 mt-4 text-xs">
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-blue-400 font-700 mb-1">⚡ หยิน · Accelerate</p>
+              <p class="text-slate-400">Vision · Innovation · Speed to Market · Competitive Edge</p>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-3">
+              <p class="text-amber-400 font-700 mb-1">🛡️ หยาง · Govern</p>
+              <p class="text-slate-400">Ethics · Security · Human Oversight · Risk Control</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     3 ประเภทงาน (EPOCH)
+════════════════════════════════ -->
+<section class="section-stripe-surface px-6 py-20" id="worktype">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">Framework ที่ 2</div>
+    <h2 class="section-title text-3xl md:text-4xl mb-4">EPOCH × 3 Work Types</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-5">
+      ก่อน Deploy AI ต้องเข้าใจก่อนว่างานในองค์กรแบ่งเป็น 3 กลุ่ม — แต่ละกลุ่มต้องการ AI ในระดับที่ต่างกันโดยสิ้นเชิง
+    </p>
+    <div class="hl hl-blue mb-10 max-w-2xl">
+      <p class="text-blue-800 text-sm font-600 mb-1">EPOCH Framework</p>
+      <p class="text-blue-700 text-xs leading-relaxed">
+        <strong>E</strong>mpathy · <strong>P</strong>ersuasion · <strong>O</strong>versight · <strong>C</strong>reativity · <strong>H</strong>olistic Judgment — ทักษะ 5 ข้อที่ยังเป็นข้อได้เปรียบของมนุษย์เหนือ AI ในปัจจุบัน
+      </p>
+    </div>
+
+    <div class="space-y-5">
+
+      <!-- Type 1: High Human -->
+      <div class="work-type card-lift">
+        <div class="flex-shrink-0 w-1 rounded-full" style="background:var(--th8-blue)"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background:#eff6ff">🧑‍💼</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <p class="font-800 text-gray-900">Work Type 1: High Human Intensive (EPOCH)</p>
+            <span class="chip chip-blue">AI เป็นแค่ Co-pilot</span>
+          </div>
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">
+            งานที่ต้องอาศัย <strong>ความเป็นมนุษย์</strong> อย่างเต็มที่ — การสื่อสารแบบเผชิญหน้า, ความเห็นอกเห็นใจ, การตัดสินใจเชิงจริยธรรม, ความสัมพันธ์เชิงกลยุทธ์ มนุษย์ต้องนำ AI แค่ช่วยสนับสนุน
+          </p>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div class="bg-blue-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-blue-700 mb-1">FMCG</p>
+              <p class="text-gray-600">Strategic Partnership กับ Key Account · การเจรจา Trade Term · Crisis Management กับ Distributor</p>
+            </div>
+            <div class="bg-blue-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-blue-700 mb-1">Manufacturing</p>
+              <p class="text-gray-600">การตัดสินใจปิด Production Line · Supplier Negotiation · Safety Decision ในโรงงาน</p>
+            </div>
+            <div class="bg-blue-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-blue-700 mb-1">F&B</p>
+              <p class="text-gray-600">Menu Innovation · Customer Experience Design · Brand Positioning · การตอบ Complaint ที่ซับซ้อน</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type 2: Augmentation -->
+      <div class="work-type card-lift">
+        <div class="flex-shrink-0 w-1 rounded-full" style="background:var(--th8-gold)"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background:#fffbeb">🤝</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <p class="font-800 text-gray-900">Work Type 2: Work About Work (Augmentation)</p>
+            <span class="chip chip-gold">AI เป็น "ลูกน้อง" ที่ถึก</span>
+          </div>
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">
+            งานจิปาถะที่กินเวลาชีวิต <strong>60%</strong> — แกะเทปเสียง, เรียบเรียงรายงาน, จัดข้อมูลเบื้องต้น, ส่งอีเมลประสานงาน AI มาเป็น "ผู้ช่วย" ให้คนได้กลับมาโฟกัสงานที่แท้จริง
+          </p>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div class="bg-amber-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-amber-700 mb-1">FMCG</p>
+              <p class="text-gray-600">KAM สร้าง Account Plan · สรุป Sell-out Report · เตรียม Promo Brief · แปล Trade Data เป็น Insight</p>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-amber-700 mb-1">Manufacturing</p>
+              <p class="text-gray-600">วิศวกรเขียน Technical Spec · สรุปผล QC · เตรียม Safety Training Material · วิเคราะห์ Downtime</p>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-amber-700 mb-1">F&B</p>
+              <p class="text-gray-600">Chef เขียน Recipe Card · สร้าง Training Guide · วิเคราะห์ Customer Feedback · Cost Calculation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type 3: Automation -->
+      <div class="work-type card-lift">
+        <div class="flex-shrink-0 w-1 rounded-full" style="background:var(--th8-teal)"></div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background:#f0fdfa">🤖</div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <p class="font-800 text-gray-900">Work Type 3: Repetitive Routine (Full Automation)</p>
+            <span class="chip chip-teal">AI ทำแทนได้เลย</span>
+          </div>
+          <p class="text-sm text-gray-500 leading-relaxed mb-3">
+            งานที่ทำซ้ำ มีรูปแบบชัดเจน ไม่ต้องใช้การตัดสินใจซับซ้อน — สามารถโอนถ่ายให้ AI Agent ทำแบบ <strong>อัตโนมัติ 24/7</strong> ได้เต็มรูปแบบ ลด Error และเพิ่ม Speed พร้อมกัน
+          </p>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div class="bg-teal-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-teal-700 mb-1">FMCG</p>
+              <p class="text-gray-600">Order Processing · Stock Alert · Invoice Matching · Distributor Report Auto-generation · Promo Compliance Check</p>
+            </div>
+            <div class="bg-teal-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-teal-700 mb-1">Manufacturing</p>
+              <p class="text-gray-600">Sensor Data Monitoring · Predictive Maintenance Alert · BOM Validation · Compliance Documentation</p>
+            </div>
+            <div class="bg-teal-50 rounded-xl p-3 text-xs">
+              <p class="font-700 text-teal-700 mb-1">F&B</p>
+              <p class="text-gray-600">Reservation Confirmation · Inventory Reorder · Payroll Calculation · Social Media Scheduling</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     RIGHT SIZE AI
+════════════════════════════════ -->
+<section class="section-stripe-light px-6 py-20" id="rightsizeai">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">Framework ที่ 3</div>
+    <h2 class="section-title text-3xl md:text-4xl mb-4">Right Size AI</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-3">
+      ไม่ใช่ทุกงานต้องใช้ระบบ AI ขั้นสูงสุด — เลือกให้ถูก ประหยัดต้นทุน ผลลัพธ์ดีกว่า
+    </p>
+    <div class="hl hl-teal mb-10 max-w-2xl">
+      <p class="text-teal-800 text-sm leading-relaxed">
+        <strong>หลักการ:</strong> เลือก AI ที่ "พอดี" กับงาน เหมือนเลือกยานพาหนะ — ไปซื้อของแถวบ้านไม่ต้องขับ Ferrari
+      </p>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full tier-tbl" style="min-width:700px">
+        <thead>
+          <tr>
+            <th style="border-radius:12px 0 0 0">Tier</th>
+            <th>ระดับ AI</th>
+            <th>ลักษณะงาน</th>
+            <th>ตัวอย่าง FMCG</th>
+            <th style="border-radius:0 12px 0 0">ต้นทุน</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="chip chip-slate">Tier 1</span></td>
+            <td class="font-600 text-gray-700">Rule-Based Chatbot</td>
+            <td class="text-gray-500">คำถาม FAQ ที่มีคำตอบตายตัว</td>
+            <td class="text-gray-600">"สินค้า SKU นี้ราคาเท่าไหร่?" / "โปรนี้ถึงวันไหน?"</td>
+            <td><span class="text-green-600 font-700">💰 ต่ำมาก</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip chip-blue">Tier 2</span></td>
+            <td class="font-600 text-gray-700">RAG Chatbot</td>
+            <td class="text-gray-500">ค้นหาข้อมูลในเอกสาร/คู่มือองค์กร</td>
+            <td class="text-gray-600">KAM ถามระเบียบ Trade Term / Distributor ถามขั้นตอน Return</td>
+            <td><span class="text-green-600 font-700">💰💰 ต่ำ</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip chip-teal">Tier 3</span></td>
+            <td class="font-600 text-gray-700">Single AI Agent</td>
+            <td class="text-gray-500">งานที่มี Tool Call + ตัดสินใจอย่างง่าย</td>
+            <td class="text-gray-600">Order Bot รับ-ตรวจ-Confirm Order อัตโนมัติ</td>
+            <td><span class="text-yellow-600 font-700">💰💰💰 กลาง</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip chip-purple">Tier 4</span></td>
+            <td class="font-600 text-gray-700">Multi-Agent System</td>
+            <td class="text-gray-500">งานที่ซับซ้อน ต้องการ Agents หลายตัวร่วมมือ</td>
+            <td class="text-gray-600">Demand Planning Agent + Stock Agent + Promo Agent ทำงานร่วมกัน</td>
+            <td><span class="text-orange-600 font-700">💰💰💰💰 สูง</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip chip-gold">Tier 5</span></td>
+            <td class="font-600 text-gray-700">Agentic AI Platform</td>
+            <td class="text-gray-500">ระบบ AI ระดับองค์กร ตัดสินใจแบบ Autonomous</td>
+            <td class="text-gray-600">TH8 Sense DCC — Decision Control Center เต็มรูปแบบ</td>
+            <td><span class="text-red-600 font-700">💰💰💰💰💰 สูงมาก</span></td>
+          </tr>
+          <tr>
+            <td><span class="chip chip-rose">Tier 6</span></td>
+            <td class="font-600 text-gray-700">Hybrid Workforce</td>
+            <td class="text-gray-500">Human + AI ทำงานร่วมกันแบบ Seamless</td>
+            <td class="text-gray-600">AI เป็น "เพื่อนร่วมงาน" ในทุกทีม ทุก Department</td>
+            <td><span class="text-red-700 font-700">💰×∞ Transformation</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 hl hl-gold max-w-2xl">
+      <p class="font-700 text-amber-800 mb-2">🎯 TH8 ช่วยเลือก Tier ที่ใช่</p>
+      <p class="text-sm text-amber-700">เราไม่ขาย Solution แล้วหาปัญหามาใส่ — เราเริ่มจากปัญหาของคุณ แล้วออกแบบ Tier ที่คุ้มค่าที่สุด บางครั้งคำตอบคือ Tier 2 ไม่ใช่ Tier 5</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     TRIPLE WINS
+════════════════════════════════ -->
+<section class="section-stripe-dark px-6 py-20" id="triple">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3" style="color:#d4a017">ปรัชญาที่ 4</div>
+    <h2 class="section-title text-3xl md:text-4xl text-white mb-4">Triple Wins</h2>
+    <p class="text-slate-400 text-base max-w-2xl mb-5">
+      TH8 ปฏิเสธ Engagement กับองค์กรที่ต้องการ AI เพื่อ "ปลดคน" เพียงอย่างเดียว — วิสัยทัศน์ต้องตรงกัน
+    </p>
+    <div class="hl hl-dark mb-12 max-w-2xl">
+      <p class="text-slate-300 text-sm leading-relaxed">
+        "ถ้าองค์กรไหนบอกว่า เป้าหมายหลักคือเอาเทคโนโลยีมาปลดคนและลดต้นทุนอย่างเดียว — เราพร้อมปฏิเสธ เพราะเราต้องมีวิสัยทัศน์เรื่องการสร้างคุณค่าที่ตรงกันก่อน"
+      </p>
+      <p class="text-amber-500 text-xs font-700 mt-2">— TH8 Partner Selection Principle</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="win-node" style="background:#0f172a; border-color:#1e293b">
+        <div class="text-4xl mb-4">💼</div>
+        <p class="text-amber-400 font-800 text-lg mb-2">ธุรกิจชนะ</p>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">ลดต้นทุนการดำเนินงาน · เพิ่ม Efficiency · ตัดสินใจได้เร็วและแม่นขึ้น · ขยาย Capacity โดยไม่เพิ่มคน · ROI วัดผลได้ชัดเจน</p>
+        <div class="space-y-1 text-xs text-slate-500">
+          <p>→ Order Error ↓ 85%</p>
+          <p>→ Forecast Accuracy ↑ 30%</p>
+          <p>→ Decision Speed ↑ 10×</p>
+        </div>
+      </div>
+      <div class="win-node" style="background:#0f172a; border-color:#1e293b">
+        <div class="text-4xl mb-4">😊</div>
+        <p class="text-teal-400 font-800 text-lg mb-2">ลูกค้าชนะ</p>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">ได้รับบริการที่รวดเร็วขึ้น · ถูกต้องมากขึ้น · ตอบสนองแบบ Real-time · ได้รับข้อมูลที่ Personalized · ประสบการณ์ที่ดีขึ้นอย่างสม่ำเสมอ</p>
+        <div class="space-y-1 text-xs text-slate-500">
+          <p>→ Response Time ↓ 95%</p>
+          <p>→ NPS ↑ 40 points</p>
+          <p>→ 24/7 Service Availability</p>
+        </div>
+      </div>
+      <div class="win-node" style="background:#0f172a; border-color:#1e293b">
+        <div class="text-4xl mb-4">🧑‍💻</div>
+        <p class="text-blue-400 font-800 text-lg mb-2">พนักงานชนะ</p>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">หลุดพ้นจากงานจิปาถะ · ได้โฟกัสงานที่สร้างคุณค่า · ทักษะใหม่ที่มีมูลค่าสูงขึ้น · ความสุขในการทำงานเพิ่มขึ้น · เส้นทางอาชีพที่ชัดเจน</p>
+        <div class="space-y-1 text-xs text-slate-500">
+          <p>→ Admin งาน ↓ 60%</p>
+          <p>→ New Role: AI Product Manager</p>
+          <p>→ Ikigai Achieved ✓</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Roles -->
+    <div class="card-dark p-6">
+      <p class="text-amber-400 text-xs font-700 uppercase tracking-wider mb-4">กลุ่มอาชีพใหม่ที่ TH8 มุ่งสร้าง</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-white font-700 text-sm mb-2">🎯 AI Product Manager</p>
+          <p class="text-slate-400 text-xs leading-relaxed">เชื่อมเทคโนโลยีกับธุรกิจ ไม่ต้องเขียนโค้ดเก่ง แต่ต้องมีวิสัยทัศน์และเข้าใจ Business Context</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-white font-700 text-sm mb-2">🏗️ AI Solutions Architect</p>
+          <p class="text-slate-400 text-xs leading-relaxed">ออกแบบ Architecture ของระบบ AI ทั้งองค์กร เชื่อม Business Strategy กับ Technical Design</p>
+        </div>
+        <div class="bg-slate-800 rounded-xl p-4">
+          <p class="text-white font-700 text-sm mb-2">🧪 AI Quality Evaluator</p>
+          <p class="text-slate-400 text-xs leading-relaxed">ประเมินผลลัพธ์ที่ไม่มีคำตอบตายตัว วางระบบ Human-in-the-Loop และ Governance ให้องค์กร</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     AI SLOP + Context Engineering
+════════════════════════════════ -->
+<section class="section-stripe-light px-6 py-20" id="slop">
+  <div class="max-w-5xl mx-auto">
+    <div class="gold-bar mb-4"></div>
+    <div class="eyebrow mb-3">ความท้าทายสำคัญ</div>
+    <h2 class="section-title text-3xl md:text-4xl mb-4">AI SLOP &<br>วิธีรับมือของ TH8</h2>
+    <p class="text-slate-500 text-base max-w-2xl mb-12">
+      วิกฤติทางปัญญาที่กำลังก่อตัว — และทำไม Context Engineering จึงเป็นคำตอบ
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- Problem -->
+      <div>
+        <div class="card p-6 border-l-4 border-rose-400 mb-5">
+          <p class="font-800 text-rose-700 mb-3">⚠️ AI SLOP คืออะไร?</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            เกิดจากการใช้ AI ผลิตเนื้อหาออกมามหาศาล <strong>โดยปราศจากการกลั่นกรองและกระบวนการคิด</strong> เนื้อหาด้อยคุณภาพเหล่านี้ถูกส่งกลับเข้า Internet กลายเป็นฐานข้อมูลสำหรับ AI รุ่นต่อไป สร้าง "วงจรลบ" ที่ซ้ำเติมตัวเอง
+          </p>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start text-sm">
+              <span class="text-rose-400 text-lg flex-shrink-0 mt-0.5">↘</span>
+              <div>
+                <p class="font-600 text-gray-700">ความหลากหลายทางความคิดลดลง</p>
+                <p class="text-xs text-gray-500">เมื่อทุกคนใช้ LLM ตัวเดียวกัน ความคิดสร้างสรรค์ที่แท้จริงจะหายไป</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start text-sm">
+              <span class="text-rose-400 text-lg flex-shrink-0 mt-0.5">↘</span>
+              <div>
+                <p class="font-600 text-gray-700">ความเสี่ยง "ทาสทางความคิด"</p>
+                <p class="text-xs text-gray-500">LLM ส่วนใหญ่ถูกพัฒนาโดยตะวันตก แฝง Bias ของผู้สร้าง องค์กรไทยต้องตระหนัก</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start text-sm">
+              <span class="text-rose-400 text-lg flex-shrink-0 mt-0.5">↘</span>
+              <div>
+                <p class="font-600 text-gray-700">การประเมินผล AI ที่ไม่มีคำตอบตายตัว</p>
+                <p class="text-xs text-gray-500">Test Case แบบเดิมใช้ไม่ได้อีกต่อไป เพราะ AI ตอบต่างกันในแต่ละ Context</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLOP Cycle -->
+        <div class="card-dark p-5">
+          <p class="text-rose-400 text-xs font-700 mb-3">วงจรลบ (Negative Loop)</p>
+          <div class="flex items-center gap-2 flex-wrap text-xs">
+            <span class="bg-slate-700 text-slate-300 rounded-lg px-2 py-1.5 font-600">คนใช้ AI</span>
+            <span class="text-slate-500">→</span>
+            <span class="bg-rose-900 text-rose-300 rounded-lg px-2 py-1.5 font-600">ผลิต Content ไม่กรอง</span>
+            <span class="text-slate-500">→</span>
+            <span class="bg-slate-700 text-slate-300 rounded-lg px-2 py-1.5 font-600">เผยแพร่ใน Internet</span>
+            <span class="text-slate-500">→</span>
+            <span class="bg-rose-900 text-rose-300 rounded-lg px-2 py-1.5 font-600">AI รุ่นใหม่เรียนรู้</span>
+            <span class="text-slate-500">→</span>
+            <span class="bg-slate-700 text-slate-300 rounded-lg px-2 py-1.5 font-600">คุณภาพแย่ลง</span>
+            <span class="text-rose-500 font-700">⟳</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TH8 Solutions -->
+      <div class="space-y-4">
+        <p class="font-800 text-gray-800 mb-4">🛡️ วิธีรับมือของ TH8</p>
+
+        <div class="card p-4 card-lift border border-blue-100">
+          <div class="flex gap-3 items-start">
+            <span class="text-2xl flex-shrink-0">🧠</span>
+            <div>
+              <p class="font-700 text-sm text-gray-800 mb-1">Context Engineering</p>
+              <p class="text-xs text-gray-500 leading-relaxed">แทนที่ Prompt Engineering แบบเดิม — สร้าง Context ที่ถูกต้องให้ AI ด้วย MCP Server + Domain Knowledge Base เฉพาะองค์กร ลด Hallucination และ Bias</p>
+              <div class="code-box mt-3">
+                <span class="cc"># Context Engineering Stack</span><br>
+                <span class="ck">Memory Layer:</span> <span class="cv">Company Knowledge Base</span><br>
+                <span class="ck">Tool Layer:</span>    <span class="cv">ERP · CRM · Analytics API</span><br>
+                <span class="ck">History Layer:</span> <span class="cv">Conversation + User Profile</span><br>
+                <span class="ck">Rules Layer:</span>   <span class="cv">Business Logic + Ethics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 card-lift border border-teal-100">
+          <div class="flex gap-3 items-start">
+            <span class="text-2xl flex-shrink-0">⚖️</span>
+            <div>
+              <p class="font-700 text-sm text-gray-800 mb-1">Agent Evaluation Framework</p>
+              <p class="text-xs text-gray-500 leading-relaxed">ออกแบบระบบประเมินผล AI ที่ไม่มีคำตอบตายตัว ด้วย Confidence Scoring, Human-in-the-Loop Review, และ A/B Testing แบบ LLM-based</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 card-lift border border-purple-100">
+          <div class="flex gap-3 items-start">
+            <span class="text-2xl flex-shrink-0">🔍</span>
+            <div>
+              <p class="font-700 text-sm text-gray-800 mb-1">Reasoning Engine + Ethics Layer</p>
+              <p class="text-xs text-gray-500 leading-relaxed">สมองกลตรวจสอบกระบวนการคิดและตรรกะ พร้อม Ethics Framework คัดกรอง Bias และตัดสินใจที่อาจเกิดผลกระทบเชิงจริยธรรม</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 card-lift border border-amber-100">
+          <div class="flex gap-3 items-start">
+            <span class="text-2xl flex-shrink-0">📚</span>
+            <div>
+              <p class="font-700 text-sm text-gray-800 mb-1">Domain-Specific Knowledge สำหรับไทย</p>
+              <p class="text-xs text-gray-500 leading-relaxed">สนับสนุนการสร้าง Knowledge Base ภาษาไทยเฉพาะทาง สำหรับ FMCG, Manufacturing, F&B — เพื่อลดการพึ่งพา Generic Western LLM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hl hl-teal">
+          <p class="font-700 text-teal-800 mb-1 text-sm">หัวใจสำคัญที่สุด</p>
+          <p class="text-teal-700 text-sm leading-relaxed">
+            "เครื่องมือคัดกรองเป็นแค่เกราะภายนอก — <strong>หัวใจที่รักษาเอกราชทางความคิดได้</strong> คือผู้ใช้ที่ <strong>คิดเป็น</strong> ก่อน <strong>ทำเป็น</strong> เสมอ"
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     CLOSING
+════════════════════════════════ -->
+<section class="hero px-6 py-24">
+  <div class="hero-content max-w-5xl mx-auto">
+    <div class="gold-bar mb-6"></div>
+    <h2 class="section-title text-3xl md:text-5xl text-white mb-6 max-w-3xl">
+      ถึงเวลาที่องค์กรไทย<br>
+      ต้องลุกขึ้นเป็น<br>
+      <span style="color:#d4a017">"เจ้านาย"</span><br>
+      ของ AI
+    </h2>
+    <p class="text-slate-400 text-lg leading-relaxed max-w-2xl mb-10">
+      ทุกอุตสาหกรรมมีแง่มุมใหม่ภายใต้โลก AI ถ้าเราเข้าใจและใช้งานมันอย่างมีจริยธรรม AI จะไม่ใช่ภัยคุกคาม แต่เป็น <strong class="text-white">กุญแจปลดล็อกศักยภาพ</strong> ที่ซ่อนอยู่ในองค์กรของคุณ
+    </p>
+
+    <!-- Final summary grid -->
+    <div class="grid md:grid-cols-4 gap-4 mb-12">
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-10 rounded-2xl p-5 text-center">
+        <p class="text-3xl font-900 text-white">3</p>
+        <p class="text-slate-400 text-xs mt-1">เสาหลัก</p>
+        <p class="text-slate-500 text-xs">Education · Advisory · Product</p>
+      </div>
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-10 rounded-2xl p-5 text-center">
+        <p class="text-3xl font-900" style="color:#d4a017">5</p>
+        <p class="text-slate-400 text-xs mt-1">Maturity Levels</p>
+        <p class="text-slate-500 text-xs">ประเมินและ Roadmap ให้ตรงจุด</p>
+      </div>
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-10 rounded-2xl p-5 text-center">
+        <p class="text-3xl font-900" style="color:#67e8f9">6</p>
+        <p class="text-slate-400 text-xs mt-1">AI Tiers</p>
+        <p class="text-slate-500 text-xs">Right Size ทุกงาน ไม่ Overengineer</p>
+      </div>
+      <div class="bg-white bg-opacity-5 border border-white border-opacity-10 rounded-2xl p-5 text-center">
+        <p class="text-3xl font-900" style="color:#86efac">3</p>
+        <p class="text-slate-400 text-xs mt-1">Triple Wins</p>
+        <p class="text-slate-500 text-xs">ธุรกิจ · ลูกค้า · พนักงาน</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <span class="chip chip-gold">#TH8DecisionIntelligence</span>
+      <span class="chip chip-blue">#AIAgent</span>
+      <span class="chip chip-teal">#MultiAgent</span>
+      <span class="chip chip-purple">#ContextEngineering</span>
+      <span class="chip chip-lime">#EnterpriseAI</span>
+      <span class="chip chip-slate">#ExtensionOfBrain</span>
+      <span class="chip chip-rose">#TripleWins</span>
+    </div>
+
+    <p class="text-slate-600 text-xs mt-6">TH8 Decision Intelligence · th8.ai · ปรัชญาและ Framework 2025</p>
+  </div>
+</section>
+
+</body>
+</html>
